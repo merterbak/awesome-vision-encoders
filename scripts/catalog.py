@@ -15,18 +15,21 @@ COLUMNS = [
 ]
 
 PAPER = re.compile(
-    r"- \[(?P<name>[^\]]+)\]\((?P<paper>https://[^)]+)\) "
-    r"\((?P<year>\d{4})\) - (?P<description>[^·]+?\.)"
-    r"(?: · \[(?P<code_label>Code|Archived code)\]\((?P<code>https://[^)]+)\))?"
-    r"(?: · \[(?P<weights_label>Weights|Gated weights|Adapter)\]\((?P<weights>https://[^)]+)\))?"
-    r"(?: · \[Base model\]\((?P<base_model>https://[^)]+)\))?"
+    r"#### (?P<name>.+) \((?P<year>\d{4})\)\n\n"
+    r"(?P<description>.+\.)\n\n"
+    r"\[!\[Paper(?: on PubMed)?\]\]\((?P<paper>https://[^)]+)\)"
+    r"(?: \[!\[(?P<code_label>Code|Archived code|Code on Hugging Face)\]\]"
+    r"\((?P<code>https://[^)]+)\))?"
+    r"(?: \[!\[(?P<weights_label>Weights|Gated weights|Weights on GitHub|Adapter)\]\]"
+    r"\((?P<weights>https://[^)]+)\))?"
+    r"(?: \[!\[Base model\]\]\((?P<base_model>https://[^)]+)\))?"
 )
 ARXIV = re.compile(r"https://arxiv\.org/abs/(\d{4})\.\d{5}")
 
 
-def parse_paper(line):
-    match = PAPER.fullmatch(line)
-    if not match or "[[" in match["description"]:
+def parse_paper(entry):
+    match = PAPER.fullmatch(entry)
+    if not match:
         raise ValueError("check the paper entry format")
 
     paper = match.groupdict()
@@ -65,26 +68,28 @@ def check_paper(paper, earlier):
 
 
 def read_papers(readme):
-    lines = readme.splitlines()
-    try:
-        start = lines.index("## Pretraining")
-        end = lines.index("## Libraries", start)
-    except ValueError:
+    start = readme.find("\n## Language-Supervised Encoders\n") + 1
+    end = readme.find("\n## Libraries\n", start)
+    if not start or end < 0:
         sys.exit("Cannot identify the paper list")
 
     papers = []
     topic = None
-    for number, line in enumerate(lines[start:end], start + 1):
-        if line.startswith("#"):
-            topic = line.lstrip("# ")
-        elif line.startswith("- ") or "arxiv.org/abs/" in line:
-            try:
-                paper = parse_paper(line)
+    line = readme.count("\n", 0, start) + 1
+    for section in re.split(r"\n(?=#)", readme[start:end]):
+        try:
+            if section.startswith("#### "):
+                paper = parse_paper(section.strip())
                 paper["topic"] = topic
                 check_paper(paper, papers)
-            except ValueError as error:
-                sys.exit(f"README.md:{number}: {error}")
-            papers.append(paper)
+                papers.append(paper)
+            elif "[![" in section or "arxiv.org/abs/" in section:
+                raise ValueError("check the paper entry format")
+            else:
+                topic = section.splitlines()[0].lstrip("# ")
+        except ValueError as error:
+            sys.exit(f"README.md:{line}: {error}")
+        line += section.count("\n") + 1
 
     if not papers:
         sys.exit("No papers found in README.md")

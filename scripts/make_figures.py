@@ -6,7 +6,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
-TIMELINE = ROOT / "assets" / "timeline.svg"
+TIMELINES = {
+    ROOT / "assets" / "timeline.svg": 1000,
+    ROOT / "assets" / "timeline-mobile.svg": 420,
+}
 
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 BACKGROUND = "#0d1117"
@@ -14,8 +17,7 @@ INK = "#efefef"
 MUTED = "#9c9c9c"
 GRID = "#2b3038"
 
-WIDTH = 1000
-LEFT, RIGHT = 24, 976
+MARGIN = 24
 START, END = 2019, 2027
 ROW_HEIGHT = 23
 
@@ -59,12 +61,15 @@ def dot(x, y, color):
     )
 
 
-def x_position(date):
-    return LEFT + (date - START) / (END - START) * (RIGHT - LEFT)
+def x_position(date, width):
+    return MARGIN + (date - START) / (END - START) * (width - 2 * MARGIN)
 
 
 def paper_date(name, readme):
-    pattern = rf"^- \[{re.escape(name)}\]\(https://arxiv\.org/abs/(\d\d)(\d\d)\."
+    pattern = (
+        rf"^#### {re.escape(name)} \(\d{{4}}\)\n\n.+\n\n"
+        r"\[!\[Paper\]\]\(https://arxiv\.org/abs/(\d\d)(\d\d)\."
+    )
     match = re.search(pattern, readme, re.MULTILINE)
     if not match:
         sys.exit(f"{name} is not in README.md")
@@ -72,17 +77,17 @@ def paper_date(name, readme):
     return 2000 + year + (month - 0.5) / 12
 
 
-def draw_lane(title, color, papers, top):
-    shapes = [text(LEFT, top, title, size=14, weight=600)]
+def draw_lane(title, color, papers, top, width):
+    shapes = [text(MARGIN, top, title, size=14, weight=600)]
     rows = []
     for date, name in sorted(papers):
-        x = x_position(date)
-        width = 7.3 * len(name) + 24
-        if x + width > RIGHT + 6:
-            start, end = x - width, x + 8
+        x = x_position(date, width)
+        length = 7.3 * len(name) + 24
+        if x + length > width - MARGIN + 6:
+            start, end = x - length, x + 8
             label_x, anchor = x - 10, "end"
         else:
-            start, end = x - 8, x + width
+            start, end = x - 8, x + length
             label_x, anchor = x + 10, "start"
 
         row = next((i for i, taken in enumerate(rows) if taken <= start), len(rows))
@@ -95,46 +100,48 @@ def draw_lane(title, color, papers, top):
     return shapes, top + 44 + len(rows) * ROW_HEIGHT
 
 
-def draw_timeline(readme):
+def draw_timeline(readme, width):
     lanes = []
     y = 78
     for title, color, names in LANES:
         papers = [(paper_date(name, readme), name) for name in names]
-        shapes, y = draw_lane(title, color, papers, y)
+        shapes, y = draw_lane(title, color, papers, y, width)
         lanes += shapes
     height = y - 14
 
-    body = [text(LEFT, 22, f"Vision encoders, {START} to {END - 1}", size=17, weight=600)]
+    body = [text(MARGIN, 22, f"Vision encoders, {START} to {END - 1}", size=17, weight=600)]
     for year in range(START, END + 1):
-        x = x_position(year)
+        x = x_position(year, width)
         body.append(
             f'<path d="M{x:.1f} 48.0L{x:.1f} {height - 14:.1f}" '
             f'stroke="{GRID}" stroke-width="1"/>'
         )
         if year < END:
-            body.append(text(x_position(year + 0.5), 44, year, MUTED, anchor="middle"))
+            body.append(text(x_position(year + 0.5, width), 44, year, MUTED, anchor="middle"))
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {height}" '
-        f'width="{WIDTH}" height="{height}" font-family="{FONT}" role="img">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'width="{width}" height="{height}" font-family="{FONT}" role="img">'
         '<title>Timeline of vision encoders</title>'
-        f'<rect width="{WIDTH}" height="{height}" fill="{BACKGROUND}"/>'
+        f'<rect width="{width}" height="{height}" fill="{BACKGROUND}"/>'
         f'{"".join(body + lanes)}</svg>\n'
     )
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Draw the timeline from the dates in README.md.")
-    parser.add_argument("--check", action="store_true", help="Check the timeline without writing")
+    parser = argparse.ArgumentParser(description="Draw the timelines from the dates in README.md.")
+    parser.add_argument("--check", action="store_true", help="Check the timelines without writing")
     args = parser.parse_args()
 
-    timeline = draw_timeline(README.read_text(encoding="utf-8"))
-    if args.check:
-        current = TIMELINE.read_text(encoding="utf-8") if TIMELINE.is_file() else None
-        if current != timeline:
-            sys.exit("Run python3 scripts/make_figures.py to update timeline.svg")
-    else:
-        TIMELINE.write_text(timeline, encoding="utf-8")
+    readme = README.read_text(encoding="utf-8")
+    for path, width in TIMELINES.items():
+        timeline = draw_timeline(readme, width)
+        if args.check:
+            current = path.read_text(encoding="utf-8") if path.is_file() else None
+            if current != timeline:
+                sys.exit(f"Run python3 scripts/make_figures.py to update {path.name}")
+        else:
+            path.write_text(timeline, encoding="utf-8")
 
 
 if __name__ == "__main__":
