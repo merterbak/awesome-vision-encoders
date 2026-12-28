@@ -22,7 +22,7 @@ Check the latest paper version for withdrawals, corrections and evidence behind 
    One sentence on what is different about it.
 
    <details>
-   <summary>ℹ️ <i>More Information</i></summary>
+   <summary>Details</summary>
 
    Explain what the model takes as input, what it outputs, and how its architecture or training differs from earlier work.
 

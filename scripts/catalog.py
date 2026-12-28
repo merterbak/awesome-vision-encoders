@@ -23,7 +23,7 @@ PAPER = re.compile(
     r"(?: · \[Base model\]\((?P<base_model>https://[^\s)]+)\))?"
     r"(?: · \[Official\]\((?P<official>https://[^\s)]+)\))?"
     r"\n\n(?P<description>.+\.)"
-    r'(?:\n\n<details>\n<summary>ℹ️ <i>More Information</i></summary>\n\n'
+    r"(?:\n\n<details>\n<summary>Details</summary>\n\n"
     r"[^<\n]+(?:\n\n[^<\n]+)*\n\n</details>)?"
 )
 ARXIV = re.compile(r"https://arxiv\.org/abs/(\d{4})\.\d{5}")

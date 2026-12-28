@@ -43,7 +43,7 @@ Encoders trained on image-text pairs. Contrastive models can be queried with tex
 A dual encoder trained on over 1B noisy pairs of images and alt text. Shows that scale can make up for the noise.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ALIGN trains separate image and text towers on minimally filtered alt text. Despite the noise, it transfers to ImageNet and supports retrieval with text queries or queries that combine images and text.
 
@@ -56,7 +56,7 @@ The image tower is an EfficientNet and the language tower is a BERT encoder. Tra
 Trains image and text encoders together on 400M web pairs. Can classify images zero-shot from text prompts.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CLIP learns to identify matching captions within a batch. The paper compares ResNet and ViT image encoders, each paired with a Transformer text encoder. Both produce vectors in a shared space, where a symmetric contrastive loss gives matching images and captions higher scores.
 
@@ -69,7 +69,7 @@ To classify an image, CLIP turns class names into prompts and ranks them by simi
 Adds self-supervision and nearest-neighbor supervision to train CLIP on less data.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DeCLIP adds supervision within each modality, augmented image-text views, and similar pairs retrieved from a neighbor bank. Its ResNet-50 reported 60.4% zero-shot ImageNet accuracy using about one seventh of CLIP's training data.
 
@@ -82,7 +82,7 @@ The additional losses create supervision from several views of the same example.
 Matches image patches to text tokens instead of comparing two global vectors.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 FILIP scores each visual or textual token against its closest token in the other modality. Both encoders can still run independently before retrieval, and the resulting matches can localize words to regions.
 
@@ -95,7 +95,7 @@ The late-interaction score is computed from a similarity matrix between image pa
 Keeps a pretrained image encoder frozen and trains only the text encoder.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 LiT tests which tower to freeze and finds that training the text tower against a fixed pretrained image tower works best. The approach applies to CNN, ViT, and MLP-Mixer backbones.
 
@@ -108,7 +108,7 @@ The recipe separates visual pretraining from language alignment. A pretrained im
 Scales data, model size and batch size together for contrastive training.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 BASIC combines 6.6 billion noisy image-text pairs, models up to 3 billion parameters, and batches of 65,536. The paper reports 85.7% zero-shot ImageNet top-1 and examines robustness under natural distribution shifts.
 
@@ -121,7 +121,7 @@ The paper scales the image–text corpus, the model, and the number of negatives
 Combines CLIP training with a self-supervised image loss.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SLIP trains one ViT with a contrastive objective on images alone alongside image-text matching. In experiments on YFCC15M, the combined objective improved zero-shot classification and linear probing over baselines trained with each objective separately.
 
@@ -134,7 +134,7 @@ The language branch uses matching captions to supervise an image embedding, whil
 Generates captions for web images, filters out the noisy ones and trains one model for retrieval and captioning.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 BLIP uses a captioner and filter to enrich noisy web supervision, then trains image-text contrastive, matching, and objectives for language modeling. The resulting model transfers to retrieval, captioning, and question answering.
 
@@ -147,7 +147,7 @@ BLIP's multimodal mixture of encoder–decoder modes shares parameters across un
 An image-text encoder-decoder trained with contrastive and captioning losses together.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CoCa's early decoder layers produce an embedding of the text alone for contrastive learning. Later layers attend to image features for autoregressive captioning, letting one architecture handle retrieval and generation.
 
@@ -160,7 +160,7 @@ CoCa splits the decoder so its lower layers can form an independent text vector 
 Speeds up CLIP training by removing a large share of the image patches.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 FLIP drops random image patches during CLIP training, freeing compute for larger batches or more training examples. Full images can be used at inference, and the paper compares scaling at fixed training data.
 
@@ -173,7 +173,7 @@ At training time, FLIP samples a subset of the image patches before running the 
 Reproducible scaling laws for CLIP, measured on public LAION data.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 OpenCLIP measures power-law trends across public LAION training runs for retrieval, zero-shot classification, and fine-tuning. Differences from OpenAI CLIP under similar recipes show that the training distribution affects the scaling curve.
 
@@ -186,7 +186,7 @@ The experiments vary model size, examples seen, and training data using the Open
 Replaces CLIP's softmax loss with a pairwise sigmoid loss that also works well at small batch sizes.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SigLIP scores individual matched and mismatched pairs with a binary sigmoid loss. This avoids global softmax normalization, and the batch-size study finds that the marginal benefit falls quickly past tens of thousands of examples.
 
@@ -199,7 +199,7 @@ Each image–text pair is treated as a binary decision using a learned scale and
 Better initialization, optimization and augmentation for training large CLIP models.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 EVA-CLIP combines pretrained EVA vision initialization with changes to optimization and augmentation. EVA-02-CLIP-L/14+, with 430 million parameters, reports 80.4% zero-shot ImageNet top-1 after six billion seen samples.
 
@@ -212,7 +212,7 @@ EVA-CLIP starts with an image tower that has already learned from visual targets
 One embedding space for images, text, audio, depth, thermal and IMU data. Every training pair includes an image or video.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ImageBind uses images as a shared anchor for audio, depth, thermal, IMU, and language features. Modalities that never appeared together in training can still be compared in the same embedding space.
 
@@ -225,7 +225,7 @@ The encoders for the added modalities learn to match visual representations from
 Finds that the larger the encoder, the shorter the image and text sequences it can be trained on.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CLIPA studies how aggressively image and text tokens can be shortened as encoders grow. Image resizing and syntax-aware text masking gave the best overall scaling among the reduction strategies tested.
 
@@ -238,7 +238,7 @@ The authors shorten sequences during most of pretraining and evaluate how well r
 Pretrains by captioning alone and performs on par with contrastive training.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CapPa compares caption prediction with contrastive pretraining at matched data, compute, and model capacity. The encoder trained on captions remains competitive on classification and transfers especially well to captioning and visual question answering.
 
@@ -251,7 +251,7 @@ A standard encoder–decoder Transformer provides the comparison point, with ima
 Extends training with shorter sequences to fine-tuning and scales the recipe to ViT-H/14.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CLIPA-v2 retains shortened sequences during the fine-tuning stage as well as initial pretraining. The ViT-H/14 experiment scales to roughly 13 billion seen pairs and reports 81.1% zero-shot ImageNet in the run with the smaller budget.
 
@@ -264,7 +264,7 @@ CLIPA-v2 asks whether the strategy for using fewer tokens can also be applied af
 Works out how CLIP's training data was curated and publishes the method.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MetaCLIP matches raw web captions to a concept vocabulary and balances frequencies during sampling. With the architecture and training settings held fixed, the curated 400M set improves zero-shot ImageNet over the original CLIP data recipe.
 
@@ -277,7 +277,7 @@ The pipeline starts with a vocabulary of visual concepts and uses the caption te
 Trains a separate network to filter the data used for CLIP.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DFN evaluates filters by the quality of the datasets they create. A filter trained on a small corpus of carefully selected examples can yield better CLIP training data than a filter with higher ImageNet accuracy.
 
@@ -290,7 +290,7 @@ A DFN scores candidate images and captions before they reach a larger training r
 Adds local-to-global self-distillation to CLIP for better dense features.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SILC distills correspondences from a moving-average teacher across local and global crops while retaining image-text contrastive learning. The added objective improves dense transfer, including zero-shot and open-vocabulary segmentation.
 
@@ -303,7 +303,7 @@ SILC uses a teacher that sees only images and supplies targets for local crops. 
 Scales an open CLIP model to 18B parameters.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 EVA-CLIP scales to 18B parameters while holding the underlying corpus at roughly two billion pairs. Across 27 classification benchmarks, the authors report 80.7% mean zero-shot top-1 after six billion seen samples.
 
@@ -316,7 +316,7 @@ The vision side follows EVA's strategy of initializing a stronger backbone from 
 Raises CLIP's limit of 77 text tokens to support long captions.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Long-CLIP stretches positional embeddings to 248 tokens and uses feature matching to preserve compatibility with the original CLIP space. Fine-tuning on images paired with long captions improves detailed image retrieval.
 
@@ -329,7 +329,7 @@ Longer text creates two problems for CLIP. Its learned positions only cover a sh
 Captioning pretraining that also predicts bounding box coordinates.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 LocCa uses the same decoder to describe a given box or predict a box for a phrase. This makes location part of caption pretraining and improves downstream localization while retaining performance on global tasks.
 
@@ -342,7 +342,7 @@ LocCa phrases grounding as a sequence prediction problem. The decoder can produc
 A hybrid backbone that combines convolution and attention for vision-language training.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ViTamin evaluates modern backbones again under CLIP training and uses convolutions for early fine spatial features and transformers for later stages. The 436M ViTamin-XL reports 82.9% zero-shot ImageNet accuracy.
 
@@ -355,7 +355,7 @@ The architecture search question is which design choices from visual recognition
 Adds a region-text contrastive loss to CLIP for better localization.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CLOC automatically generates spatially grounded captions and trains region embeddings against their paired phrases alongside global CLIP supervision. This enables text queries to score individual regions in a shared embedding space.
 
@@ -368,7 +368,7 @@ CLOC generates local supervision by pairing boxes with descriptions drawn from a
 Combines image-text training with masked image modeling for spatially aware features.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 TIPS mixes generated spatial descriptions with web captions and adds a masked prediction objective trained on images alone. The paper evaluates the same frozen encoder on tasks involving individual pixels and whole images across 16 datasets.
 
@@ -381,7 +381,7 @@ Generated captions contribute more explicit references to object position and ap
 Uses caption tokens directly as classification labels and needs no text encoder.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SuperClass tokenizes captions and trains the image model to predict tokens from the caption. The classification objective needs no learned language tower, and the authors test the resulting features in vision tasks and multimodal models.
 
@@ -394,7 +394,7 @@ A caption provides a set of token labels, and the visual backbone predicts those
 Pairs CLIP's vision encoder with a language model adapted to produce text embeddings. Handles longer, more complex captions.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 LLM2CLIP first adapts a language model for discriminative caption embeddings, then connects it to a pretrained CLIP image encoder with a light adapter. The paper evaluates retrieval with both short and long captions.
 
@@ -407,7 +407,7 @@ The key challenge is that a generative language model's hidden states do not aut
 Pairs the encoder with an autoregressive decoder that generates image patches and text tokens.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 AIMv2 learns features by conditioning one autoregressive decoder on visual tokens to predict pixels and text. The paper reports 89.5% ImageNet accuracy with the 3B encoder frozen and evaluates spatial grounding as well.
 
@@ -420,7 +420,7 @@ The training decoder predicts visual patches and text tokens in one sequence con
 Trains on synthetic captions. Using only part of each caption works better than the full text.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CLIPS samples partial descriptions from detailed synthetic captions so the text encoder sees concise supervision. The paper evaluates the resulting encoder on Flickr30K, COCO retrieval, and as a visual backbone for LLaVA.
 
@@ -433,7 +433,7 @@ Full synthetic captions often list many objects, attributes, and background deta
 Trains a text encoder to match frozen DINOv2 features at both image and patch level.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 dino.txt aligns language to a representation that combines the global class token with pooled patch tokens. Curation using images and text supports both zero-shot classification and open-vocabulary segmentation with a frozen DINOv2 backbone.
 
@@ -446,7 +446,7 @@ A straightforward locked-image recipe can align text with a global DINOv2 featur
 Adds captioning, self-distillation, masked prediction and multilingual data to SigLIP. NaFlex variants keep the native aspect ratio.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SigLIP 2 combines additional dense supervision with a multilingual data mixture and online curation. NaFlex variants retain native aspect ratio within a token budget, which is useful for documents and other inputs with a rectangular aspect ratio.
 
@@ -459,7 +459,7 @@ The recipe adds decoder supervision and dense self-supervised targets to the ori
 A compatible replacement for CLIP trained with extra image-image, text-text and reconstruction losses.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 TULIP adds contrastive learning between views of images and multimodal generative training to image-text alignment. Its evaluations include visual reasoning about small details and few-shot linear probing on microscopy images.
 
@@ -472,7 +472,7 @@ TULIP uses image–image comparisons to retain distinctions that may be absent f
 Shows that the best features of a contrastive model are in its intermediate layers. Comes with versions tuned for language models and dense prediction.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Perception Encoder identifies layers that specialize in language and spatial information. Separate language and spatial alignment recipes surface those features for tasks such as document question answering, tracking, and depth estimation.
 
@@ -485,7 +485,7 @@ The core model trains with a carefully scaled contrastive recipe and includes a 
 Fully open encoders in sizes from 5.9M to 632M parameters.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 OpenVision trains on Recap-DataComp-1B with an open recipe and evaluates its checkpoints plugged into LLaVA. The range from small to large backbones lets multimodal developers trade embedding quality against inference cost.
 
@@ -498,7 +498,7 @@ The data and training setup are part of the contribution because they make it po
 Trains on long captions, region annotations and hard negatives for alignment of visual details with text.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 FG-CLIP adds global supervision from detailed captions and local alignment with region descriptions. Hard negatives that differ in subtle attributes teach the encoder to distinguish closely related descriptions.
 
@@ -511,7 +511,7 @@ The model learns alignment at multiple scales, with captions for entire images f
 Trains CLIP from scratch on web data in many languages without losing accuracy in English.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MetaCLIP 2 extends curation based on visual concepts and training from scratch to multilingual web data. Controlled ablations report that English data and data in other languages can improve each other's results under the proposed recipe.
 
@@ -524,7 +524,7 @@ The study expands the curation vocabulary and balancing strategy to a worldwide 
 Drops the text encoder and contrastive loss and trains with captioning only.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 OpenVision 2 keeps only the captioning objective and compares its features inside multimodal models. For ViT-L/14, the paper reports a drop from 83 to 57 training hours and from 24.5 to 13.8 GB in memory usage.
 
@@ -537,7 +537,7 @@ A caption decoder provides the training signal while the vision tower learns reu
 A bilingual English and Chinese model for alignment of visual details with text.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 FG-CLIP 2 aligns English and Chinese descriptions to full images and regions over two training stages. It introduces a Chinese benchmark with retrieval using long captions and classification of regions.
 
@@ -550,7 +550,7 @@ Training progresses from broad image–text alignment to more detailed contrasts
 Trains a ViT on VAE latents with reconstruction, captioning and contrastive losses, for both understanding and generation.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 OpenVision 3 feeds compressed VAE latents into a ViT and learns features for both reconstruction and language alignment. The authors test the representation in LLaVA and as conditioning for image generation.
 
@@ -563,7 +563,7 @@ The VAE performs the early compression, and a ViT converts the latent grid into 
 Uses distillation of patch features and a modified iBOT loss to align patches with text.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 TIPSv2 distills patch features and extends iBOT so that visible tokens also contribute to its loss. It samples captions at different levels of detail and evaluates dense alignment alongside global classification and retrieval.
 
@@ -576,7 +576,7 @@ TIPSv2 treats patch–text alignment as a measurable bottleneck and changes the 
 Trains a ViT to predict caption tokens directly, without a contrastive loss or a separate text decoder.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 GenLIP uses one transformer for visual tokens and autoregressive caption prediction. Continued training at several resolutions while preserving the original aspect ratio adapts the resulting visual encoder for multimodal language models.
 
@@ -589,7 +589,7 @@ The shared Transformer sees visual tokens first and learns to predict caption to
 Vision-language pretraining by cross-modal prediction, without negative pairs.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 LeVLJEPA predicts features of matched image-text pairs with stop-gradient targets and a regularizer for each modality. Its experiments report better dense segmentation and frozen multimodal transfer while retaining comparable results with a linear probe on global features.
 
@@ -602,7 +602,7 @@ Training takes an image and its caption and learns predictors that map between t
 A 1.2B dual encoder for images, video and multilingual text at native resolution. Released as Mistral Multimodal Embed 1B.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Clipstral encodes images and video at variable resolutions alongside long multilingual queries. The paper introduces V*-classification to test whether zero-shot embeddings retain small details in images at high resolution.
 
@@ -615,7 +615,7 @@ The visual side accepts images and video at variable resolutions, while the text
 Aligns a small set of extra tokens with captions and keeps the patch tokens for spatial detail.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SdLIP applies caption supervision to learned composer tokens and spatial alignment to patch tokens inherited from a self-supervised backbone. The authors evaluate this split on depth, segmentation, VQA, and robot tasks.
 
@@ -634,7 +634,7 @@ Encoders trained without captions or labels. Their patch features work well for 
 Contrastive learning with a momentum encoder and a queue of negatives.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MoCo stores past keys in a queue and updates the key encoder as a moving average of the query encoder. This keeps a large contrastive dictionary reasonably consistent without tying its size to the batch.
 
@@ -647,7 +647,7 @@ The mechanism separates the query encoder, which receives gradient updates, from
 A simple contrastive framework built on strong augmentation and a projection head.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SimCLR makes positive pairs from two augmentations of an image and uses other batch examples as negatives. Its ablations highlight the role of augmentation composition and a nonlinear projection head that is dropped for downstream use.
 
@@ -660,7 +660,7 @@ The projection head changes which features the contrastive loss sees. Training a
 Predicts the features of a slowly updated copy of the network, without negative pairs.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 BYOL trains a predictor on one augmented view to match a target network on another. The target is a moving average of the online network, and a frozen ResNet-50 reaches 74.3% ImageNet linear accuracy.
 
@@ -673,7 +673,7 @@ The online network contains an encoder, a projector, and a predictor. The target
 Predicts the cluster assignment of one view from another. Introduced multi-crop augmentation.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SwAV uses a balanced online assignment to learned prototypes and swaps the assignment targets between views. Mixing small and large crops allows more views per image at modest additional compute.
 
@@ -686,7 +686,7 @@ SwAV turns the representation of each crop into an assignment over prototypes an
 A Siamese network without negative pairs, large batches or a momentum encoder. A stop-gradient prevents collapse.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SimSiam shares a backbone across two image views and adds a predictor on one branch. Removing the stop-gradient from the target branch causes collapse in the authors' experiments.
 
@@ -699,7 +699,7 @@ The two branches share encoder weights, and one branch predicts the other branch
 Avoids collapse by reducing redundancy between embedding dimensions.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Barlow Twins pushes cross-correlation between paired augmentations toward the identity. The diagonal encourages matching features across views, and the off-diagonal penalty discourages different feature dimensions from carrying redundant information.
 
@@ -712,7 +712,7 @@ For each batch, the model estimates correlations between every pair of embedding
 Studies training instability in self-supervised ViTs and how to reduce it.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MoCo v3 studies why self-supervised ViTs can produce acceptable scores despite unstable optimization. Freezing the random patch projection improves stability in the reported runs and reveals stronger linear evaluation results.
 
@@ -725,7 +725,7 @@ The experiments compare self-supervised combinations under a common ViT setup an
 Self-distillation with no labels. Its attention maps reveal object boundaries.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DINO matches a student to a centered, sharpened moving-average teacher across crops. The paper finds that ViTs with small patches learn useful object boundaries and strong nearest-neighbor classifiers without labels.
 
@@ -738,7 +738,7 @@ The student sees multiple augmented views, including small crops, while the teac
 A loss with separate variance, invariance and covariance terms that prevents collapse.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 VICReg matches embeddings across views, enforces a minimum standard deviation per dimension, and penalizes covariance across dimensions. The authors also test adding the variance term to other self-supervised methods.
 
@@ -751,7 +751,7 @@ The variance term keeps features spread across a batch, while the invariance ter
 Reusable visual features trained on 142M curated images.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DINOv2 combines self-distillation on the global embedding with masked patch supervision and distills a teacher with a billion parameters into smaller encoders. Frozen features are evaluated for image retrieval, segmentation, and monocular depth.
 
@@ -764,7 +764,7 @@ The training set is curated through retrieval and deduplication to cover diverse
 Adds extra input tokens that remove artifacts from ViT feature maps.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Registers give ViTs dedicated tokens for internal computation. This removes tokens with unusually large norms that otherwise appear in image regions with little visual information, producing smoother maps for dense tasks and object discovery.
 
@@ -777,7 +777,7 @@ The authors identify patch tokens with large norms in visually uninformative loc
 Removes feature map artifacts from existing ViTs without retraining.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Test-Time Registers identify neurons associated with patch artifacts associated with large norms and route their activations to an extra token during inference. The authors report cleaner spatial maps and gains on several dense tasks without updating the backbone.
 
@@ -790,7 +790,7 @@ The work first looks for channels that produce unusually large activations in se
 Fully open data, code and weights, with a clustering head built on nested Matryoshka representations.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Franca trains on ImageNet-21K and a ReLAION subset with nested prototype heads at different feature widths. Its experiments connect this hierarchical clustering to cleaner representations and more reproducible evaluations with frozen features.
 
@@ -803,7 +803,7 @@ The clustering projector groups examples at several feature widths, so nested su
 Scales self-supervised training to 7B parameters. Gram anchoring keeps dense features from degrading during long training.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DINOv3 constrains the Gram matrix of patch features against an earlier teacher snapshot during refinement. This retains local structure at large training scale and improves frozen dense transfer on natural and aerial imagery.
 
@@ -816,7 +816,7 @@ As long self-supervised runs improve global recognition, their patch maps can be
 Aligns matching patch features across views, with an objective derived from information theory.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 JEM derives losses for matched patches across views from an information-maximization objective. The paper scales the recipe to 7B parameters and reports strong panoptic segmentation with less training data than its DINOv3 comparison.
 
@@ -831,7 +831,7 @@ The model treats multiple views as observations of overlapping scene content and
 Predicts discrete visual tokens for masked patches, in the style of BERT.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 BEiT corrupts image patches and trains a ViT to recover discrete codes produced by a separate visual tokenizer. Fine-tuning experiments cover both ImageNet classification and semantic segmentation.
 
@@ -844,7 +844,7 @@ During training, one path splits the image into patches for the ViT, while an ex
 Masks 75% of the image and reconstructs the pixels with a light decoder.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MAE sends only visible patches through the encoder, then adds mask tokens in a small decoder for reconstruction. This asymmetric design makes a high mask ratio useful for both learning and training efficiency.
 
@@ -857,7 +857,7 @@ The encoder processes a small visible portion of the image and the decoder recon
 Masked image modeling with self-distillation and a tokenizer learned online.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 iBOT uses a moving teacher as an online target generator for masked patch tokens and distills the global class token as well. The paper links these patch targets to useful local features for dense transfer.
 
@@ -870,7 +870,7 @@ The teacher sees clean images, while the student sees patch masks and predicts d
 Masked image modeling reduced to raw pixel regression with a simple head.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SimMIM finds that moderately large random masks and a linear head predicting RGB values suffice for strong pretraining. The approach works with a hierarchical Swin backbone as well as standard image transformers.
 
@@ -883,7 +883,7 @@ The authors simplify three coupled choices in masked modeling: the placement and
 Predicts HOG features of masked regions instead of pixels.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MaskFeat compares several targets for masked video modeling and finds that oriented-gradient histograms offer good accuracy at low cost. The same objective also works on single frames for image pretraining.
 
@@ -896,7 +896,7 @@ MaskFeat predicts the features of a masked region from visible video context. Or
 One self-supervised objective for vision, speech and language.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 data2vec regresses contextualized hidden states from a teacher that sees the complete input. The student receives a masked input, and the same training idea is tested on image classification, speech recognition, and text understanding.
 
@@ -909,7 +909,7 @@ The teacher builds representations from the complete input, averaging contextual
 Matches the representation of a masked view to that of the full image. Works well with few labels.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MSN matches a global student embedding from visible patches to a teacher prediction from an unmasked view. Its frozen features perform well when only a small fraction of ImageNet labels are available.
 
@@ -922,7 +922,7 @@ The student can process only the visible patches, which preserves much of the tr
 Trains a semantic visual tokenizer as a better target for masked image modeling.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 BEiT v2 first distills a visual teacher into discrete semantic codes, then uses those codes as masked prediction targets. Its large model reports 56.7% mIoU when fine-tuned on ADE20K.
 
@@ -935,7 +935,7 @@ The first stage learns a codebook whose entries preserve semantic features from 
 A ViT with a billion parameters trained to reconstruct the CLIP features of masked patches.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 EVA reconstructs masked image features from a CLIP teacher conditioned on visible patches. The paper also finds that EVA initialization stabilizes large CLIP training and reduces the compute required relative to training from scratch.
 
@@ -948,7 +948,7 @@ EVA's masked objective borrows semantics from an existing image encoder aligned 
 Predicts the representations of missing image blocks rather than their pixels.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 I-JEPA asks a predictor to infer teacher embeddings for large target blocks from a spatially distributed context. The masking study finds that broad targets and informative context matter for learning semantic features.
 
@@ -961,7 +961,7 @@ During pretraining, a context encoder sees the visible region and a predictor is
 An updated transformer design pretrained to reconstruct CLIP features.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 EVA-02 scales a plain ViT with updated design choices and uses a strong CLIP teacher for masked supervision. The 304M model reaches 90.0% fine-tuned ImageNet accuracy with publicly accessible training data.
 
@@ -974,7 +974,7 @@ EVA-02 studies how far masked distillation from a strong teacher aligned with la
 Autoregressive pretraining that predicts image patches in order, like a language model.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 AIM trains on sequences of pixels grouped into patches, then evaluates the frozen encoder without the prediction head. A 7B model pretrained on two billion images reaches 84.0% on ImageNet.
 
@@ -987,7 +987,7 @@ AIM presents pretraining as next-patch prediction over a sequence of visual inpu
 Predicts the cluster assignments of masked patches.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CAPI clusters dense teacher features online and predicts the prototype assignments of hidden patches. A frozen ViT-L reports 83.8% ImageNet linear accuracy and 32.1% ADE20K linear mIoU.
 
@@ -1000,7 +1000,7 @@ CAPI learns prototypes over teacher patch features and uses the resulting cluste
 Trains self-supervised models on the same web data as CLIP and matches it on visual question answering.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Web-SSL controls for training data by using the same MetaCLIP image pool for visual SSL and CLIP. Pretraining from images alone remains competitive on VQA and keeps improving up to the tested 7B scale.
 
@@ -1013,7 +1013,7 @@ Web-SSL removes a common confound by comparing pretraining from images alone wit
 Develops a theory of JEPAs and a single regularizer, SIGReg, that replaces common training heuristics.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 LeJEPA adds a sketched test for isotropic Gaussian embeddings to a latent prediction objective. It trains without a momentum target or stop-gradient and reports 79% ImageNet linear accuracy for ViT-H/14.
 
@@ -1026,7 +1026,7 @@ LeJEPA constrains the embedding distribution toward an isotropic Gaussian while 
 An updated MAE with a harder pretraining task, trained on 2B web images.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Pixio revisits pixel reconstruction with a harder masking task, larger models, and web images selected by the authors' pipeline. The resulting features are tested in depth estimation, feed-forward 3D reconstruction, segmentation, and robot learning.
 
@@ -1039,7 +1039,7 @@ Pixio revisits which prediction task, architecture, and data pipeline are needed
 Predicts the next patch embedding with a causal transformer. No pixel reconstruction, discrete tokens or contrastive loss.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 NEPA predicts a stop-gradient next-patch embedding from previous patches. Pretraining on ImageNet-1K yields 85.3% top-1 after fine-tuning a ViT-L and also transfers to ADE20K segmentation.
 
@@ -1052,7 +1052,7 @@ NEPA embeds each patch and uses causal attention to predict the embedding of the
 Learns image boundaries and uses them as masked targets, aimed at depth estimation and other dense tasks.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 LingBot-Vision learns a dense boundary representation and uses tokens that encode boundaries as masked targets. The approach emphasizes sub-pixel spatial structure, and the paper benchmarks it against DINOv3 on dense prediction.
 
@@ -1069,7 +1069,7 @@ Encoders distilled from several pretrained models, such as CLIP, DINOv2 and SAM.
 Merges SAM and CLIP into a single backbone.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SAM-CLIP combines multi-task distillation with rehearsal to preserve both teachers' capabilities. The merged backbone uses CLIP semantics with SAM's spatial features for zero-shot semantic segmentation.
 
@@ -1082,7 +1082,7 @@ The shared backbone learns to imitate the teacher behaviors through separate out
 Distills CLIP, DINOv2 and SAM into one model.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 AM-RADIO projects one student's outputs toward global and spatial features from each teacher. Its architecture sweep produces E-RADIO, a model suited to efficient inference reported to run at least seven times faster than the teacher models in the paper.
 
@@ -1095,7 +1095,7 @@ The student uses several output projections to match the different feature forma
 Distills several vision models into a compact encoder for robot learning.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Theia preserves spatial representations while distilling multiple foundation models into smaller robot encoders. The study also examines whether the distribution of feature norms predicts downstream policy performance.
 
@@ -1108,7 +1108,7 @@ The evaluation targets manipulation policies that depend on spatial details such
 Multi-teacher distillation for classification, with teacher dropping to balance each teacher's influence.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 UNIC applies teacher losses through projectors attached at several depths and drops some teacher targets during training. The projectors are expendable once the student backbone has been trained.
 
@@ -1121,7 +1121,7 @@ The teacher projections attach at different depths, so supervision reaches inter
 Fixes feature shifts between resolutions and balances the teacher losses.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 RADIOv2.5 trains across resolutions with mosaic augmentation and balances target losses for teachers with different activation scales. Its token-compression option retains fine detail while limiting the tokens passed to a language model.
 
@@ -1134,7 +1134,7 @@ Teachers can differ in their native input resolution and in how much feature mag
 Distills one encoder from both 2D and 3D teachers.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DUNE tests how one student can learn from teachers with different objectives and data distributions. It evaluates shared data and encoding tailored to each teacher on 2D vision, 3D vision, and human perception tasks.
 
@@ -1147,7 +1147,7 @@ The paper asks how to combine teachers that are specialized for different domain
 Distills SigLIP 2 and DINOv3 together into dense and mixture-of-experts students.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SigLino studies data selection and relational distillation for joining SigLIP 2 semantics with DINOv3 spatial features. Its mixture-of-experts variant also initializes a grounding model with fusion in early layers.
 
@@ -1160,7 +1160,7 @@ SigLino studies which data examples and supervision schemes give useful transfer
 Distilled from SigLIP 2, DINOv3 and SAM 3, with better support for a range of resolutions.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 C-RADIOv4 updates the three teachers and releases SO400M and H students at similar compute to earlier RADIO models. A ViTDet inference option reduces the cost of processing images at high resolution.
 
@@ -1177,7 +1177,7 @@ Architectures that vision encoders are built on.
 Residual connections that made very deep networks trainable.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ResNet learns a residual function around identity shortcuts, reducing optimization problems as depth increases. The paper trains an ImageNet model with 152 layers and shows that the features transfer to COCO detection.
 
@@ -1190,7 +1190,7 @@ The residual block computes a learned update and adds it to a shortcut, often an
 Connects every layer in a block to all the layers after it.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DenseNet concatenates earlier feature maps within a block so later layers can reuse them directly. Narrow growth rates keep the parameter count low, and transition layers downsample between blocks.
 
@@ -1203,7 +1203,7 @@ Within a dense block, each layer receives a concatenation of previous feature ma
 Large ResNets with group normalization and weight standardization, pretrained for transfer to small datasets.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 BiT scales supervised ResNet pretraining and adapts the resulting backbone with a simple fine-tuning recipe. The largest setup reports gains on VTAB and on tasks with few labeled examples.
 
@@ -1216,7 +1216,7 @@ The recipe first scales supervised pretraining on large image classification col
 Splits an image into patches and processes them with a standard transformer.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ViT projects image patches of a fixed size to tokens and adds positional embeddings before applying standard self-attention. Pretraining at scale makes the resulting backbone competitive with convolutional models across transfer datasets.
 
@@ -1229,7 +1229,7 @@ The input projection groups nearby pixels into a sequence that can be processed 
 Trains ViTs on ImageNet alone with the help of a distillation token.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DeiT trains ViTs with a tuned augmentation and regularization recipe on ImageNet. Its extra distillation token learns a convolutional teacher's predictions through attention and can be combined with the class token at inference.
 
@@ -1242,7 +1242,7 @@ The training recipe uses strong augmentation and regularization so the backbone 
 A pyramid transformer without convolutions for detection and segmentation.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 PVT progressively reduces token resolution and shrinks keys and values inside attention. Its multiscale feature maps can replace a CNN pyramid in detection and segmentation systems.
 
@@ -1255,7 +1255,7 @@ A dense prediction head needs fine spatial features at several scales. PVT keeps
 A hierarchical transformer with attention in shifted local windows.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Swin alternates regular and shifted partitions so information moves between neighboring windows as depth increases. Patch merging builds a multiscale pyramid, and windowed attention keeps cost linear in image area.
 
@@ -1268,7 +1268,7 @@ At each stage, attention operates within local windows. The next block shifts th
 Stacks convolution and attention stages in one network.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CoAtNet combines depthwise convolution and relative attention in progressively downsampled stages. The experiments vary the size of the pretraining dataset to measure how the hybrid architecture trades inductive bias against capacity.
 
@@ -1281,7 +1281,7 @@ CoAtNet asks how to combine the data efficiency of convolution with the capacity
 Studies how data size, augmentation and regularization trade off when training ViTs.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 AugReg jointly sweeps data, model size, regularization, and compute for ViTs. With sufficient training and augmentation, public ImageNet-21K runs match or beat checkpoints trained on the much larger private JFT dataset.
 
@@ -1294,7 +1294,7 @@ The study treats augmentation and regularization as part of the scaling budget. 
 Scales Swin to 3B parameters and images up to 1,536 pixels on each side.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Swin V2 uses post-normalization and scaled cosine attention to stabilize large models. Continuous relative position bias helps transfer weights between window sizes when the resolution increases for fine-tuning.
 
@@ -1307,7 +1307,7 @@ The original shifted-window hierarchy is retained, but its attention and normali
 A pure convolutional network modernized with design choices from ViTs.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ConvNeXt modernizes ResNet step by step with larger depthwise kernels, revised stage ratios, and LayerNorm. The resulting convolutional backbone is evaluated against Swin on ImageNet, COCO, and ADE20K.
 
@@ -1320,7 +1320,7 @@ The paper begins with a ResNet and changes its training procedure and architectu
 Shows that a plain ViT with a single feature scale works well for object detection.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ViTDet builds a feature pyramid by rescaling one ViT feature map and uses mostly local attention with occasional cross-window mixing. A detector using MAE pretraining reaches 61.3 COCO box AP.
 
@@ -1333,7 +1333,7 @@ ViTDet starts with a conventional ViT checkpoint, typically pretrained with MAE,
 Alternates local block attention with global grid attention.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MaxViT combines MBConv with attention over local blocks and a sparse global grid. Repeating the block gives a hierarchical backbone with global interactions and linear attention complexity in image area.
 
@@ -1346,7 +1346,7 @@ Block attention exchanges information among nearby pixels, and grid attention co
 A simpler supervised training recipe that brings plain ViTs level with newer architectures.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DeiT III simplifies augmentation and supervised optimization for plain ViTs and evaluates them at different scales and resolutions. The results provide a stronger supervised baseline for assessing architectural and self-supervised improvements.
 
@@ -1359,7 +1359,7 @@ DeiT III revisits the baseline before attributing better scores to a new encoder
 A large convolutional model built on deformable convolutions.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 InternImage scales a CNN using deformable operators that learn where to sample. Its largest backbone reports 65.4 COCO detection mAP and 62.9 ADE20K segmentation mIoU under the paper's experimental settings.
 
@@ -1372,7 +1372,7 @@ Each deformable operator learns offsets and weights for the positions it samples
 One set of weights that works across many patch sizes.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 FlexiViT changes patch size during training and resizes patch embeddings and position parameters to match. A single checkpoint can therefore trade token count for quality at inference and transfer to dense prediction tasks.
 
@@ -1385,7 +1385,7 @@ Different patch sizes normally change the shape of a ViT's embedding kernel and 
 Redesigns ConvNeXt for masked autoencoder pretraining.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ConvNeXt V2 pairs a fully convolutional masked autoencoder with Global Response Normalization to promote diversity across channels. The authors evaluate models from 3.7M to 650M parameters across classification and dense tasks.
 
@@ -1398,7 +1398,7 @@ The masked autoencoder must work with a convolutional feature pyramid while avoi
 A recipe for stable training of a ViT with 22 billion parameters.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ViT-22B uses modest architecture and parallelization changes to keep a 22B vision transformer stable and efficient to train. The paper also studies robustness, shape bias, fairness, and transfer with a frozen encoder as scale increases.
 
@@ -1411,7 +1411,7 @@ ViT-22B shows how scaling becomes an engineering problem as well as an architect
 Uses scaling laws to choose the model shape. SigLIP's So400m comes from here.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SoViT fits scaling laws for depth, width, and other shape choices at a fixed compute budget. Its 400M model approaches much larger ViTs on ImageNet while using less inference compute.
 
@@ -1424,7 +1424,7 @@ The study fits compute and accuracy surfaces across ViT shape choices. A model w
 A hierarchical transformer stripped down to the basics and pretrained with MAE. Used in SAM 2.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Hiera removes several specialized components from a multiscale transformer and recovers spatial inductive bias with masked autoencoder pretraining. Its hierarchy is evaluated on both image and video recognition.
 
@@ -1437,7 +1437,7 @@ Hiera's hierarchy downsamples tokens in stages, and local mask units make MAE pr
 Packs images of any resolution and aspect ratio into one training sequence.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 NaViT packs patch sequences and masks attention between images in the same batch. It keeps each image's aspect ratio and lets deployment choose a resolution appropriate to the available compute.
 
@@ -1450,7 +1450,7 @@ Patch n' Pack fits examples with different resolutions into a training sequence 
 A vision backbone built on bidirectional state space models.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Vision Mamba runs state-space processing in both directions over positional image tokens. Its tests at high resolution report lower memory use and faster feature extraction than the DeiT baseline.
 
@@ -1463,7 +1463,7 @@ Vim flattens image patches, adds position information, and scans the sequence wi
 A state space backbone that scans the image along four directions.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 VMamba's cross-scan traverses a feature map in multiple directions and merges the resulting state-space features. Its hierarchical backbone is tested on classification, object detection, and semantic segmentation.
 
@@ -1476,7 +1476,7 @@ VMamba converts a grid of spatial features into several ordered sequences, appli
 A hybrid backbone with Mamba blocks first and self-attention in the final layers.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MambaVision redesigns the state-space mixer for visual context and adds self-attention in the later stages. Ablations find that the final attention blocks help capture spatial relationships across distant regions.
 
@@ -1489,7 +1489,7 @@ The revised mixer processes visual context with a state-space path and an additi
 Updates the plain ViT with changes to normalization, activation, position encoding and gating from the past five years.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ViT-5 tests component changes within a plain ViT across understanding and generation. In the authors' SiT diffusion setup, the updated backbone lowers FID from 2.06 to 1.84.
 
@@ -1502,7 +1502,7 @@ ViT-5 changes normalization, gating, position treatment, and activation function
 Processes a scene as a series of glimpses and stores them in a shared canvas that covers the whole scene.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CanViT writes sequential glimpses into latent memory indexed by position in the scene so later predictions can use the accumulated spatial context. The paper evaluates frozen features for segmentation even when given only one glimpse at low resolution.
 
@@ -1519,7 +1519,7 @@ Small or fast encoders for phones, edge devices, and use in real time.
 Inverted residual blocks with linear bottlenecks, designed for low memory use on phones.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MobileNetV2 expands a narrow input, applies a depthwise convolution, and projects back to a narrow output without a nonlinear bottleneck. The paper uses the same blocks for mobile classification, detection, and segmentation.
 
@@ -1532,7 +1532,7 @@ The narrow input expands through a pointwise convolution, receives spatial filte
 Scales network depth, width and input resolution together.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 EfficientNet searches for a compact baseline and scales its depth, width, and image resolution with a shared compound coefficient. The resulting family also transfers to small datasets such as Flowers and CIFAR-100.
 
@@ -1545,7 +1545,7 @@ EfficientNet searches for an efficient starting CNN, then balances increases in 
 Smaller networks that train faster, found with architecture search and trained on progressively larger images.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 EfficientNetV2 selects operators with architecture search that considers training cost. During progressive learning, it increases augmentation and regularization as image resolution grows to preserve accuracy while speeding up early training.
 
@@ -1558,7 +1558,7 @@ The architecture search includes training speed in its objective and favors some
 A lightweight hybrid of convolutions and transformers for mobile devices.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MobileViT uses convolutions to extract local features, unfolds them into patches for transformer mixing, then folds and fuses the result. A model with roughly six million parameters achieves 78.4% ImageNet top-1.
 
@@ -1571,7 +1571,7 @@ MobileViT blocks encode nearby pixels with convolution, arrange local feature pa
 Multi-scale linear attention for fast dense prediction at high resolution.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 EfficientViT aggregates tokens at several scales before lightweight linear attention. This gives dense predictions both local detail and global context, with latency evaluated across mobile, edge, and server hardware.
 
@@ -1584,7 +1584,7 @@ The attention module builds tokens at several receptive field sizes and uses a l
 A pure transformer designed around latency measured on a phone.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 EfficientFormer uses measured mobile latency to guide where to keep feature maps in a layout suitable for convolutions and where to use attention. Its L1 model reports 79.2% ImageNet top-1 at 1.6 ms on iPhone 12 with Core ML.
 
@@ -1597,7 +1597,7 @@ The authors look at the actual cost of layers and reshaping operations when comp
 Small transformers distilled from large models during pretraining.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 TinyViT caches sparse teacher predictions to make distillation using large datasets affordable for small transformers. The checkpoint with 21 million parameters reaches 84.8% ImageNet top-1 and is evaluated on downstream transfer.
 
@@ -1610,7 +1610,7 @@ Instead of running a large teacher every time an image is seen, the distillation
 Speeds up existing ViTs by merging similar tokens, without retraining.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ToMe uses lightweight matching to combine redundant tokens as they move through the network. The paper tests pretrained image, audio, and video transformers and measures how throughput affects accuracy.
 
@@ -1623,7 +1623,7 @@ ToMe splits tokens into groups, cheaply identifies similar pairs, and merges sel
 A hybrid network that fuses the branches used during training for faster inference.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 FastViT folds branches and skip paths into a simple operator for inference, reducing memory access. The paper measures latency on a phone and a desktop GPU and evaluates transfer to dense tasks.
 
@@ -1636,7 +1636,7 @@ The RepMixer uses branches during training that can be combined algebraically in
 A mobile CNN that borrows design choices from lightweight ViTs.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 RepViT separates token mixing from channel mixing in a lightweight CNN and reparameterizes its blocks at deployment. The authors report more than 80% ImageNet top-1 at 1 ms on an iPhone 12.
 
@@ -1649,7 +1649,7 @@ The design keeps convolutional operators while borrowing the separation between 
 Compresses CLIP by inheriting part of its weights and imitating its image-text similarity scores.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 TinyCLIP initializes smaller towers from selected teacher weights and trains them to match cross-modal affinity distributions. The paper evaluates compression at several sizes on zero-shot classification and transfer tasks.
 
@@ -1662,7 +1662,7 @@ Affinity mimicking teaches the student how the teacher ranks a batch of image–
 CLIP models optimized for low latency trained on a dataset that stores captions and embeddings from larger models.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MobileCLIP stores extra captions and teacher embeddings so small towers can learn from expensive teachers without recomputing their outputs every step. The released family is designed for fast retrieval and classification on a device.
 
@@ -1675,7 +1675,7 @@ The dataset records multiple forms of supervision, including synthetic captions 
 Combines a universal inverted bottleneck block with architecture search. Runs fast on phone CPUs, GPUs and accelerators.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MobileNetV4 searches over a common inverted bottleneck that can express several convolutional block designs. It adds mobile multi-query attention and evaluates speed across CPUs, GPUs, DSPs, and accelerators.
 
@@ -1688,7 +1688,7 @@ The search space places depthwise operations at different points around the inve
 Introduces FastViTHD, a hybrid encoder that outputs fewer tokens at high resolution.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 FastVLM reduces the number of visual tokens produced at high resolution through the encoder's own downsampling. This cuts time to first token in LLaVA experiments while retaining the detail needed for document questions.
 
@@ -1701,7 +1701,7 @@ FastViTHD is designed to preserve enough information to read an image at high re
 Improves MobileCLIP with better teachers and captions.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MobileCLIP2 improves its teacher ensemble with encoders trained on DFN data and captioners fine-tuned on diverse datasets. Ablations show that the temperature for distillation matters and that captions from different generators can complement one another.
 
@@ -1714,7 +1714,7 @@ The improved data pipeline includes multiple caption generators and better teach
 Distills several expert encoders into a large proxy teacher, then into one small encoder.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 EUPE first aggregates diverse experts into a large proxy model, then distills it into a compact student. The authors find that distillation in two stages improves transfer with a small backbone on both image understanding and vision-language tasks.
 
@@ -1733,7 +1733,7 @@ Models that predict masks, depth, 3D structure or human pose.
 Learns 3D structure by completing one view of a scene from another.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CroCo v2 reconstructs masked regions of a target image using a second view of the same scene. Real image pairs and relative position encoding make the learned features useful for stereo and optical flow.
 
@@ -1746,7 +1746,7 @@ Training masks the target image and lets the decoder use the visible target patc
 Promptable segmentation with a heavy image encoder that runs once per image.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SAM caches an image embedding, then uses a small decoder to produce masks from points, boxes, or prior masks. Its interactive data engine collected over a billion masks on about 11 million images.
 
@@ -1759,7 +1759,7 @@ The image encoder is the expensive shared stage. A separate prompt encoder descr
 Predicts a 3D point for every pixel in a pair of images, without known camera parameters.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DUSt3R regresses dense pointmaps for both views into a shared coordinate frame. For larger collections, a global alignment stage reconciles overlapping pairwise predictions and yields a common reconstruction.
 
@@ -1772,7 +1772,7 @@ The network predicts where pixels from a pair lie in 3D directly, sidestepping t
 Trains a depth estimator built on DINOv2 with synthetic labels and pseudo-labeled real images.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Depth Anything V2 trains a depth teacher on synthetic scenes, then uses its predictions on real images to supervise smaller students. Fine-tuning with metric labels yields checkpoints that estimate absolute distances.
 
@@ -1785,7 +1785,7 @@ The first stage uses synthetic images because their depth surfaces can be labele
 Adds a local feature head to DUSt3R for image matching.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MASt3R learns dense local descriptors alongside the pointmaps from DUSt3R. It uses reciprocal matching to recover correspondences efficiently and reports substantial gains on the Map-free localization benchmark.
 
@@ -1798,7 +1798,7 @@ The geometry backbone still predicts points, while a second head learns descript
 Extends promptable segmentation to video with a Hiera encoder and streaming memory.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SAM 2 stores information from earlier frames and prompts in a streaming memory, which guides masks in later frames. The study reports stronger video segmentation accuracy with roughly a third as many user interactions.
 
@@ -1811,7 +1811,7 @@ For video, prompts can specify an object in one frame and the decoder uses the m
 ViTs pretrained on 300M images of people at a resolution of 1024 pixels.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Sapiens uses masked pretraining on a curated collection of human images before specializing for pose, body parts, depth, and surface normals. The study finds benefits from data drawn from the target domain at matched compute.
 
@@ -1824,7 +1824,7 @@ Sapiens devotes its pretraining budget to detailed photos of people and uses mas
 Predicts camera parameters, depth, 3D points and tracks across views in one forward pass.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 VGGT predicts several scene properties jointly from image tokens in a single forward pass. Its pretrained features also improve downstream non-rigid tracking and feed-forward novel-view synthesis in the reported experiments.
 
@@ -1837,7 +1837,7 @@ VGGT alternates attention that mixes patches within each frame with attention th
 Predicts depth and camera rays from any number of views with a plain transformer. Camera poses are optional.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Depth Anything 3 represents geometry with paired depth and ray predictions to unify single-view and multi-view inputs. Training with a teacher and student preserves fine detail while providing geometrically consistent outputs across views.
 
@@ -1850,7 +1850,7 @@ Depth Anything 3 treats depth and ray directions as a common representation for 
 Detects, segments and tracks every instance of a concept given as a short phrase or an example image.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SAM 3 extends prompting from a specific object to all instances of a concept. A separate presence head helps the model decide whether the concept exists before it localizes and segments instances.
 
@@ -1863,7 +1863,7 @@ SAM 3 accepts phrases or exemplar images that identify a category concept, and i
 Learns 3D features without labels by predicting cameras and 3D Gaussians and rendering the views back.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 E-RayZer learns multi-view geometry by predicting explicit cameras and 3D scene representations that reconstruct the input views. The learned encoder improves pose estimation over its latent view-synthesis predecessor.
 
@@ -1876,7 +1876,7 @@ The training task reconstructs an explicit 3D scene from multiple images without
 Scales Sapiens to 1B images and 5B parameters and adds a contrastive objective.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Sapiens2 combines masked reconstruction with contrastive supervision to capture both appearance and semantics. The larger training recipe improves segmentation of body parts and surface normals and extends the model family to pointmaps and albedo.
 
@@ -1893,7 +1893,7 @@ Encoders that model time as well as space.
 A slow pathway for appearance and a lightweight fast pathway for motion.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SlowFast samples frames at two rates and exchanges information through lateral connections. A narrow branch that samples more frames makes motion information affordable, while the branch that samples fewer frames carries detailed appearance.
 
@@ -1906,7 +1906,7 @@ The slow branch processes relatively few frames with higher channel capacity, pr
 Splits attention into separate temporal and spatial steps.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 TimeSformer compares attention patterns for frame tokens and finds divided space–time attention effective. The factorization makes much longer clips feasible and is evaluated on Kinetics action recognition.
 
@@ -1919,7 +1919,7 @@ TimeSformer extracts a patch sequence per frame, then compares ways to exchange 
 Compares several ways to factorize a video transformer over space and time.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ViViT compares joint attention, separate spatial and temporal encoders, and other factorized designs. Its experiments show how initialization from image models and regularization help train video transformers on smaller datasets.
 
@@ -1932,7 +1932,7 @@ ViViT builds visual tokens from sampled frames or short spatiotemporal volumes a
 Masked autoencoding for video with 90 to 95% of the input masked.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 VideoMAE masks the same spatial positions across frames to limit easy copying between adjacent frames. With very high masking, a vanilla ViT learns transferable video features even without extra pretraining data.
 
@@ -1945,7 +1945,7 @@ The masking pattern hides a spatial patch across many frames so the decoder cann
 Extends CLIP to action recognition with cross-frame attention and prompts conditioned on the video.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 This X-CLIP adapts a CLIP model trained on images to action classification using cross-frame communication and prompts conditioned on the video. The authors evaluate this adaptation in both zero-shot and few-shot protocols.
 
@@ -1958,7 +1958,7 @@ The method inserts cross-frame attention into the visual pathway so frames can c
 Scales VideoMAE to a billion parameters by masking the decoder input as well.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 VideoMAE V2 gives both the encoder and decoder only subsets of spatiotemporal tokens during pretraining. The lower reconstruction cost makes a video ViT with a billion parameters practical and transfers to several recognition benchmarks.
 
@@ -1971,7 +1971,7 @@ The encoder mask reduces how many tokens go into the heavy ViT, and a second sel
 Aligns video, infrared, depth and audio with a frozen language encoder.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 LanguageBind freezes a video-language text tower and aligns several sensor encoders to it with contrastive training. Text acts as the common reference for comparing modalities without direct pairings between all of them.
 
@@ -1984,7 +1984,7 @@ The text tower starts from video–language pretraining and remains fixed as bra
 A general video encoder pretrained on 36M captioned videos and 582M clips with noisy text.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 VideoPrism first learns semantic video representations with text and then distills global and local features through masked video modeling. The paper tests a frozen encoder on action understanding, retrieval, and scientific footage.
 
@@ -1997,7 +1997,7 @@ The first stage aligns clips and text to teach the model what a clip depicts. A 
 Trains in three stages: masked video modeling, multimodal contrastive learning and next-token prediction.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 InternVideo2 builds motion features with masking, aligns video with audio and text, then adds autoregressive dialogue training. The paper evaluates encoders up to 6B parameters on recognition, retrieval, and understanding of long videos.
 
@@ -2010,7 +2010,7 @@ Training progresses from learning video content, to putting video, sound, and la
 Learns video features by predicting masked regions in feature space.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 V-JEPA predicts held-out spatiotemporal features from visible context using a teacher encoder. A frozen model trained only on video works on tasks that emphasize motion and classification on still images.
 
@@ -2023,7 +2023,7 @@ A predictor sees the visible spatiotemporal regions and estimates embeddings tha
 Trains V-JEPA on over 1M hours of video and applies it to robot planning.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 V-JEPA 2 learns from web video before adding action conditioning with a much smaller robot trajectory set. The paper demonstrates visual goal-conditioned planning and separately evaluates frozen video understanding and action anticipation.
 
@@ -2036,7 +2036,7 @@ The main model learns predictive video features before receiving action labels. 
 Extends Perception Encoder to audio, with joint embeddings for audio, video and text.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 PE-AV aligns audio, video, text, and different kinds of captions with ten pairwise contrastive objectives. The ablations show how additional pairing types improve zero-shot performance across modalities.
 
@@ -2049,7 +2049,7 @@ PE-AV learns a joint space from paired audio, video, and captions, with separate
 Selects patches the way a video codec does and encodes only the 3.1 to 25% that carry the most information.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 OneVision-Encoder treats video as sparse visual evidence and uses a shared 3D positional encoding for the retained tokens. Cluster discrimination pretraining supports both object identity and motion with fewer tokens sent to the language model.
 
@@ -2062,7 +2062,7 @@ The encoder borrows the distinction between visual content that changes and cont
 A causal backbone that processes video frame by frame for perception, reconstruction and action.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 OmniStream uses causal attention and 3D position encoding so frame features can be computed as frames arrive. A frozen backbone is tested for streaming reconstruction, visual reasoning, and previously unseen manipulation tasks.
 
@@ -2075,7 +2075,7 @@ Causal attention constrains the encoder to the frames available so far, making i
 Applies the predictive loss to visible tokens as well as masked ones, for better dense features.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 V-JEPA 2.1 supervises visible and masked tokens to make local features useful across space and time. The paper probes depth and navigation alongside action recognition to check that stronger dense features do not come at the expense of global transfer.
 
@@ -2088,7 +2088,7 @@ The revised recipe distributes supervision through multiple layers and increases
 Encodes full anchor frames plus only the patches that change between them, based on codec motion vectors and residuals. Trained from scratch without labels.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Mage-ViT uses motion and residual signals from compressed video to select changing patches between anchor frames. Integrated into Mage-VL, the encoder improves video understanding while reducing actual inference time in the reported setup.
 
@@ -2101,7 +2101,7 @@ The model reads a sparse set of anchor frames and allocates patches in predicted
 Image and video encoders trained with a CLIP objective with layers that use small experts.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MoE-ViE compares layouts with smaller experts against dense encoders and conventional mixtures of experts. Load balancing and a specialized kernel help the quality gains translate into practical inference latency.
 
@@ -2114,7 +2114,7 @@ Finer experts give the encoder more combinations of active parameters per token 
 Brings the LeJEPA objective to video. Random token dropping cuts the pretraining cost.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 LeVJEPA regularizes embeddings across global and local clip views and uses random token dropping to reduce training cost. Compared with DINOv2 trained on individual frames at matched compute, the largest improvement is on tests that emphasize motion.
 
@@ -2127,7 +2127,7 @@ A single encoder sees multiple views of a video and is trained to align them wit
 Takes codec data as input and condenses each video segment into a few learned tokens.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CoVisco learns compact segment tokens inside the backbone and retains optional dense patches for detailed reasoning. The configuration that uses abstract tokens alone represents 64 frames with 400 visual tokens in the reported evaluation.
 
@@ -2140,7 +2140,7 @@ CoVisco lets a small set of abstract tokens collect information inside each segm
 Chooses where to look next based on what it has already seen. Samples finely near the gaze and coarsely elsewhere.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Ocula predicts the next gaze location from sparse observations and reuses those observations across questions. With matched patch and token budgets for the language model, it improves six of eight video QA benchmarks over uniform sampling.
 
@@ -2153,7 +2153,7 @@ The next glimpse is chosen from a representation built with sparse observations 
 A causal video encoder that keeps a fixed amount of memory for past frames and scales to millions of tokens.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CausalViT mixes tokens bidirectionally within each frame but processes frames causally across time. A bounded history representation makes long streams feasible while preserving spatial information for each observed frame.
 
@@ -2170,7 +2170,7 @@ Methods that turn coarse encoder features into features for individual pixels.
 Uses multiple views of the same image to reconstruct a feature map at a higher resolution.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 FeatUp learns a detailed feature map that reproduces the base encoder's observations under image transformations. A guided feed-forward variant and an implicit variant fitted to each image trade speed against flexibility.
 
@@ -2183,7 +2183,7 @@ FeatUp views the original backbone's output as a coarse observation of an underl
 Combines several views of an image to sharpen features at low cost.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 FeatSharp joins image-guided upsampling with a mosaic of detailed tiles, then reconciles them using local attention. The sharper maps improve dense predictions and can serve as distillation targets for RADIO.
 
@@ -2196,7 +2196,7 @@ FeatSharp preserves local detail by encoding tiles separately and placing their 
 An upsampler that queries coordinates and uses the original image as a guide.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 LoftUp queries coarse features with coordinate-aware cross-attention guided by the original image. It trains by distilling its own predictions at high resolution and supports output grids at varying resolutions.
 
@@ -2209,7 +2209,7 @@ LoftUp treats feature extraction at high resolution as querying a continuous coo
 A lightweight upsampler that uses attention for any output resolution.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 JAFAR attends from detailed image features to semantic keys from a frozen backbone. Training at modest upsampling ratios generalizes to much finer output grids without labels at high resolution.
 
@@ -2222,7 +2222,7 @@ High resolution image features generate queries and modulate the coarse keys so 
 Upsamples features from any backbone to any resolution without retraining.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 AnyUp uses a representation independent of the input feature space and windowed attention to lift coarse maps onto a finer grid. The same trained upsampler is tested on feature extractors it did not see during training.
 
@@ -2235,7 +2235,7 @@ Many learned upsamplers assume the input features are from a particular checkpoi
 Upsamples features from any backbone with local attention guided by the input image.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 NAF computes local cross-scale weights from the image at its original resolution and applies them to arbitrary backbone features. This avoids training a separate upsampler for each feature space and also transfers to image restoration.
 
@@ -2254,7 +2254,7 @@ Global descriptors for finding the same object or place across changes in viewpo
 A trainable VLAD pooling layer for place recognition.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 NetVLAD learns which local descriptors to assign to each cluster and pools their residuals into a global vector. A weakly supervised ranking loss uses Street View images of the same places over time.
 
@@ -2267,7 +2267,7 @@ Each spatial descriptor contributes to several learned visual clusters through s
 A trainable pooling layer that generalizes max and average pooling, used for image retrieval.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 GeM learns the exponent of a generalized mean over each feature channel. Structure-from-motion reconstructions supply training pairs automatically, and the learned pooling improves landmark retrieval.
 
@@ -2280,7 +2280,7 @@ The pooling exponent controls how much strong local responses dominate a channel
 Global and local features from a single model, for image retrieval and re-ranking.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DELG combines generalized-mean pooling for initial retrieval with attentive local descriptors for geometric re-ranking. A learned compression layer keeps the local descriptors compact enough for matching.
 
@@ -2293,7 +2293,7 @@ DELG uses a single image pass to produce a compact descriptor for fast search an
 Place recognition with frozen self-supervised features, without retraining or fine-tuning.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 AnyLoc aggregates patch descriptors from frozen self-supervised models into one embedding per place. It evaluates the same approach across varied domains such as indoor, aerial, underwater, and subterranean scenes.
 
@@ -2306,7 +2306,7 @@ Patch features from a frozen self-supervised model are collected over the scene 
 Pools fine-tuned DINOv2 features with optimal transport and discards uninformative patches.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SALAD assigns local descriptors to clusters with Sinkhorn optimal transport. A dustbin absorbs unhelpful regions before pooling, and a fine-tuned DINOv2 supplies the patch features.
 
@@ -2319,7 +2319,7 @@ Sinkhorn normalization distributes patch assignments across learned clusters whi
 One global descriptor trained on several datasets for place recognition, landmark retrieval and visual localization.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MegaLoc mixes supervision from several retrieval datasets to learn one descriptor for related tasks. On LaMAR, replacing the retrieval stage alone improves an existing visual localization pipeline.
 
@@ -2336,7 +2336,7 @@ Keypoints and descriptors for matching the same points across photos. [LightGlue
 A self-supervised network that detects keypoints and computes their descriptors in one forward pass.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SuperPoint applies perspective warps to unlabeled images to generate more repeatable keypoint supervision. A single fully convolutional network then predicts point locations and local descriptors for matching.
 
@@ -2349,7 +2349,7 @@ SuperPoint starts with a detector trained on synthetic shapes. It then observes 
 One CNN that works as both keypoint detector and dense descriptor.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 D2-Net detects distinctive activations late in a dense CNN feature map, using the same features as descriptors. Training correspondences come from structure-from-motion, and the paper evaluates day–night and indoor localization.
 
@@ -2362,7 +2362,7 @@ D2-Net extracts a dense activation map and selects keypoints where the same repr
 Learns detection and description end to end with reinforcement learning.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DISK samples local features from a learned distribution and rewards correct matches with a policy-gradient objective. It trains the detector and descriptor together and obtains dense matches that remain discriminative.
 
@@ -2375,7 +2375,7 @@ DISK treats keypoint selection and correspondence as stochastic during training,
 Computes descriptors only at keypoints, using sampling positions learned for each one.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ALIKED learns deformable sampling offsets around each detected point and describes only those points. This avoids a full dense descriptor map and supports efficient matching, reconstruction, and relocalization.
 
@@ -2388,7 +2388,7 @@ ALIKED's descriptor head learns where to gather supporting features around each 
 A lightweight CNN for sparse or semi-dense matching on devices with limited compute.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 XFeat keeps early processing lightweight and preserves resolution for correspondences. The same encoder can return fast sparse keypoints or refine a semi-dense set of matches, with results reported in real time on a laptop CPU.
 
@@ -2405,7 +2405,7 @@ Embedding models that put images, text and other inputs in one space for search.
 An image encoder aligned to the embedding space of Nomic Embed Text v1.5.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Nomic Embed Vision locks a pretrained text tower and optimizes an image tower against its existing embeddings. This supports image-to-text and text-to-image retrieval within the same space used for text search.
 
@@ -2418,7 +2418,7 @@ The method reverses the locked tower setup commonly used with a pretrained image
 Multilingual image-text embeddings. Vectors can be shortened to save storage.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 jina-clip-v2 alternates between training on pairs of text and pairs of images and captions. Multilingual captions and visually rich documents broaden retrieval coverage, and the embedding can be truncated to trade storage against quality.
 
@@ -2431,7 +2431,7 @@ The text branch is trained with text relationships as well as paired images and 
 A general embedding model for images, videos and document pages, released with the MMEB-V2 benchmark.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 VLM2Vec-V2 learns embeddings from multiple kinds of visual and textual inputs using one contrastive framework. MMEB-V2 adds tasks such as temporal grounding, video classification, and retrieval of visually rich document pages.
 
@@ -2444,7 +2444,7 @@ VLM2Vec-V2 gives a single multimodal model both query and candidate inputs and l
 Embeds text, images, document pages and video in one space, with inputs up to 32k tokens.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Qwen3-VL-Embedding moves from contrastive training at scale to distillation from a relevance model. Its companion cross-encoder scores query–document pairs jointly and can re-rank an initial set of embedding matches.
 
@@ -2457,7 +2457,7 @@ The embedding branch uses the pretrained Qwen3-VL model as a common front end fo
 An open embedding model for text, images, audio and video. Loads only the modality encoders you need.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 EmbeddingGemma 2 combines a smaller backbone with dedicated modality encoders and a curriculum that expands modalities and objectives over time. The report uses the same model to evaluate retrieval using text, across modalities, and with mixed inputs.
 
@@ -2470,7 +2470,7 @@ EmbeddingGemma 2 uses a shared output space even when the requested input requir
 Embeds interleaved text, images, audio and video with sound. Output vectors can be shortened to save index space.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 WeMM-Embedding-Omni combines broad contrastive alignment, multi-teacher distillation, and joint training on closed-set decisions. Its audio–video tests show a clear advantage from encoding sound and visual content together.
 
@@ -2487,7 +2487,7 @@ Vision towers designed or adapted for a specific multimodal model.
 The ViT with 6 billion parameters from the original InternVL, for 224 × 224 images.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 InternVL scales its visual tower to 6B parameters and progressively aligns it with a language model. The paper tests the encoder for dense vision, zero-shot image and video retrieval, and multimodal conversation.
 
@@ -2500,7 +2500,7 @@ The original InternVL aligns a large pretrained vision stack with language progr
 Encodes images and video at their native resolution.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 OryxViT retains native input sizes, while a separate compressor adjusts the number of tokens passed downstream by up to 16 times. Oryx uses this interface for images, videos, and multi-view scenes.
 
@@ -2513,7 +2513,7 @@ A standard square crop can discard small details in an unusually shaped image, a
 The InternViT variant for inputs of 448 pixels, trained further with next-token prediction before multimodal fine-tuning.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 InternVL 2.5 continues training InternViT features at high resolution with a language modeling objective. The report studies the scale of the encoder and language model together and includes tests on documents, multiple images, and grounding.
 
@@ -2526,7 +2526,7 @@ The paper evaluates InternVL 2.5 as a family, with changes to training data, ima
 A ViT trained from scratch that preserves the input resolution and uses window attention to reduce compute.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Qwen2.5-VL uses mostly windowed attention to make processing at the input resolution affordable and retains some global attention. The full model uses these features for document parsing, video understanding, and point or box grounding.
 
@@ -2539,7 +2539,7 @@ Windowed processing lowers the cost of reading many visual patches while periodi
 The visual encoder in Kimi-VL preserves the input resolution and starts from SigLIP weights.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MoonViT adapts SigLIP weights for inputs of different sizes and reduces the visual tokens sent to Kimi-VL's language decoder. The model report evaluates document pages at high resolution and long video within the same system.
 
@@ -2552,7 +2552,7 @@ MoonViT turns images of varying size into an output sequence for the Kimi-VL mix
 SAM and CLIP in series with a token compressor between them, from DeepSeek-OCR.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DeepEncoder first extracts fine spatial features, compresses the visual sequence, then adds semantic processing. The paper uses OCR to measure how much text can be recovered from a small budget of visual tokens.
 
@@ -2565,7 +2565,7 @@ The early segmentation oriented vision stage processes high resolution pages bef
 Swaps DeepEncoder's CLIP stage for a small language model that reorders visual tokens by content. From DeepSeek-OCR 2.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DeepEncoder V2 contextualizes compressed visual tokens with an encoder that learns to read them in an order learned from the page content. The report connects this change to improved document OCR at a similarly compact token budget.
 
@@ -2578,7 +2578,7 @@ DeepSeek-OCR 2 replaces a largely fixed visual ordering with a second stage that
 A vision encoder initialized from a language model pretrained on text instead of CLIP.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Penguin-VL uses initialization from a language model for its visual transformer and studies it against encoders pretrained with contrastive learning. The gains in its comparisons are most apparent on document and video tasks that require close attention to detail.
 
@@ -2591,7 +2591,7 @@ Penguin-Encoder adapts a Transformer pretrained on text to visual input, giving 
 Finds that encoding image slices beats global encoding, and compresses tokens inside the ViT.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 LLaVA-UHD v4 processes slices at high resolution and compresses tokens in early transformer layers. The paper reports 55.8% fewer FLOPs for visual encoding while maintaining or improving its baseline on OCR, VQA, and document benchmarks.
 
@@ -2604,7 +2604,7 @@ The paper separates the cost of seeing a large image from the cost of carrying a
 Conditions each image's features on earlier images to catch small changes between them.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 The stateful encoder lets visual features directly use evidence from earlier inputs before reaching the language model. Experiments cover controlled differencing, spatial aggregation, and longitudinal image comparisons.
 
@@ -2621,7 +2621,7 @@ The stateful design allows the visual encoder to compare inputs directly before 
 Masked pretraining on natural images, with the frozen encoder used for motor control.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MVP freezes a backbone pretrained with masked image modeling while learning controllers from pixels. The authors find that diverse natural and egocentric imagery can support manipulation better than the supervised encoders in their comparisons.
 
@@ -2634,7 +2634,7 @@ The authors train one visual representation with masked image modeling and freez
 Pretrained on Ego4D human video for robot manipulation.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 R3M combines time-contrastive learning, video–language alignment, and a sparsity penalty on Ego4D. A frozen encoder supports manipulation across 12 simulated tasks and real robot experiments with few demonstrations.
 
@@ -2647,7 +2647,7 @@ R3M exploits temporal information in everyday human video. Nearby events and lan
 Learns a representation from human video that doubles as a reward function.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 VIP learns an embedding in which distance to a goal image reflects progress along a trajectory. The learned distance can supply a dense reward from unlabeled videos without requiring recorded actions.
 
@@ -2660,7 +2660,7 @@ VIP models goal progress from human videos as a value estimation problem. Traini
 Learns robot representations from human videos and their captions.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Voltron uses language conditioning and generation to shape what an image representation retains from human videos. Its experiments contrast tasks that need precise local visual detail with tasks that benefit from broader semantics.
 
@@ -2673,7 +2673,7 @@ Voltron studies the tension between preserving fine visual detail and learning t
 Compares pretrained encoders on 17 robot tasks and finds no single winner. The released model is trained on egocentric video and ImageNet.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 VC-1 introduces CortexBench and compares frozen visual backbones across navigation, locomotion, and manipulation. The encoder trained with MAE improves overall performance, though the strongest choice varies across tasks.
 
@@ -2686,7 +2686,7 @@ CortexBench spans several embodied settings, including navigation, locomotion, a
 Gives a plain ViT 3D awareness through neural rendering.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SPA uses differentiable rendering from multiple viewpoints to teach a ViT spatially structured features. The paper tests frozen visual representations in a broad set of simulated manipulation and embodied policy-learning tasks.
 
@@ -2699,7 +2699,7 @@ SPA attaches a rendering objective to a vision backbone and trains it on observa
 DINO self-distillation on 60M depth images, for robots with depth sensors.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DeFM trains an encoder that uses only depth images with self-distillation and normalization that preserves metric cues across scales. The evaluation covers depth-based recognition and robot tasks as well as transfer from simulation to real depth sensors.
 
@@ -2714,7 +2714,7 @@ A depth image supplies geometric structure directly, but sensors and preprocessi
 CLIP trained on 15 million pairs of figures and captions from biomedical articles.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 BiomedCLIP learns from figures and captions drawn from open biomedical literature, spanning multiple image types. The paper evaluates retrieval and classification, including transfer to radiology datasets despite the broader pretraining domain.
 
@@ -2727,7 +2727,7 @@ PMC-15M collects figure and caption pairs from open biomedical articles and give
 SAM fine-tuned on 1.57M image-mask pairs from 10 medical imaging modalities.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MedSAM adapts promptable segmentation using medical images and masks across ten modalities. Internal and external benchmarks test how well one model segments varied anatomical structures and lesions from box prompts.
 
@@ -2740,7 +2740,7 @@ MedSAM keeps the image and prompt interface familiar from SAM and adapts the seg
 An image-text model for pathology, trained on over 1.17M image-caption pairs.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CONCH combines histology pretraining at scale with caption alignment. The evaluation spans tile and slide classification, segmentation, captioning, and retrieval between pathology images and text.
 
@@ -2753,7 +2753,7 @@ CONCH uses an image encoder and language aligned training to capture the visual 
 CLIP fine-tuned on 208,414 pathology images with descriptions that clinicians shared on Twitter and other public forums.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 PLIP adapts CLIP to OpenPath, a collection of publicly shared pathology images and descriptions. The authors report improved zero-shot classification on four external datasets and demonstrate image and text retrieval.
 
@@ -2766,7 +2766,7 @@ OpenPath makes use of expert descriptions paired with images shared in public se
 A self-supervised pathology encoder trained on over 100M tissue patches from more than 100,000 slides.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 UNI learns patch representations from unlabeled slides across 20 major tissue types. The study tests resolution changes, few-shot slide classification with class prototypes, and transfer across a large taxonomy of cancer subtypes.
 
@@ -2779,7 +2779,7 @@ UNI applies self-supervised training to H&E patches from many tissue types, wher
 Self-supervised pretraining on 1.6M retinal images. Adapts to eye disease detection and to predicting systemic conditions such as heart failure.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 RETFound uses masked pretraining on unlabeled fundus and OCT images, then adapts to labeled tasks with fewer examples. The study includes external cohorts and examines how results vary with demographics and imaging devices.
 
@@ -2792,7 +2792,7 @@ The encoder is pretrained to reconstruct masked retinal image content, which let
 A chest X-ray encoder trained on images alone, without radiology reports.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 RAD-DINO tests whether self-supervised learning from images alone can recover useful signals omitted by radiology reports. Its frozen X-ray embeddings support diverse downstream tasks and preserve more information about some patient attributes than the language-supervised baselines.
 
@@ -2805,7 +2805,7 @@ Clinical reports selectively describe findings, leaving some visual aspects of a
 Aligns 3D chest CT scans with their radiology reports.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CT-CLIP pairs entire CT volumes with reports from CT-RATE. The shared representation supports case retrieval from text queries and zero-shot multi-abnormality classification, and the same image encoder also underpins CT-CHAT.
 
@@ -2818,7 +2818,7 @@ The CT encoder processes entire volumes so its representation can capture findin
 A pathology model with separate encoders for tiles and whole slides.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Prov-GigaPath learns a local tile encoder and then models sequences of slide tiles with LongNet. This hierarchy lets a whole-slide embedding incorporate spatial context across gigapixel slides for downstream pathology benchmarks.
 
@@ -2831,7 +2831,7 @@ The first stage learns tile representations with DINOv2 style self-supervision. 
 A 3D model for abdominal CT, trained with radiology reports and diagnosis codes.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Merlin combines a volumetric encoder with report alignment and supervision from diagnosis codes. The study tests transfer across institutions and anatomies on tasks that benefit from retaining the full CT volume.
 
@@ -2844,7 +2844,7 @@ Merlin learns from findings in radiology reports and coded diagnoses associated 
 Pathology encoders trained on 3.1M whole-slide images.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Virchow2 studies data diversity, training tailored to pathology, and model scale together. The family includes large ViTs and a distilled student with 22 million parameters and is evaluated across 12 pathology tile tasks.
 
@@ -2857,7 +2857,7 @@ The report compares the effects of training on a larger and more diverse slide c
 A medical image-text encoder, released with MedGemma.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MedSigLIP adapts SigLIP to medical images and acts as the visual front end for MedGemma. The report separately evaluates the encoder against specialist backbones across multiple medical imaging domains.
 
@@ -2874,7 +2874,7 @@ Encoders for satellite, radar and other Earth observation data. Google also publ
 Masked autoencoding for temporal and multispectral satellite images.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 SatMAE extends masked image modeling with temporal embeddings and separate position encodings for groups of spectral bands. It evaluates whether the resulting features transfer to land-cover classification and segmentation.
 
@@ -2887,7 +2887,7 @@ SatMAE introduces time and spectral identity into both the masking strategy and 
 Scales the positional encoding by the ground area an image covers, not by its resolution.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Scale-MAE uses physical ground coverage to encode position and reconstructs both coarse and fine image frequencies. The learned features improve evaluation across input scales, including SpaceNet building segmentation.
 
@@ -2900,7 +2900,7 @@ The positional encoding uses physical ground sampling information so two scenes 
 CLIP for satellite and drone images, trained on box and mask annotations converted into captions.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 RemoteCLIP turns heterogeneous aerial annotations into image–text pairs so one contrastive recipe can use several datasets. The paper evaluates cross-modal retrieval, zero-shot scene classification, and object counting.
 
@@ -2913,7 +2913,7 @@ RemoteCLIP converts bounding boxes and segmentation masks into captions so earli
 Combines contrastive and masked learning on aligned radar and optical images.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CROMA aligns radar and optical features with a contrastive loss, then fuses both sensors to reconstruct masked patches. Its experiments include transfer using one sensor and inference on substantially larger scenes than seen in training.
 
@@ -2926,7 +2926,7 @@ CROMA trains optical and synthetic aperture radar encoders on observations align
 One model for many sensors, conditioned on the wavelength of each band.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DOFA generates input weights conditioned on the wavelengths of the available bands. Training across several Earth observation modalities allows one encoder to adapt to new band configurations without a separate backbone for each sensor.
 
@@ -2939,7 +2939,7 @@ Instead of expecting a fixed number of channels in a fixed order, DOFA condition
 Trained on 4.2M global time series from NASA's Landsat and Sentinel-2 archive.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Prithvi-EO-2.0 adds location and time embeddings to multispectral time-series pretraining at a resolution of 30 meters. The study benchmarks transfer and showcases adaptations for land cover, crops, disaster response, and ecosystem monitoring.
 
@@ -2952,7 +2952,7 @@ The model learns from harmonized multispectral observations that preserve the or
 One model for many resolutions, scales and sensors.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 AnySat uses scale-adaptive spatial encoders with latent prediction over heterogeneous Earth observation inputs. GeoPlex combines five datasets and 11 sensors to test a single model across different sampling configurations.
 
@@ -2965,7 +2965,7 @@ AnySat uses input encoders that account for differences in native resolution and
 One model for optical, radar, elevation and weather data, with global and local features.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Galileo learns from masked observations across modalities and time, with objectives targeting both local details and broad context. One checkpoint handles mapping from whole images and pixel time-series tasks across 11 benchmarks.
 
@@ -2978,7 +2978,7 @@ Galileo treats remote sensing observations as tokens with spatial and temporal s
 A generative model for Earth observation. It can generate missing modalities and use them as extra input.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 TerraMind fuses inputs represented as pixels and tokens and can generate a missing modality from the others. Its Thinking-in-Modalities experiments test whether feeding those generated observations back into the model improves predictions.
 
@@ -2991,7 +2991,7 @@ TerraMind represents observations at both pixel and token scales, then trains sh
 Combines many data sources into global, annual embeddings for mapping with few labels.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 AlphaEarth Foundations summarizes multiple observation streams as an annual geospatial embedding field. The frozen vectors support mapping from sparse labels, though the paper finds that some tasks remain difficult with only ten examples.
 
@@ -3004,7 +3004,7 @@ The embedding field combines observations of the same location over time from se
 An open multimodal model for Earth observation data over space and time, trained with masked modeling in latent space.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 OlmoEarth predicts masked representations across space, time, and sensor types. The paper compares frozen embeddings and full fine-tuning separately and releases a platform that uses the encoder for Earth observation workflows.
 
@@ -3019,7 +3019,7 @@ OlmoEarth models different satellite and map inputs jointly with temporal and sp
 Re-identifies individual animals across many species. Released with the WildlifeDatasets toolkit.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MegaDescriptor learns an embedding for matching individual animals across photographs and species. The accompanying toolkit standardizes datasets and evaluation, and the paper compares the learned descriptor with features from CLIP and DINOv2.
 
@@ -3032,7 +3032,7 @@ The task is to identify the same animal across photographs despite variation in 
 A CLIP model for the tree of life, trained with taxonomic labels.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 BioCLIP aligns organism photographs with taxonomic labels from TreeOfLife-10M. Taxonomic supervision helps distinguish visually similar species in zero-shot and few-shot evaluations.
 
@@ -3045,7 +3045,7 @@ BioCLIP uses names and hierarchical taxonomic descriptions as linguistic supervi
 Masked autoencoding for cell microscopy that accepts any number and order of channels. The linked weights are OpenPhenom, the public ViT-S/16.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 CA-MAE adapts masked reconstruction to microscopy inputs with different channel configurations. The paper evaluates transfer from RPI-93M to JUMP-CP, where both the experimental conditions and channel structure differ.
 
@@ -3058,7 +3058,7 @@ Conventional image backbones often expect exactly three channels in a fixed arra
 Scales BioCLIP to 214M images. Its features also capture traits it was not trained on, such as habitat and beak size.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 BioCLIP 2 trains with hierarchical taxonomy at much larger scale. The paper probes frozen embeddings for properties outside that objective, including habitat and morphological traits.
 
@@ -3073,7 +3073,7 @@ The larger corpus increases both the number of observed organisms and the variet
 Reads document images directly with a Swin encoder and a text decoder, without OCR.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Donut generates structured answers directly from the pixels of a document page. Synthetic page generation expands pretraining across layouts and languages, and the paper evaluates parsing, classification, and document QA.
 
@@ -3086,7 +3086,7 @@ Donut uses a Swin image encoder and an autoregressive decoder that can emit stru
 Document Image Transformer. Applies masked prediction in the style of BEiT to 42M unlabeled page images.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DiT pretrains on unlabeled document images, then uses one vision backbone for document classification, layout analysis, table detection, and text detection. These tests measure transfer across visual tasks that need different levels of page detail.
 
@@ -3099,7 +3099,7 @@ DiT turns document pages into patch sequences and masks portions of the image be
 Masks both words and image patches and learns to align them.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 LayoutLMv3 uses masked language and image modeling plus a word–patch alignment objective. This shared pretraining recipe supports form and receipt understanding that relies on text as well as page classification and layout analysis.
 
@@ -3112,7 +3112,7 @@ A single multimodal Transformer receives text with layout coordinates and patche
 Retrieves document pages as images by matching query tokens to patch embeddings.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ColPali indexes document pages using multiple vectors per page and matches them to query tokens at search time. ViDoRe tests this design on pages where charts, tables, or layout carry useful information.
 
@@ -3125,7 +3125,7 @@ ColPali uses a pretrained visual language model to turn a page image into a set 
 Compact encoders pretrained from scratch on 113M document samples.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MonkeyOCRv2 studies whether a compact encoder preserves glyphs and page layout. Supervision on individual glyphs improves frozen document QA and reconstruction, while its effect on transcription depends on the decoder paired with the encoder.
 
@@ -3142,7 +3142,7 @@ Papers that evaluate, compare or analyze vision encoders.
 Landmark retrieval benchmark with corrected labels, three difficulty levels and 1M distractor images.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 The revised Oxford and Paris datasets correct ambiguous labels, add harder queries, and provide a large distractor set. The evaluation distinguishes global ranking from local geometric verification and shows the value of combining them.
 
@@ -3155,7 +3155,7 @@ The paper updates the annotations for two landmark datasets and introduces easy,
 Measures how well representations transfer to 19 varied tasks with few examples.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 VTAB groups 19 tasks into natural, specialized, and structured images and evaluates adaptation under a small label budget. Its comparisons give a broader view of representations than ImageNet transfer alone.
 
@@ -3168,7 +3168,7 @@ VTAB evaluates how well one pretrained representation adapts to several kinds of
 Tests whether a model can match two images to two captions that use the same words in a different order.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Winoground pairs two visually distinct images with captions that swap the roles of the same words. Models must get both directions of the match right, and the paper finds that the tested systems rarely do.
 
@@ -3181,7 +3181,7 @@ Every item includes two images and two captions constructed so that their vocabu
 Tests attributes, relations and word order, and finds that image-text models often treat captions as bags of words.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 ARO isolates mistakes such as assigning an attribute to the wrong object or ignoring word order. The authors show that hard negatives that change caption composition improve these tests without relying on standard retrieval scores to reveal the problem.
 
@@ -3194,7 +3194,7 @@ ARO includes tasks for matching object attributes and relations and for choosing
 A benchmark for CLIP training data. The training code is fixed and the resulting models are tested on 38 downstream test sets.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 DataComp varies data selection while standardizing CLIP training and evaluation. Its best reported baseline trains ViT-L/14 to 79.2% zero-shot ImageNet and shows how curation can improve an otherwise fixed recipe.
 
@@ -3207,7 +3207,7 @@ The Common Crawl candidate pool contains billions of potential image and caption
 A large comparison of pretrained backbones on classification, detection and other tasks.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Battle of the Backbones compares pretrained models under a common transfer protocol. Large supervised CNNs lead many tasks in the tested pool, while self-supervised models are competitive when backbone design and data scale are matched.
 
@@ -3220,7 +3220,7 @@ The comparison covers backbone architecture, source data, and training objective
 Finds image pairs that CLIP confuses despite clear visual differences and turns them into the MMVP benchmark.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MMVP uses image pairs that are close in CLIP space despite a visible difference. The study links several multimodal errors to the visual encoder and tests adding self-supervised features to recover missed detail.
 
@@ -3233,7 +3233,7 @@ The authors search for pairs of distinct images that a CLIP encoder places close
 Compares vision encoders and other design choices for vision-language models.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Prismatic VLMs compares vision features, image preprocessing, language backbone initialization, and training decisions in one framework. The released checkpoints and evaluations help reproduce the comparisons across VLM designs.
 
@@ -3246,7 +3246,7 @@ The study controls several choices together under a shared training pipeline, in
 Probes how well visual foundation models capture 3D structure.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Probe3D tests frozen features for dense geometry and consistency across viewpoints. Probes trained for individual tasks and zero-shot matching provide different evidence about whether a representation preserves 3D structure.
 
@@ -3259,7 +3259,7 @@ Depth and surface predictions test how much 3D structure can be read out from a 
 Argues that vision and language models converge to similar representations as they grow.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 The authors measure whether different models organize examples into similar neighborhoods. Agreement increases with model scale and performance in their experiments, including cross-modal comparisons, motivating a hypothesis about convergence in representation space.
 
@@ -3272,7 +3272,7 @@ The study compares representations through neighborhoods, asking whether models 
 Compares more than 20 vision encoders inside multimodal language models.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Cambrian-1 evaluates more than 20 backbones in a shared multimodal pipeline and introduces a benchmark focused on visual capability. Its spatial connector combines fine spatial features while controlling the number of input tokens for the language model.
 
@@ -3285,7 +3285,7 @@ Cambrian-1 connects frozen and adapted visual backbones to comparable language m
 Finds that simply concatenating tokens from several vision encoders works as well as more complex mixing.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 Eagle compares fusion strategies and resolutions for multiple visual experts. Token concatenation offers a strong baseline in the study, and pre-alignment helps experts trained for visual tasks contribute usable features before joint instruction tuning.
 
@@ -3298,7 +3298,7 @@ Eagle studies how to combine expert backbones, which can differ in pretraining t
 Benchmarks 50 image and image-text embedding models on 130 tasks in 38 languages.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MIEB compares image and multimodal embeddings across 130 tasks, separating capabilities that a single aggregate score can obscure. The authors find strengths in visual text representation and shortcomings on interleaved inputs and confounded matching.
 
@@ -3311,7 +3311,7 @@ MIEB brings together retrieval, classification, and other embedding tasks in man
 Replaces the VAE in diffusion transformers with frozen encoders such as DINO and SigLIP.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 RAE attaches a trained image decoder to a frozen representation encoder and runs diffusion in that encoder's feature space. A wide diffusion head addresses latents with more dimensions and improves ImageNet generation in the reported experiments.
 
@@ -3324,7 +3324,7 @@ In a representation autoencoder, the pretrained vision backbone remains fixed an
 Benchmarks embeddings across text, images, video, audio and agent tasks.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 MMEB-V3 probes whether embeddings retrieve the requested modality as well as the right content. The study finds asymmetric retrieval across modalities and shows that prompt instructions alone often fail to correct the bias.
 
@@ -3337,7 +3337,7 @@ MMEB-V3 uses text, image, video, and audio queries and includes scenarios motiva
 Compares scaling laws for multimodal models with and without a pretrained vision encoder.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 The authors fit separate curves relating compute to loss for text and multimodal objectives. Encoder-free models trail on multimodal loss at tested budgets, but the fitted curves predict a crossover around 10²² FLOPs.
 
@@ -3350,7 +3350,7 @@ The study holds key training choices comparable and varies compute and capacity 
 Predicts how well an encoder will work in a multimodal model without training one.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 RAVEL whitens visual and text features and scores how patch sets align with paired representations from the language model. The study validates its rankings against 210 trained multimodal configurations without training a new bridge for each prediction.
 
@@ -3363,7 +3363,7 @@ RAVEL estimates whether the language features of a paired caption are compatible
 Separates the effects of pretraining, extra capacity and placement of the vision encoder.
 
 <details>
-<summary>ℹ️ <i>More Information</i></summary>
+<summary>Details</summary>
 
 The controlled experiments isolate separate vision pretraining, extra visual capacity, and where visual processing occurs. Early modules dedicated to visual tokens inside the shared backbone match pre-fusion encoders in the study and can reduce time to first token.
 
