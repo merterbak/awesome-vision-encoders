@@ -233,7 +233,7 @@ The authors shorten sequences during most of pretraining and evaluate how well r
 
 </details>
 
-#### CapPa (2023) · [Paper](https://arxiv.org/abs/2306.07915) · [Code](https://github.com/google-research/big_vision)
+#### CapPa (2023) · [Paper](https://arxiv.org/abs/2306.07915) · [Code](https://github.com/google-research/big_vision/tree/main/big_vision/configs/proj/cappa)
 
 Pretrains by captioning alone and performs on par with contrastive training.
 
@@ -285,7 +285,7 @@ A DFN scores candidate images and captions before they reach a larger training r
 
 </details>
 
-#### SILC (2023) · [Paper](https://arxiv.org/abs/2310.13355)
+#### SILC (2023) · [Paper](https://arxiv.org/abs/2310.13355) · [Weights](https://drive.google.com/drive/folders/1Q0yckj6kWaqaa83winGLNc8kpy-Zp-mO) · [Official](https://github.com/google-research/silc)
 
 Adds local-to-global self-distillation to CLIP for better dense features.
 
@@ -441,7 +441,7 @@ A straightforward locked-image recipe can align text with a global DINOv2 featur
 
 </details>
 
-#### SigLIP 2 (2025) · [Paper](https://arxiv.org/abs/2502.14786) · [Code](https://github.com/google-research/big_vision) · [Weights](https://huggingface.co/google/siglip2-so400m-patch14-384)
+#### SigLIP 2 (2025) · [Paper](https://arxiv.org/abs/2502.14786) · [Code](https://github.com/google-research/big_vision) · [Weights](https://huggingface.co/google/siglip2-so400m-patch14-384) · [Official](https://google-research.github.io/big_vision/big_vision/configs/proj/image_text/README_siglip2.html)
 
 Adds captioning, self-distillation, masked prediction and multilingual data to SigLIP. NaFlex variants keep the native aspect ratio.
 
@@ -532,7 +532,7 @@ A caption decoder provides the training signal while the vision tower learns reu
 
 </details>
 
-#### FG-CLIP 2 (2025) · [Paper](https://arxiv.org/abs/2510.10921) · [Code](https://github.com/360CVGroup/FG-CLIP) · [Weights](https://huggingface.co/qihoo360/fg-clip2-base)
+#### FG-CLIP 2 (2025) · [Paper](https://arxiv.org/abs/2510.10921) · [Code](https://github.com/360CVGroup/FG-CLIP) · [Weights](https://huggingface.co/qihoo360/fg-clip2-base) · [Official](https://research.360.cn/en/products/fg-clip)
 
 A bilingual English and Chinese model for alignment of visual details with text.
 
@@ -785,7 +785,7 @@ The work first looks for channels that produce unusually large activations in se
 
 </details>
 
-#### Franca (2025) · [Paper](https://arxiv.org/abs/2507.14137) · [Code](https://github.com/valeoai/Franca) · [Weights](https://github.com/valeoai/Franca#pretrained-models)
+#### Franca (2025) · [Paper](https://arxiv.org/abs/2507.14137) · [Code](https://github.com/valeoai/Franca) · [Weights](https://github.com/valeoai/Franca#pretrained-models) · [Official](https://valeoai.github.io/posts/cvpr-2026#franca-nested-matryoshka-clustering-for-scalable-visual-representation-learning)
 
 Fully open data, code and weights, with a clustering head built on nested Matryoshka representations.
 
@@ -826,7 +826,7 @@ The model treats multiple views as observations of overlapping scene content and
 
 ### Masked and Predictive
 
-#### BEiT (2021) · [Paper](https://arxiv.org/abs/2106.08254) · [Code](https://github.com/microsoft/unilm) · [Weights](https://huggingface.co/microsoft/beit-base-patch16-224-pt22k)
+#### BEiT (2021) · [Paper](https://arxiv.org/abs/2106.08254) · [Code](https://github.com/microsoft/unilm/tree/master/beit) · [Weights](https://huggingface.co/microsoft/beit-base-patch16-224-pt22k)
 
 Predicts discrete visual tokens for masked patches, in the style of BERT.
 
@@ -917,7 +917,7 @@ The student can process only the visible patches, which preserves much of the tr
 
 </details>
 
-#### BEiT v2 (2022) · [Paper](https://arxiv.org/abs/2208.06366) · [Code](https://github.com/microsoft/unilm) · [Weights](https://github.com/microsoft/unilm/tree/master/beit2#pretrained-models)
+#### BEiT v2 (2022) · [Paper](https://arxiv.org/abs/2208.06366) · [Code](https://github.com/microsoft/unilm/tree/master/beit2) · [Weights](https://github.com/microsoft/unilm/tree/master/beit2#pretrained-models)
 
 Trains a semantic visual tokenizer as a better target for masked image modeling.
 
@@ -1728,7 +1728,7 @@ The proxy is first trained to combine features from larger expert backbones. It 
 
 Models that predict masks, depth, 3D structure or human pose.
 
-#### CroCo v2 (2022) · [Paper](https://arxiv.org/abs/2211.10408) · [Code](https://github.com/naver/croco) · [Weights](https://github.com/naver/croco#preparation)
+#### CroCo v2 (2022) · [Paper](https://arxiv.org/abs/2211.10408) · [Code](https://github.com/naver/croco) · [Weights](https://github.com/naver/croco#preparation) · [Official](https://europe.naverlabs.com/research/3d-foundation-models/)
 
 Learns 3D structure by completing one view of a scene from another.
 
@@ -1992,7 +1992,7 @@ The first stage aligns clips and text to teach the model what a clip depicts. A 
 
 </details>
 
-#### InternVideo2 (2024) · [Paper](https://arxiv.org/abs/2403.15377) · [Code](https://github.com/OpenGVLab/InternVideo) · [Weights (gated)](https://huggingface.co/OpenGVLab/InternVideo2-Stage2_1B-224p-f4)
+#### InternVideo2 (2024) · [Paper](https://arxiv.org/abs/2403.15377) · [Code](https://github.com/OpenGVLab/InternVideo/tree/main/InternVideo2) · [Weights (gated)](https://huggingface.co/OpenGVLab/InternVideo2-Stage2_1B-224p-f4)
 
 Trains in three stages: masked video modeling, multimodal contrastive learning and next-token prediction.
 
@@ -2230,7 +2230,7 @@ Many learned upsamplers assume the input features are from a particular checkpoi
 
 </details>
 
-#### NAF (2025) · [Paper](https://arxiv.org/abs/2511.18452) · [Code](https://github.com/valeoai/NAF) · [Weights](https://github.com/valeoai/NAF/releases/tag/model)
+#### NAF (2025) · [Paper](https://arxiv.org/abs/2511.18452) · [Code](https://github.com/valeoai/NAF) · [Weights](https://github.com/valeoai/NAF/releases/tag/model) · [Official](https://valeoai.github.io/posts/cvpr-2026#naf-zero-shot-feature-upsampling-via-neighborhood-attention-filtering)
 
 Upsamples features from any backbone with local attention guided by the input image.
 
@@ -2774,7 +2774,7 @@ UNI applies self-supervised training to H&E patches from many tissue types, wher
 
 </details>
 
-#### RETFound (2023) · [Paper](https://pubmed.ncbi.nlm.nih.gov/37704728/) · [Code](https://github.com/rmaphoh/RETFound) · [Weights (gated)](https://huggingface.co/YukunZhou/RETFound_mae_natureCFP)
+#### RETFound (2023) · [Paper](https://pubmed.ncbi.nlm.nih.gov/37704728/) · [Code](https://github.com/rmaphoh/RETFound) · [Weights (gated)](https://huggingface.co/YukunZhou/RETFound_mae_natureCFP) · [Official](https://www.moorfields.nhs.uk/about-us/news-and-blogs/news/moorfields-launch-ai-model-to-boost-global-research-into-reducing-blindness)
 
 Self-supervised pretraining on 1.6M retinal images. Adapts to eye disease detection and to predicting systemic conditions such as heart failure.
 
@@ -3081,7 +3081,7 @@ Donut uses a Swin image encoder and an autoregressive decoder that can emit stru
 
 </details>
 
-#### DiT (2022) · [Paper](https://arxiv.org/abs/2203.02378) · [Code](https://github.com/microsoft/unilm/tree/master/dit) · [Weights](https://huggingface.co/microsoft/dit-base)
+#### DiT (2022) · [Paper](https://arxiv.org/abs/2203.02378) · [Code](https://github.com/microsoft/unilm/tree/master/dit) · [Weights](https://huggingface.co/microsoft/dit-base) · [Official](https://www.microsoft.com/en-us/research/articles/dit-self-supervised-pre-training-for-document-image-transformers/)
 
 Document Image Transformer. Applies masked prediction in the style of BEiT to 42M unlabeled page images.
 
@@ -3094,7 +3094,7 @@ DiT turns document pages into patch sequences and masks portions of the image be
 
 </details>
 
-#### LayoutLMv3 (2022) · [Paper](https://arxiv.org/abs/2204.08387) · [Code](https://github.com/microsoft/unilm/tree/master/layoutlmv3) · [Weights](https://huggingface.co/microsoft/layoutlmv3-base)
+#### LayoutLMv3 (2022) · [Paper](https://arxiv.org/abs/2204.08387) · [Code](https://github.com/microsoft/unilm/tree/master/layoutlmv3) · [Weights](https://huggingface.co/microsoft/layoutlmv3-base) · [Official](https://www.microsoft.com/en-us/research/articles/layoutlmv3/)
 
 Masks both words and image patches and learns to align them.
 
@@ -3280,7 +3280,7 @@ Cambrian-1 connects frozen and adapted visual backbones to comparable language m
 
 </details>
 
-#### Eagle (2024) · [Paper](https://arxiv.org/abs/2408.15998) · [Code](https://github.com/NVlabs/Eagle) · [Weights](https://huggingface.co/NVEagle/Eagle-X5-7B)
+#### Eagle (2024) · [Paper](https://arxiv.org/abs/2408.15998) · [Code](https://github.com/NVlabs/Eagle/tree/main/Eagle) · [Weights](https://huggingface.co/NVEagle/Eagle-X5-7B)
 
 Finds that simply concatenating tokens from several vision encoders works as well as more complex mixing.
 
