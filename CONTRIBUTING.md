@@ -14,20 +14,19 @@ Check the latest paper version for withdrawals, corrections and evidence behind 
 
 1. Check that it is not already listed.
 2. Put it in the section that fits best, in ascending order of arXiv submission month or journal publication date.
-3. Follow this format. Drop the badges you have no link for.
+3. Follow this format. Omit Code or Weights if no official link is available.
 
    ```markdown
-   #### Name (2026) <sub>[![Paper]](https://arxiv.org/abs/0000.00000) [![Code]](https://github.com/owner/repo) [![Weights]](https://huggingface.co/owner/model)</sub>
+   #### Name (2026) — [Paper](https://arxiv.org/abs/0000.00000) · [Code](https://github.com/owner/repo) · [Weights](https://huggingface.co/owner/model)
 
    One sentence on what is different about it.
    ```
 
 4. Link to official implementations and checkpoints. Check that the repository contains code or links to an implementation. Omit announcements of future releases. Check the model card and files against the paper version.
-   - The badges show the arXiv, GitHub and Hugging Face logos. If a link goes to another of these sites, use `[![Paper on PubMed]]`, `[![Code on Hugging Face]]` or `[![Weights on GitHub]]`.
-   - Use `[![Archived code]]` instead of `[![Code]]` when the GitHub repository is read-only.
+   - Label the code link `Code (archived)` if the repository is archived.
    - Link to a checkpoint page or the exact section of an official download table. Verify that the file exists. Avoid temporary signed URLs and omit the weights link if the download is broken.
-   - Use `[![Gated weights]]` when downloading requires accepting conditions or requesting access.
-   - For an adapter, replace the weights badge with `[![Adapter]](https://huggingface.co/owner/adapter) [![Base model]](https://huggingface.co/owner/base)`. Verify the base against the adapter configuration and link to a specific revision if required.
+   - Label the weights link `Weights (gated)` if downloading requires accepting terms or requesting access.
+   - For an adapter, replace the weights link with `[Adapter](https://huggingface.co/owner/adapter) · [Base model](https://huggingface.co/owner/base)`. Verify the base against the adapter configuration and link to a specific revision if required.
 5. Describe the idea in plain words. Avoid claims such as "state of the art" that go out of date.
 6. Run `python3 scripts/catalog.py` from the repository root. Include the refreshed `catalog.csv` and README paper count in the same pull request. To check for duplicates, ordering errors or a stale CSV without writing files, use `python3 scripts/catalog.py --check`. Both commands use the Python standard library.
 

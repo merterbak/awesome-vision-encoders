@@ -15,14 +15,13 @@ COLUMNS = [
 ]
 
 PAPER = re.compile(
-    r"#### (?P<name>.+?) \((?P<year>\d{4})\) <sub>"
-    r"\[!\[Paper(?: on PubMed)?\]\]\((?P<paper>https://[^)]+)\)"
-    r"(?: \[!\[(?P<code_label>Code|Archived code|Code on Hugging Face)\]\]"
-    r"\((?P<code>https://[^)]+)\))?"
-    r"(?: \[!\[(?P<weights_label>Weights|Gated weights|Weights on GitHub|Adapter)\]\]"
-    r"\((?P<weights>https://[^)]+)\))?"
-    r"(?: \[!\[Base model\]\]\((?P<base_model>https://[^)]+)\))?"
-    r"</sub>\n\n(?P<description>.+\.)"
+    r"#### (?P<name>.+?) \((?P<year>\d{4})\) — "
+    r"\[Paper\]\((?P<paper>https://[^\s)]+)\)"
+    r"(?: · \[Code(?P<archived> \(archived\))?\]\((?P<code>https://[^\s)]+)\))?"
+    r"(?: · \[(?P<weights_label>Weights(?: \(gated\))?|Adapter)\]"
+    r"\((?P<weights>https://[^\s)]+)\))?"
+    r"(?: · \[Base model\]\((?P<base_model>https://[^\s)]+)\))?"
+    r"\n\n(?P<description>.+\.)"
 )
 ARXIV = re.compile(r"https://arxiv\.org/abs/(\d{4})\.\d{5}")
 
@@ -33,7 +32,7 @@ def parse_paper(entry):
         raise ValueError("check the paper entry format")
 
     paper = match.groupdict()
-    code_label = paper.pop("code_label")
+    archived = paper.pop("archived")
     weights_label = paper.pop("weights_label")
     base = paper["base_model"]
     is_adapter = weights_label == "Adapter"
@@ -41,9 +40,9 @@ def parse_paper(entry):
         raise ValueError("pair each Adapter with a distinct Base model")
 
     if paper["code"]:
-        paper["code_archived"] = code_label == "Archived code"
+        paper["code_archived"] = bool(archived)
     if paper["weights"]:
-        paper["weights_gated"] = weights_label == "Gated weights"
+        paper["weights_gated"] = weights_label == "Weights (gated)"
     return paper
 
 
@@ -68,7 +67,7 @@ def read_papers(readme):
         location = f"README.md:{line}"
         line += section.count("\n") + 1
         if not section.startswith("#### "):
-            if "[![" in section or "arxiv.org/abs/" in section:
+            if "[Paper](" in section or "arxiv.org/abs/" in section:
                 sys.exit(f"{location}: check the paper entry format")
             topic = section.splitlines()[0].lstrip("# ")
             continue
