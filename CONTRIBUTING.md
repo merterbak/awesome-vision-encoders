@@ -14,12 +14,21 @@ Check the latest paper version for withdrawals, corrections and evidence behind 
 
 1. Check that it is not already listed.
 2. Put it in the section that fits best, in ascending order of arXiv submission month or journal publication date.
-3. Follow this format. Omit Code or Weights if no official link is available.
+3. Follow this format. Omit Code, Weights or Official if there is no link that meets the rules below.
 
    ```markdown
-   #### Name (2026) — [Paper](https://arxiv.org/abs/0000.00000) · [Code](https://github.com/owner/repo) · [Weights](https://huggingface.co/owner/model)
+   #### Name (2026) · [Paper](https://arxiv.org/abs/0000.00000) · [Code](https://github.com/owner/repo) · [Weights](https://huggingface.co/owner/model) · [Official](https://owner.github.io/project)
 
    One sentence on what is different about it.
+
+   <details>
+   <summary>ℹ️ <i>More Information</i></summary>
+
+   Explain what the model takes as input, what it outputs, and how its architecture or training differs from earlier work.
+
+   Describe what the experiments establish. Name the relevant comparison and note any limitation that matters for reusing the encoder.
+
+   </details>
    ```
 
 4. Link to official implementations and checkpoints. Check that the repository contains code or links to an implementation. Omit announcements of future releases. Check the model card and files against the paper version.
@@ -27,7 +36,8 @@ Check the latest paper version for withdrawals, corrections and evidence behind 
    - Link to a checkpoint page or the exact section of an official download table. Verify that the file exists. Avoid temporary signed URLs and omit the weights link if the download is broken.
    - Label the weights link `Weights (gated)` if downloading requires accepting terms or requesting access.
    - For an adapter, replace the weights link with `[Adapter](https://huggingface.co/owner/adapter) · [Base model](https://huggingface.co/owner/base)`. Verify the base against the adapter configuration and link to a specific revision if required.
-5. Describe the idea in plain words. Avoid claims such as "state of the art" that go out of date.
+   - Use `Official` for the authors' project page or an announcement from their organization. Check that it covers this paper. Skip pages that only repeat the abstract.
+5. Keep the visible description brief. Use the expandable summary to explain how the method works and give context for any reported result. Base both on the linked paper.
 6. Run `python3 scripts/catalog.py` from the repository root. Include the refreshed `catalog.csv` and README paper count in the same pull request. To check for duplicates, ordering errors or a stale CSV without writing files, use `python3 scripts/catalog.py --check`. Both commands use the Python standard library.
 
 If you are an author of the work, please say so in the pull request.

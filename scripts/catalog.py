@@ -11,17 +11,20 @@ CATALOG = ROOT / "catalog.csv"
 
 COLUMNS = [
     "name", "year", "topic", "paper", "code", "weights", "description",
-    "code_archived", "weights_gated", "base_model",
+    "code_archived", "weights_gated", "base_model", "official",
 ]
 
 PAPER = re.compile(
-    r"#### (?P<name>.+?) \((?P<year>\d{4})\) — "
+    r"#### (?P<name>.+?) \((?P<year>\d{4})\) · "
     r"\[Paper\]\((?P<paper>https://[^\s)]+)\)"
     r"(?: · \[Code(?P<archived> \(archived\))?\]\((?P<code>https://[^\s)]+)\))?"
     r"(?: · \[(?P<weights_label>Weights(?: \(gated\))?|Adapter)\]"
     r"\((?P<weights>https://[^\s)]+)\))?"
     r"(?: · \[Base model\]\((?P<base_model>https://[^\s)]+)\))?"
+    r"(?: · \[Official\]\((?P<official>https://[^\s)]+)\))?"
     r"\n\n(?P<description>.+\.)"
+    r'(?:\n\n<details>\n<summary>ℹ️ <i>More Information</i></summary>\n\n'
+    r"[^<\n]+(?:\n\n[^<\n]+)*\n\n</details>)?"
 )
 ARXIV = re.compile(r"https://arxiv\.org/abs/(\d{4})\.\d{5}")
 
