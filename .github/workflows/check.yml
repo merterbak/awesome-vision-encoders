@@ -1,0 +1,19 @@
+name: Check catalog and figures
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify papers and CSV
+        run: python3 scripts/catalog.py --check
+      - name: Verify timeline
+        run: python3 scripts/make_figures.py --check
