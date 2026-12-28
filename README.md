@@ -9,7 +9,7 @@ A curated list of vision encoders, from CLIP and SigLIP to DINOv3 and V-JEPA 2 w
   <img src="assets/encoder.png" alt="DINOv2-S/14 encodes a cat photo into one 384-value image vector for search and 1,176 patch vectors for matching regions. Both eyes light up on the patch similarity map.">
 </picture>
 
-Features from DINOv2-S/14 for one photo. The bars are the first 32 values of the image vector, and the map shows how similar each patch is to the marked one. Both eyes score high. [Photo credit](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea)
+Example: a cat photo encoded with DINOv2-S/14. [Photo credit](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea)
 
 ## Contents
 
