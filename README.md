@@ -2,7 +2,7 @@
 
 A curated list of vision encoders, from CLIP and SigLIP to DINOv3 and V-JEPA 2 with papers, code and weights. These models turn images and video into vectors for search, segmentation, robotics and vision language models.
 
-[251 papers in CSV](catalog.csv) · [Contribute](#contributing)
+[266 papers in CSV](catalog.csv) · [Contribute](#contributing)
 
 <picture>
   <source media="(max-width: 680px)" srcset="assets/encoder-mobile.png">
@@ -90,7 +90,7 @@ The late-interaction score is computed from a similarity matrix between image pa
 
 </details>
 
-#### LiT (2021) · [Paper](https://arxiv.org/abs/2111.07991) · [Code](https://github.com/google-research/big_vision) · [Weights](https://github.com/google-research/vision_transformer#lit-models) · [Official](https://research.google/blog/locked-image-tuning-adding-language-understanding-to-image-models/)
+#### LiT (2021) · [Paper](https://arxiv.org/abs/2111.07991) · [Code](https://github.com/google-research/vision_transformer/blob/main/vit_jax/models_lit.py) · [Weights](https://github.com/google-research/vision_transformer#lit-models) · [Official](https://research.google/blog/locked-image-tuning-adding-language-understanding-to-image-models/)
 
 Keeps a pretrained image encoder frozen and trains only the text encoder.
 
@@ -181,7 +181,7 @@ The experiments vary model size, examples seen, and training data using the Open
 
 </details>
 
-#### SigLIP (2023) · [Paper](https://arxiv.org/abs/2303.15343) · [Code](https://github.com/google-research/big_vision) · [Weights](https://huggingface.co/google/siglip-so400m-patch14-384)
+#### SigLIP (2023) · [Paper](https://arxiv.org/abs/2303.15343) · [Code](https://github.com/google-research/big_vision/blob/main/big_vision/trainers/proj/image_text/siglip.py) · [Weights](https://huggingface.co/google/siglip-so400m-patch14-384)
 
 Replaces CLIP's softmax loss with a pairwise sigmoid loss that also works well at small batch sizes.
 
@@ -194,7 +194,7 @@ Each image–text pair is treated as a binary decision using a learned scale and
 
 </details>
 
-#### EVA-CLIP (2023) · [Paper](https://arxiv.org/abs/2303.15389) · [Code](https://github.com/baaivision/EVA) · [Weights](https://huggingface.co/QuanSun/EVA-CLIP)
+#### EVA-CLIP (2023) · [Paper](https://arxiv.org/abs/2303.15389) · [Code](https://github.com/baaivision/EVA/tree/master/EVA-CLIP) · [Weights](https://huggingface.co/QuanSun/EVA-CLIP)
 
 Better initialization, optimization and augmentation for training large CLIP models.
 
@@ -233,7 +233,7 @@ The authors shorten sequences during most of pretraining and evaluate how well r
 
 </details>
 
-#### CapPa (2023) · [Paper](https://arxiv.org/abs/2306.07915) · [Code](https://github.com/google-research/big_vision/tree/main/big_vision/configs/proj/cappa)
+#### CapPa (2023) · [Paper](https://arxiv.org/abs/2306.07915) · [Code](https://github.com/google-research/big_vision/blob/main/big_vision/models/proj/cappa/cappa.py)
 
 Pretrains by captioning alone and performs on par with contrastive training.
 
@@ -298,7 +298,7 @@ SILC uses a teacher that sees only images and supplies targets for local crops. 
 
 </details>
 
-#### EVA-CLIP-18B (2024) · [Paper](https://arxiv.org/abs/2402.04252) · [Code](https://github.com/baaivision/EVA) · [Weights](https://huggingface.co/BAAI/EVA-CLIP-18B)
+#### EVA-CLIP-18B (2024) · [Paper](https://arxiv.org/abs/2402.04252) · [Code](https://github.com/baaivision/EVA/tree/master/EVA-CLIP-18B) · [Weights](https://huggingface.co/BAAI/EVA-CLIP-18B)
 
 Scales an open CLIP model to 18B parameters.
 
@@ -337,7 +337,7 @@ LocCa phrases grounding as a sequence prediction problem. The decoder can produc
 
 </details>
 
-#### ViTamin (2024) · [Paper](https://arxiv.org/abs/2404.02132) · [Code](https://github.com/Beckschen/ViTamin) · [Weights](https://huggingface.co/jienengchen/ViTamin-XL-384px) · [Official](https://beckschen.github.io/vitamin.html)
+#### ViTamin (2024) · [Paper](https://arxiv.org/abs/2404.02132) · [Code](https://github.com/Beckschen/ViTamin) · [Weights](https://huggingface.co/jienengchen/ViTamin-XL-384px) · [Official](https://www.jienengchen.com/vitamin.html)
 
 A hybrid backbone that combines convolution and attention for vision-language training.
 
@@ -363,7 +363,7 @@ CLOC generates local supervision by pairing boxes with descriptions drawn from a
 
 </details>
 
-#### TIPS (2024) · [Paper](https://arxiv.org/abs/2410.16512) · [Code](https://github.com/google-deepmind/tips) · [Weights](https://huggingface.co/google/tipsv1-g14) · [Official](https://gdm-tips.github.io/)
+#### TIPS (2024) · [Paper](https://arxiv.org/abs/2410.16512) · [Code](https://github.com/google-deepmind/tips/blob/main/pytorch/image_encoder.py) · [Weights](https://huggingface.co/google/tipsv1-g14) · [Official](https://gdm-tips.github.io/)
 
 Combines image-text training with masked image modeling for spatially aware features.
 
@@ -402,7 +402,7 @@ The key challenge is that a generative language model's hidden states do not aut
 
 </details>
 
-#### AIMv2 (2024) · [Paper](https://arxiv.org/abs/2411.14402) · [Code](https://github.com/apple-aiml-research/ml-aim) · [Weights](https://huggingface.co/apple/aimv2-large-patch14-224)
+#### AIMv2 (2024) · [Paper](https://arxiv.org/abs/2411.14402) · [Code](https://github.com/apple-aiml-research/ml-aim/tree/main/aim-v2) · [Weights](https://huggingface.co/apple/aimv2-large-patch14-224)
 
 Pairs the encoder with an autoregressive decoder that generates image patches and text tokens.
 
@@ -428,7 +428,7 @@ Full synthetic captions often list many objects, attributes, and background deta
 
 </details>
 
-#### dino.txt (2024) · [Paper](https://arxiv.org/abs/2412.16334) · [Code](https://github.com/facebookresearch/dinov2) · [Weights](https://github.com/facebookresearch/dinov2#pretrained-heads---zero-shot-tasks-with-dinotxt)
+#### dino.txt (2024) · [Paper](https://arxiv.org/abs/2412.16334) · [Code](https://github.com/facebookresearch/dinov2/blob/main/dinov2/hub/dinotxt.py) · [Weights](https://github.com/facebookresearch/dinov2#pretrained-heads---zero-shot-tasks-with-dinotxt)
 
 Trains a text encoder to match frozen DINOv2 features at both image and patch level.
 
@@ -441,7 +441,7 @@ A straightforward locked-image recipe can align text with a global DINOv2 featur
 
 </details>
 
-#### SigLIP 2 (2025) · [Paper](https://arxiv.org/abs/2502.14786) · [Code](https://github.com/google-research/big_vision) · [Weights](https://huggingface.co/google/siglip2-so400m-patch14-384) · [Official](https://google-research.github.io/big_vision/big_vision/configs/proj/image_text/README_siglip2.html)
+#### SigLIP 2 (2025) · [Paper](https://arxiv.org/abs/2502.14786) · [Code](https://github.com/google-research/big_vision/blob/main/big_vision/configs/proj/image_text/SigLIP2_demo.ipynb) · [Weights](https://huggingface.co/google/siglip2-so400m-patch14-384) · [Official](https://google-research.github.io/big_vision/big_vision/configs/proj/image_text/README_siglip2.html)
 
 Adds captioning, self-distillation, masked prediction and multilingual data to SigLIP. NaFlex variants keep the native aspect ratio.
 
@@ -467,7 +467,7 @@ TULIP uses image–image comparisons to retain distinctions that may be absent f
 
 </details>
 
-#### Perception Encoder (2025) · [Paper](https://arxiv.org/abs/2504.13181) · [Code](https://github.com/facebookresearch/perception_models) · [Weights](https://huggingface.co/facebook/PE-Core-L14-336) · [Official](https://ai.meta.com/blog/meta-fair-updates-perception-localization-reasoning/)
+#### Perception Encoder (2025) · [Paper](https://arxiv.org/abs/2504.13181) · [Code](https://github.com/facebookresearch/perception_models/tree/main/apps/pe) · [Weights](https://huggingface.co/facebook/PE-Core-L14-336) · [Official](https://ai.meta.com/blog/meta-fair-updates-perception-localization-reasoning/)
 
 Shows that the best features of a contrastive model are in its intermediate layers. Comes with versions tuned for language models and dense prediction.
 
@@ -480,7 +480,7 @@ The core model trains with a carefully scaled contrastive recipe and includes a 
 
 </details>
 
-#### OpenVision (2025) · [Paper](https://arxiv.org/abs/2505.04601) · [Code](https://github.com/UCSC-VLAA/OpenVision) · [Weights](https://huggingface.co/UCSC-VLAA/openvision-vit-large-patch14-224) · [Official](https://ucsc-vlaa.github.io/OpenVision/)
+#### OpenVision (2025) · [Paper](https://arxiv.org/abs/2505.04601) · [Code](https://github.com/UCSC-VLAA/OpenVision#model-usage) · [Weights](https://huggingface.co/UCSC-VLAA/openvision-vit-large-patch14-224) · [Official](https://ucsc-vlaa.github.io/OpenVision/)
 
 Fully open encoders in sizes from 5.9M to 632M parameters.
 
@@ -493,7 +493,7 @@ The data and training setup are part of the contribution because they make it po
 
 </details>
 
-#### FG-CLIP (2025) · [Paper](https://arxiv.org/abs/2505.05071) · [Code](https://github.com/360CVGroup/FG-CLIP) · [Weights](https://huggingface.co/qihoo360/fg-clip-large)
+#### FG-CLIP (2025) · [Paper](https://arxiv.org/abs/2505.05071) · [Code](https://github.com/360CVGroup/FG-CLIP/tree/v1.0) · [Weights](https://huggingface.co/qihoo360/fg-clip-large)
 
 Trains on long captions, region annotations and hard negatives for alignment of visual details with text.
 
@@ -519,7 +519,7 @@ The study expands the curation vocabulary and balancing strategy to a worldwide 
 
 </details>
 
-#### OpenVision 2 (2025) · [Paper](https://arxiv.org/abs/2509.01644) · [Code](https://github.com/UCSC-VLAA/OpenVision) · [Weights](https://huggingface.co/UCSC-VLAA/openvision2-vit-large-patch14-224-vision-only) · [Official](https://ucsc-vlaa.github.io/OpenVision2/)
+#### OpenVision 2 (2025) · [Paper](https://arxiv.org/abs/2509.01644) · [Code](https://github.com/UCSC-VLAA/OpenVision#-how-to-load-converted-vision-encoder) · [Weights](https://huggingface.co/UCSC-VLAA/openvision2-vit-large-patch14-224-vision-only) · [Official](https://ucsc-vlaa.github.io/OpenVision2/)
 
 Drops the text encoder and contrastive loss and trains with captioning only.
 
@@ -545,7 +545,7 @@ Training progresses from broad image–text alignment to more detailed contrasts
 
 </details>
 
-#### OpenVision 3 (2026) · [Paper](https://arxiv.org/abs/2601.15369) · [Code](https://github.com/UCSC-VLAA/OpenVision) · [Weights](https://huggingface.co/UCSC-VLAA/openvision3-vit-large-patch2-32) · [Official](https://ucsc-vlaa.github.io/OpenVision3/)
+#### OpenVision 3 (2026) · [Paper](https://arxiv.org/abs/2601.15369) · [Code](https://github.com/UCSC-VLAA/OpenVision/blob/main/openvision3_test.py) · [Weights](https://huggingface.co/UCSC-VLAA/openvision3-vit-large-patch2-32) · [Official](https://ucsc-vlaa.github.io/OpenVision3/)
 
 Trains a ViT on VAE latents with reconstruction, captioning and contrastive losses, for both understanding and generation.
 
@@ -558,7 +558,7 @@ The VAE performs the early compression, and a ViT converts the latent grid into 
 
 </details>
 
-#### TIPSv2 (2026) · [Paper](https://arxiv.org/abs/2604.12012) · [Code](https://github.com/google-deepmind/tips) · [Weights](https://huggingface.co/google/tipsv2-b14) · [Official](https://gdm-tipsv2.github.io/)
+#### TIPSv2 (2026) · [Paper](https://arxiv.org/abs/2604.12012) · [Code](https://github.com/google-deepmind/tips/blob/main/pytorch/image_encoder.py) · [Weights](https://huggingface.co/google/tipsv2-b14) · [Official](https://gdm-tipsv2.github.io/)
 
 Uses distillation of patch features and a modified iBOT loss to align patches with text.
 
@@ -652,6 +652,19 @@ A simple contrastive framework built on strong augmentation and a projection hea
 SimCLR makes positive pairs from two augmentations of an image and uses other batch examples as negatives. Its ablations highlight the role of augmentation composition and a nonlinear projection head that is dropped for downstream use.
 
 The projection head changes which features the contrastive loss sees. Training applies the loss to the projected vectors, while evaluation can use the encoder features before projection. Random cropping and color distortion together create a stronger learning signal than either augmentation alone in the reported ablations. The paper also varies batch size and training length and evaluates performance with limited labels. These choices became important baselines for later self-supervised vision systems.
+
+</details>
+
+#### MoCo v2 (2020) · [Paper](https://arxiv.org/abs/2003.04297) · [Code (archived)](https://github.com/facebookresearch/moco/tree/132aea9da9bb995a411c915c0420be3db62052f3) · [Weights](https://github.com/facebookresearch/moco/tree/132aea9da9bb995a411c915c0420be3db62052f3#models)
+
+Improves MoCo with a nonlinear projection head and stronger image augmentation while keeping the same queue of negatives.
+
+<details>
+<summary>Details</summary>
+
+MoCo v2 still compares two views of an image against a queue of features from a slowly updated encoder. A small MLP now projects the pooled ResNet features into the space where the contrastive loss is computed. Training also adds Gaussian blur and a cosine learning rate schedule. For a linear probe, the authors discard the MLP and use the pooled features directly.
+
+After 200 epochs of pretraining, a linear classifier on the frozen ResNet-50 reached 67.5% accuracy on ImageNet, up from 60.6% for MoCo v1. The projection head accounted for much of that gain. Stronger augmentation had a larger effect on object detection when the authors fine-tuned the backbone on PASCAL VOC.
 
 </details>
 
@@ -865,7 +878,7 @@ The teacher sees clean images, while the student sees patch masks and predicts d
 
 </details>
 
-#### SimMIM (2021) · [Paper](https://arxiv.org/abs/2111.09886) · [Code (archived)](https://github.com/microsoft/SimMIM) · [Weights](https://huggingface.co/microsoft/swin-base-simmim-window6-192)
+#### SimMIM (2021) · [Paper](https://arxiv.org/abs/2111.09886) · [Code (archived)](https://github.com/microsoft/SimMIM) · [Weights](https://huggingface.co/microsoft/swin-base-simmim-window6-192) · [Official](https://www.microsoft.com/en-us/research/articles/cvpr-2022-highlights-frontier-research-trends-in-computer-vision/#simmim-a-simple-framework-for-masked-image-modeling)
 
 Masked image modeling reduced to raw pixel regression with a simple head.
 
@@ -878,7 +891,7 @@ The authors simplify three coupled choices in masked modeling: the placement and
 
 </details>
 
-#### MaskFeat (2021) · [Paper](https://arxiv.org/abs/2112.09133) · [Code](https://github.com/facebookresearch/SlowFast) · [Weights](https://github.com/facebookresearch/SlowFast/tree/main/projects/maskfeat#results--models)
+#### MaskFeat (2021) · [Paper](https://arxiv.org/abs/2112.09133) · [Code](https://github.com/facebookresearch/SlowFast/tree/main/projects/maskfeat) · [Weights](https://github.com/facebookresearch/SlowFast/tree/main/projects/maskfeat#results--models)
 
 Predicts HOG features of masked regions instead of pixels.
 
@@ -891,7 +904,7 @@ MaskFeat predicts the features of a masked region from visible video context. Or
 
 </details>
 
-#### data2vec (2022) · [Paper](https://arxiv.org/abs/2202.03555) · [Code (archived)](https://github.com/facebookresearch/fairseq) · [Weights](https://huggingface.co/facebook/data2vec-vision-base) · [Official](https://ai.meta.com/blog/the-first-high-performance-self-supervised-algorithm-that-works-for-speech-vision-and-text/)
+#### data2vec (2022) · [Paper](https://arxiv.org/abs/2202.03555) · [Code (archived)](https://github.com/facebookresearch/fairseq/tree/main/examples/data2vec) · [Weights](https://huggingface.co/facebook/data2vec-vision-base) · [Official](https://ai.meta.com/blog/the-first-high-performance-self-supervised-algorithm-that-works-for-speech-vision-and-text/)
 
 One self-supervised objective for vision, speech and language.
 
@@ -930,7 +943,20 @@ The first stage learns a codebook whose entries preserve semantic features from 
 
 </details>
 
-#### EVA (2022) · [Paper](https://arxiv.org/abs/2211.07636) · [Code](https://github.com/baaivision/EVA) · [Weights](https://huggingface.co/BAAI/EVA)
+#### BEiT-3 (2022) · [Paper](https://arxiv.org/abs/2208.10442) · [Code](https://github.com/microsoft/unilm/tree/master/beit3) · [Weights](https://github.com/microsoft/unilm/tree/master/beit3#download-checkpoints) · [Official](https://www.microsoft.com/en-us/research/blog/2022-a-look-back-at-a-year-of-accelerating-progress-in-ai/#advancing-ai-foundations-and-accelerating-progress)
+
+Shares attention across image patches and words while giving each modality its own feedforward layers.
+
+<details>
+<summary>Details</summary>
+
+BEiT-3 learns to predict missing tokens in images, text and paired examples. Shared attention layers connect patches within a photograph and relate them to words in a caption. For classification, the released code passes an image through the encoder without any text, drops the first token and averages the remaining vectors. Keeping them separate preserves the patch grid.
+
+For semantic segmentation, the authors connect the vision branch to a dense prediction adapter and Mask2Former. With inference at multiple scales, this system reached 62.8 mIoU on ADE20K, compared with 61.4 for FD-SwinV2-G. The experiment used a larger backbone than either of the public Base and Large checkpoints.
+
+</details>
+
+#### EVA (2022) · [Paper](https://arxiv.org/abs/2211.07636) · [Code](https://github.com/baaivision/EVA/tree/master/EVA-01) · [Weights](https://huggingface.co/BAAI/EVA)
 
 A ViT with a billion parameters trained to reconstruct the CLIP features of masked patches.
 
@@ -956,7 +982,7 @@ During pretraining, a context encoder sees the visible region and a predictor is
 
 </details>
 
-#### EVA-02 (2023) · [Paper](https://arxiv.org/abs/2303.11331) · [Code](https://github.com/baaivision/EVA) · [Weights](https://huggingface.co/Yuxin-CV/EVA-02)
+#### EVA-02 (2023) · [Paper](https://arxiv.org/abs/2303.11331) · [Code](https://github.com/baaivision/EVA/tree/master/EVA-02) · [Weights](https://huggingface.co/Yuxin-CV/EVA-02)
 
 An updated transformer design pretrained to reconstruct CLIP features.
 
@@ -969,7 +995,7 @@ EVA-02 studies how far masked distillation from a strong teacher aligned with la
 
 </details>
 
-#### AIM (2024) · [Paper](https://arxiv.org/abs/2401.08541) · [Code](https://github.com/apple-aiml-research/ml-aim) · [Weights](https://huggingface.co/apple/AIM-7B)
+#### AIM (2024) · [Paper](https://arxiv.org/abs/2401.08541) · [Code](https://github.com/apple-aiml-research/ml-aim/tree/main/aim-v1) · [Weights](https://huggingface.co/apple/AIM-7B)
 
 Autoregressive pretraining that predicts image patches in order, like a language model.
 
@@ -1103,7 +1129,7 @@ The evaluation targets manipulation policies that depend on spatial details such
 
 </details>
 
-#### UNIC (2024) · [Paper](https://arxiv.org/abs/2408.05088) · [Code](https://github.com/naver/unic) · [Weights](https://github.com/naver/unic#pretrained-models)
+#### UNIC (2024) · [Paper](https://arxiv.org/abs/2408.05088) · [Code](https://github.com/naver/unic) · [Weights](https://github.com/naver/unic#pretrained-models) · [Official](https://europe.naverlabs.com/research/a-universal-encoder-for-computer-vision/)
 
 Multi-teacher distillation for classification, with teacher dropping to balance each teacher's influence.
 
@@ -1116,7 +1142,7 @@ The teacher projections attach at different depths, so supervision reaches inter
 
 </details>
 
-#### RADIOv2.5 (2024) · [Paper](https://arxiv.org/abs/2412.07679) · [Code](https://github.com/NVlabs/RADIO) · [Weights](https://huggingface.co/nvidia/RADIO-H)
+#### RADIOv2.5 (2024) · [Paper](https://arxiv.org/abs/2412.07679) · [Code](https://github.com/NVlabs/RADIO) · [Weights](https://huggingface.co/nvidia/RADIO-H) · [Official](https://github.com/NVlabs/RADIO/blob/main/RADIOv2.5_tech_report.md)
 
 Fixes feature shifts between resolutions and balances the teacher losses.
 
@@ -1129,7 +1155,7 @@ Teachers can differ in their native input resolution and in how much feature mag
 
 </details>
 
-#### DUNE (2025) · [Paper](https://arxiv.org/abs/2503.14405) · [Code](https://github.com/naver/dune) · [Weights](https://github.com/naver/dune#pre-trained-models) · [Official](https://europe.naverlabs.com/dune)
+#### DUNE (2025) · [Paper](https://arxiv.org/abs/2503.14405) · [Code](https://github.com/naver/dune) · [Weights](https://github.com/naver/dune#pre-trained-models) · [Official](https://europe.naverlabs.com/research/publications/dune/)
 
 Distills one encoder from both 2D and 3D teachers.
 
@@ -1172,20 +1198,33 @@ The updated targets bring together SigLIP 2 language semantics, DINOv3 dense fea
 
 Architectures that vision encoders are built on.
 
-#### ResNet (2015) · [Paper](https://arxiv.org/abs/1512.03385) · [Code](https://github.com/KaimingHe/deep-residual-networks) · [Weights](https://huggingface.co/microsoft/resnet-50)
+#### VGG (2014) · [Paper](https://arxiv.org/abs/1409.1556) · [Code](https://gist.github.com/ksimonyan/211839e770f7b538e2d8#file-vgg_ilsvrc_16_layers_deploy-prototxt) · [Weights](https://gist.github.com/ksimonyan/211839e770f7b538e2d8#file-readme-md) · [Official](https://www.robots.ox.ac.uk/~vgg/research/very_deep/)
+
+Stacks small 3×3 convolutions to build deep networks whose features transfer beyond ImageNet.
+
+<details>
+<summary>Details</summary>
+
+Two successive 3×3 convolutions cover the same area as a single 5×5 convolution and introduce an extra nonlinearity. VGG repeats this pattern in blocks separated by max pooling. The outputs before each pooling step provide feature maps at different spatial resolutions. The linked Caffe definition and weights correspond to VGG-16, called configuration D in the paper.
+
+For image classification on other datasets, the authors froze the network and pooled activations from the penultimate layer into a vector with 4,096 components. A linear SVM trained on features from several image scales reached 89.3% mean average precision on PASCAL VOC 2007. Combining VGG-16 and VGG-19 features raised that figure to 89.7%.
+
+</details>
+
+#### ResNet (2015) · [Paper](https://arxiv.org/abs/1512.03385) · [Code](https://github.com/KaimingHe/deep-residual-networks) · [Weights](https://huggingface.co/microsoft/resnet-50) · [Official](https://people.csail.mit.edu/kaiming/icml16tutorial/index.html)
 
 Residual connections that made very deep networks trainable.
 
 <details>
 <summary>Details</summary>
 
-ResNet learns a residual function around identity shortcuts, reducing optimization problems as depth increases. The paper trains an ImageNet model with 152 layers and shows that the features transfer to COCO detection.
+A residual block adds the output of a few learned layers to a shortcut from its input. When the dimensions match, the shortcut can carry the input unchanged. The authors use this design to train networks up to 152 layers deep and transfer the resulting feature maps to object detection on COCO.
 
-The residual block computes a learned update and adds it to a shortcut, often an identity projection. With those shortcuts, additional layers can preserve good features while learning refinements. The paper compares plain and residual versions at different depths, showing how the shortcuts improve optimization as depth increases. ImageNet, CIFAR-10, and COCO experiments demonstrate both deep classification and the usefulness of the learned feature maps for detection.
+On ImageNet, the plain network with 34 layers had higher training error than its counterpart with 18 layers. Residual connections reversed that trend. The linked ResNet-50 weights use v1.5. In bottleneck blocks that reduce the spatial resolution, this variant moves the stride from the first 1×1 convolution to the 3×3 convolution.
 
 </details>
 
-#### DenseNet (2016) · [Paper](https://arxiv.org/abs/1608.06993) · [Code](https://github.com/liuzhuang13/DenseNet) · [Weights](https://huggingface.co/timm/densenet121.tv_in1k)
+#### DenseNet (2016) · [Paper](https://arxiv.org/abs/1608.06993) · [Code](https://github.com/liuzhuang13/DenseNet) · [Weights](https://huggingface.co/timm/densenet121.tv_in1k) · [Official](https://news.cornell.edu/stories/2017/08/mark-zuckerberg-gives-cis-research-paper-shoutout)
 
 Connects every layer in a block to all the layers after it.
 
@@ -1211,7 +1250,7 @@ The recipe first scales supervised pretraining on large image classification col
 
 </details>
 
-#### ViT (2020) · [Paper](https://arxiv.org/abs/2010.11929) · [Code](https://github.com/google-research/vision_transformer) · [Weights](https://huggingface.co/google/vit-base-patch16-224) · [Official](https://research.google/blog/transformers-for-image-recognition-at-scale/)
+#### ViT (2020) · [Paper](https://arxiv.org/abs/2010.11929) · [Code](https://github.com/google-research/vision_transformer/blob/main/vit_jax/models_vit.py) · [Weights](https://huggingface.co/google/vit-base-patch16-224) · [Official](https://research.google/blog/transformers-for-image-recognition-at-scale/)
 
 Splits an image into patches and processes them with a standard transformer.
 
@@ -1237,7 +1276,7 @@ The training recipe uses strong augmentation and regularization so the backbone 
 
 </details>
 
-#### PVT (2021) · [Paper](https://arxiv.org/abs/2102.12122) · [Code](https://github.com/whai362/PVT) · [Weights](https://github.com/whai362/PVT/tree/v2/classification#model-zoo)
+#### PVT (2021) · [Paper](https://arxiv.org/abs/2102.12122) · [Code](https://github.com/whai362/PVT/blob/v2/classification/pvt.py) · [Weights](https://github.com/whai362/PVT/tree/v2/classification#model-zoo)
 
 A pyramid transformer without convolutions for detection and segmentation.
 
@@ -1250,7 +1289,7 @@ A dense prediction head needs fine spatial features at several scales. PVT keeps
 
 </details>
 
-#### Swin Transformer (2021) · [Paper](https://arxiv.org/abs/2103.14030) · [Code (archived)](https://github.com/microsoft/Swin-Transformer) · [Weights](https://huggingface.co/microsoft/swin-large-patch4-window7-224)
+#### Swin Transformer (2021) · [Paper](https://arxiv.org/abs/2103.14030) · [Code (archived)](https://github.com/microsoft/Swin-Transformer/blob/main/models/swin_transformer.py) · [Weights](https://huggingface.co/microsoft/swin-large-patch4-window7-224) · [Official](https://www.microsoft.com/en-us/research/articles/five-reasons-to-embrace-transformer-in-computer-vision/)
 
 A hierarchical transformer with attention in shifted local windows.
 
@@ -1260,6 +1299,19 @@ A hierarchical transformer with attention in shifted local windows.
 Swin alternates regular and shifted partitions so information moves between neighboring windows as depth increases. Patch merging builds a multiscale pyramid, and windowed attention keeps cost linear in image area.
 
 At each stage, attention operates within local windows. The next block shifts the window partition, allowing previously separated regions to exchange information. Patch merging then produces coarser feature maps for later stages. This design keeps attention cost controlled at high resolution and exposes features for multiscale detection and segmentation heads. The paper measures those gains alongside classification, which tests the usefulness of the hierarchy outside of the task it was pretrained for.
+
+</details>
+
+#### MLP-Mixer (2021) · [Paper](https://arxiv.org/abs/2105.01601) · [Code](https://github.com/google-research/vision_transformer/blob/main/vit_jax/models_mixer.py) · [Weights](https://huggingface.co/timm/mixer_b16_224.goog_in21k_ft_in1k)
+
+Alternates two MLPs to exchange information across patches and across channels without using attention.
+
+<details>
+<summary>Details</summary>
+
+Mixer represents an image as a table with one row per patch and one column per feature channel. The first MLP operates on each column, sharing its weights across channels. The second operates on each row, sharing its weights across patches. Averaging the rows yields a global image vector. The first MLP expects a fixed number of patches, which complicates reuse at a different resolution.
+
+After pretraining on ImageNet-21K and fine-tuning at 224 pixels, Mixer-B/16 reached 80.64% accuracy on ImageNet compared with 84.59% for ViT-B/16. Mixer processed more images per second in the authors' TPU benchmark. The linked timm checkpoint uses the authors' pretrained and fine-tuned weights.
 
 </details>
 
@@ -1276,7 +1328,7 @@ CoAtNet asks how to combine the data efficiency of convolution with the capacity
 
 </details>
 
-#### AugReg (2021) · [Paper](https://arxiv.org/abs/2106.10270) · [Code](https://github.com/google-research/vision_transformer) · [Weights](https://github.com/google-research/vision_transformer#available-vit-models)
+#### AugReg (2021) · [Paper](https://arxiv.org/abs/2106.10270) · [Code](https://github.com/google-research/vision_transformer/blob/main/vit_jax_augreg.ipynb) · [Weights](https://github.com/google-research/vision_transformer#available-vit-models)
 
 Studies how data size, augmentation and regularization trade off when training ViTs.
 
@@ -1289,7 +1341,7 @@ The study treats augmentation and regularization as part of the scaling budget. 
 
 </details>
 
-#### Swin V2 (2021) · [Paper](https://arxiv.org/abs/2111.09883) · [Code (archived)](https://github.com/microsoft/Swin-Transformer) · [Weights](https://huggingface.co/microsoft/swinv2-tiny-patch4-window16-256) · [Official](https://www.microsoft.com/en-us/research/blog/swin-transformer-supports-3-billion-parameter-vision-models-that-can-train-with-higher-resolution-images-for-greater-task-applicability/)
+#### Swin V2 (2021) · [Paper](https://arxiv.org/abs/2111.09883) · [Code (archived)](https://github.com/microsoft/Swin-Transformer/blob/main/models/swin_transformer_v2.py) · [Weights](https://huggingface.co/microsoft/swinv2-tiny-patch4-window16-256) · [Official](https://www.microsoft.com/en-us/research/blog/swin-transformer-supports-3-billion-parameter-vision-models-that-can-train-with-higher-resolution-images-for-greater-task-applicability/)
 
 Scales Swin to 3B parameters and images up to 1,536 pixels on each side.
 
@@ -1315,7 +1367,7 @@ The paper begins with a ResNet and changes its training procedure and architectu
 
 </details>
 
-#### ViTDet (2022) · [Paper](https://arxiv.org/abs/2203.16527) · [Code](https://github.com/facebookresearch/detectron2) · [Weights](https://github.com/facebookresearch/detectron2/tree/main/projects/ViTDet#pretrained-models)
+#### ViTDet (2022) · [Paper](https://arxiv.org/abs/2203.16527) · [Code](https://github.com/facebookresearch/detectron2/tree/main/projects/ViTDet) · [Weights](https://github.com/facebookresearch/detectron2/tree/main/projects/ViTDet#pretrained-models)
 
 Shows that a plain ViT with a single feature scale works well for object detection.
 
@@ -1341,7 +1393,7 @@ Block attention exchanges information among nearby pixels, and grid attention co
 
 </details>
 
-#### DeiT III (2022) · [Paper](https://arxiv.org/abs/2204.07118) · [Code (archived)](https://github.com/facebookresearch/deit) · [Weights](https://github.com/facebookresearch/deit/blob/main/README_revenge.md#model-zoo)
+#### DeiT III (2022) · [Paper](https://arxiv.org/abs/2204.07118) · [Code (archived)](https://github.com/facebookresearch/deit/blob/main/models_v2.py) · [Weights](https://github.com/facebookresearch/deit/blob/main/README_revenge.md#model-zoo)
 
 A simpler supervised training recipe that brings plain ViTs level with newer architectures.
 
@@ -1367,7 +1419,7 @@ Each deformable operator learns offsets and weights for the positions it samples
 
 </details>
 
-#### FlexiViT (2022) · [Paper](https://arxiv.org/abs/2212.08013) · [Code](https://github.com/google-research/big_vision) · [Weights](https://github.com/google-research/big_vision/tree/main/big_vision/configs/proj/flexivit#pre-trained-paper-models)
+#### FlexiViT (2022) · [Paper](https://arxiv.org/abs/2212.08013) · [Code](https://github.com/google-research/big_vision/tree/main/big_vision/trainers/proj/flexi) · [Weights](https://github.com/google-research/big_vision/tree/main/big_vision/configs/proj/flexivit#pre-trained-paper-models)
 
 One set of weights that works across many patch sizes.
 
@@ -1406,7 +1458,7 @@ ViT-22B shows how scaling becomes an engineering problem as well as an architect
 
 </details>
 
-#### SoViT (2023) · [Paper](https://arxiv.org/abs/2305.13035) · [Code](https://github.com/google-research/big_vision)
+#### SoViT (2023) · [Paper](https://arxiv.org/abs/2305.13035) · [Code](https://github.com/google-research/big_vision/blob/main/big_vision/models/vit.py)
 
 Uses scaling laws to choose the model shape. SigLIP's So400m comes from here.
 
@@ -1527,6 +1579,19 @@ The narrow input expands through a pointwise convolution, receives spatial filte
 
 </details>
 
+#### MobileNetV3 (2019) · [Paper](https://arxiv.org/abs/1905.02244) · [Code](https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mobilenet_v3.py) · [Weights](https://huggingface.co/timm/tf_mobilenetv3_large_100.in1k) · [Official](https://research.google/blog/introducing-the-next-generation-of-on-device-vision-models-mobilenetv3-and-mobilenetedgetpu/)
+
+Combines architecture search with latency measurements on a phone to design small convolutional backbones.
+
+<details>
+<summary>Details</summary>
+
+MobileNetV3 starts with the inverted residual blocks of MobileNetV2. A search chooses the block layout, then NetAdapt adjusts the channel counts to meet a latency budget. Some blocks use squeeze-and-excitation to reweight channels. The network also moves an expensive convolution past global pooling, where it processes one vector per image.
+
+The authors evaluate the intermediate feature maps in detectors and segmentation models. On COCO, a detector with MobileNetV3-Large ran over 25% faster than its MobileNetV2 counterpart at similar accuracy. The measurements depend on the device and runtime. The linked checkpoint is a PyTorch conversion of the authors' TensorFlow weights for MobileNetV3-Large.
+
+</details>
+
 #### EfficientNet (2019) · [Paper](https://arxiv.org/abs/1905.11946) · [Code](https://github.com/tensorflow/tpu/tree/master/models/official/efficientnet) · [Weights](https://huggingface.co/google/efficientnet-b0) · [Official](https://research.google/blog/efficientnet-improving-accuracy-and-efficiency-through-automl-and-model-scaling/)
 
 Scales network depth, width and input resolution together.
@@ -1592,7 +1657,7 @@ The authors look at the actual cost of layers and reshaping operations when comp
 
 </details>
 
-#### TinyViT (2022) · [Paper](https://arxiv.org/abs/2207.10666) · [Code (archived)](https://github.com/microsoft/Cream) · [Weights](https://github.com/microsoft/Cream/tree/main/TinyViT#model-zoo)
+#### TinyViT (2022) · [Paper](https://arxiv.org/abs/2207.10666) · [Code (archived)](https://github.com/microsoft/Cream/tree/main/TinyViT) · [Weights](https://github.com/microsoft/Cream/tree/main/TinyViT#model-zoo)
 
 Small transformers distilled from large models during pretraining.
 
@@ -1631,7 +1696,7 @@ The RepMixer uses branches during training that can be combined algebraically in
 
 </details>
 
-#### RepViT (2023) · [Paper](https://arxiv.org/abs/2307.09283) · [Code](https://github.com/THU-MIG/RepViT) · [Weights](https://github.com/THU-MIG/RepViT#repvit-revisiting--mobile-cnn-from-vit-perspective)
+#### RepViT (2023) · [Paper](https://arxiv.org/abs/2307.09283) · [Code](https://github.com/THU-MIG/RepViT) · [Weights](https://github.com/THU-MIG/RepViT#models)
 
 A mobile CNN that borrows design choices from lightweight ViTs.
 
@@ -1644,7 +1709,7 @@ The design keeps convolutional operators while borrowing the separation between 
 
 </details>
 
-#### TinyCLIP (2023) · [Paper](https://arxiv.org/abs/2309.12314) · [Code (archived)](https://github.com/microsoft/Cream) · [Weights](https://huggingface.co/wkcn/TinyCLIP-ViT-39M-16-Text-19M-YFCC15M)
+#### TinyCLIP (2023) · [Paper](https://arxiv.org/abs/2309.12314) · [Code (archived)](https://github.com/microsoft/Cream/tree/main/TinyCLIP) · [Weights](https://huggingface.co/wkcn/TinyCLIP-ViT-39M-16-Text-19M-YFCC15M)
 
 Compresses CLIP by inheriting part of its weights and imitating its image-text similarity scores.
 
@@ -1657,7 +1722,7 @@ Affinity mimicking teaches the student how the teacher ranks a batch of image–
 
 </details>
 
-#### MobileCLIP (2023) · [Paper](https://arxiv.org/abs/2311.17049) · [Code](https://github.com/apple-aiml-research/ml-mobileclip) · [Weights](https://huggingface.co/apple/MobileCLIP-S2-OpenCLIP)
+#### MobileCLIP (2023) · [Paper](https://arxiv.org/abs/2311.17049) · [Code](https://github.com/apple-aiml-research/ml-mobileclip/tree/main/mobileclip) · [Weights](https://huggingface.co/apple/MobileCLIP-S2-OpenCLIP)
 
 CLIP models optimized for low latency trained on a dataset that stores captions and embeddings from larger models.
 
@@ -1696,7 +1761,7 @@ FastViTHD is designed to preserve enough information to read an image at high re
 
 </details>
 
-#### MobileCLIP2 (2025) · [Paper](https://arxiv.org/abs/2508.20691) · [Code](https://github.com/apple-aiml-research/ml-mobileclip) · [Weights](https://huggingface.co/apple/MobileCLIP2-S0)
+#### MobileCLIP2 (2025) · [Paper](https://arxiv.org/abs/2508.20691) · [Code](https://github.com/apple-aiml-research/ml-mobileclip/tree/main/mobileclip2) · [Weights](https://huggingface.co/apple/MobileCLIP2-S0)
 
 Improves MobileCLIP with better teachers and captions.
 
@@ -1728,6 +1793,19 @@ The proxy is first trained to combine features from larger expert backbones. It 
 
 Models that predict masks, depth, 3D structure or human pose.
 
+#### SegFormer (2021) · [Paper](https://arxiv.org/abs/2105.15203) · [Code](https://github.com/NVlabs/SegFormer) · [Weights](https://huggingface.co/nvidia/mit-b2) · [Official](https://developer.nvidia.com/blog/nvidia-research-presenting-20-papers-at-neurips-2021/)
+
+A Mix Transformer encoder produces four feature maps that a small decoder combines for semantic segmentation.
+
+<details>
+<summary>Details</summary>
+
+SegFormer embeds overlapping patches and progressively reduces the resolution of the image. The four stages return grids at strides of 4, 8, 16 and 32 pixels. Attention operates on a shorter sequence of keys and values in the early stages. A depthwise convolution inside each feedforward block supplies local spatial information without a fixed table of position embeddings.
+
+The authors tested how much the finer grids contribute by varying the inputs to the same type of decoder. On ADE20K, MiT-B2 scored 43.1 mIoU using only the last stage and 45.4 with all four stages. The linked weights cover the encoder pretrained on ImageNet. Predicting segmentation masks also requires a trained decoder.
+
+</details>
+
 #### CroCo v2 (2022) · [Paper](https://arxiv.org/abs/2211.10408) · [Code](https://github.com/naver/croco) · [Weights](https://github.com/naver/croco#preparation) · [Official](https://europe.naverlabs.com/research/3d-foundation-models/)
 
 Learns 3D structure by completing one view of a scene from another.
@@ -1754,6 +1832,19 @@ The image encoder is the expensive shared stage. A separate prompt encoder descr
 
 </details>
 
+#### MobileSAM (2023) · [Paper](https://arxiv.org/abs/2306.14289) · [Code](https://github.com/ChaoningZhang/MobileSAM) · [Weights](https://github.com/ChaoningZhang/MobileSAM/blob/master/weights/mobile_sam.pt)
+
+Distills SAM's image encoder into a small TinyViT that works with the original prompt encoder and mask decoder.
+
+<details>
+<summary>Details</summary>
+
+MobileSAM trains a student to reproduce the feature grid that SAM's ViT-H produces for each image. Matching that grid lets the student learn independently of the mask decoder. Once the predictor has processed a photograph, `get_image_embedding()` returns the cached features. A user can try several points or boxes on the same photograph without running TinyViT again.
+
+The paper reports that replacing ViT-H reduced the encoder from 632 million parameters to 5.78 million. Encoding an image took 8 ms for MobileSAM and 452 ms for the original SAM in the authors' GPU test. Those times exclude prompt processing and mask decoding, and actual latency on a phone depends on the device.
+
+</details>
+
 #### DUSt3R (2023) · [Paper](https://arxiv.org/abs/2312.14132) · [Code](https://github.com/naver/dust3r) · [Weights](https://huggingface.co/naver/DUSt3R_ViTLarge_BaseDecoder_512_dpt) · [Official](https://europe.naverlabs.com/blog/3d-reconstruction-models-made-easy/)
 
 Predicts a 3D point for every pixel in a pair of images, without known camera parameters.
@@ -1764,6 +1855,19 @@ Predicts a 3D point for every pixel in a pair of images, without known camera pa
 DUSt3R regresses dense pointmaps for both views into a shared coordinate frame. For larger collections, a global alignment stage reconciles overlapping pairwise predictions and yields a common reconstruction.
 
 The network predicts where pixels from a pair lie in 3D directly, sidestepping the usual need to estimate calibrated cameras before triangulation. Cross-view attention helps the model link the two images, and a confidence field indicates where its point estimates are reliable. With more views, optimization aligns the pairwise maps to a scene frame. The same outputs can be used for depth, relative pose, and reconstruction, with each downstream task placing different demands on geometric consistency.
+
+</details>
+
+#### Depth Anything (2024) · [Paper](https://arxiv.org/abs/2401.10891) · [Code](https://github.com/LiheYoung/Depth-Anything) · [Weights](https://huggingface.co/LiheYoung/depth_anything_vitl14) · [Official](https://depth-anything.github.io/)
+
+Adapts DINOv2 to monocular depth estimation using depth maps predicted for 62 million unlabeled images.
+
+<details>
+<summary>Details</summary>
+
+A teacher trained on labeled images predicts relative depth for a much larger collection of photographs. The student learns from those predictions under strong image augmentation. A second objective keeps its patch features close to those of a frozen DINOv2 encoder, helping preserve information about what each region depicts.
+
+The released model takes patch tokens from the last four transformer blocks and feeds them to a DPT head. Those tokens also transfer to semantic segmentation. After fine-tuning with Mask2Former on ADE20K, the adapted encoder reached 59.4 mIoU compared with 58.8 for the original DINOv2. The linked depth model estimates which surfaces are closer. Distances in meters require separate calibration or training.
 
 </details>
 
@@ -1888,7 +1992,7 @@ Sapiens2 expands the corpus of images of people and makes reconstruction and con
 
 Encoders that model time as well as space.
 
-#### SlowFast (2018) · [Paper](https://arxiv.org/abs/1812.03982) · [Code](https://github.com/facebookresearch/SlowFast) · [Weights](https://github.com/facebookresearch/SlowFast/blob/main/MODEL_ZOO.md)
+#### SlowFast (2018) · [Paper](https://arxiv.org/abs/1812.03982) · [Code](https://github.com/facebookresearch/SlowFast) · [Weights](https://github.com/facebookresearch/SlowFast/blob/main/MODEL_ZOO.md) · [Official](https://ai.meta.com/blog/slowfast-video-recognition-through-dual-frame-rate-analysis/)
 
 A slow pathway for appearance and a lightweight fast pathway for motion.
 
@@ -1914,7 +2018,7 @@ TimeSformer extracts a patch sequence per frame, then compares ways to exchange 
 
 </details>
 
-#### ViViT (2021) · [Paper](https://arxiv.org/abs/2103.15691) · [Code](https://github.com/google-research/scenic) · [Weights](https://huggingface.co/google/vivit-b-16x2-kinetics400)
+#### ViViT (2021) · [Paper](https://arxiv.org/abs/2103.15691) · [Code](https://github.com/google-research/scenic/tree/main/scenic/projects/vivit) · [Weights](https://huggingface.co/google/vivit-b-16x2-kinetics400)
 
 Compares several ways to factorize a video transformer over space and time.
 
@@ -1924,6 +2028,19 @@ Compares several ways to factorize a video transformer over space and time.
 ViViT compares joint attention, separate spatial and temporal encoders, and other factorized designs. Its experiments show how initialization from image models and regularization help train video transformers on smaller datasets.
 
 ViViT builds visual tokens from sampled frames or short spatiotemporal volumes and then varies the order of spatial and temporal mixing. Some variants summarize the frames before applying temporal attention, while others factorize attention inside each layer. The model comparisons cover datasets that emphasize scenery as well as datasets that emphasize motion. Together with the initialization experiments, they show how to choose a variant under different data budgets and clip lengths.
+
+</details>
+
+#### Video Swin Transformer (2021) · [Paper](https://arxiv.org/abs/2106.13230) · [Code](https://github.com/SwinTransformer/Video-Swin-Transformer) · [Weights](https://github.com/SwinTransformer/Video-Swin-Transformer#kinetics-400)
+
+Extends Swin attention to short blocks of video and shifts the windows across both space and time.
+
+<details>
+<summary>Details</summary>
+
+Video Swin groups pixels into blocks that span two frames and a 4×4 patch in each frame. Each attention window covers a small neighborhood of these blocks. Shifting the boundaries in the next layer lets information travel between windows. Later stages merge neighboring patches within each frame, preserving the temporal dimension of the feature grid returned by the backbone.
+
+The authors isolated the effect of shifting windows on Kinetics-400. Swin-T reached 78.1% top-1 accuracy with fixed windows, 78.5% with spatial shifts alone and 78.8% with shifts along all three axes. The comparison uses the same model size and image pretraining throughout.
 
 </details>
 
@@ -1992,7 +2109,7 @@ The first stage aligns clips and text to teach the model what a clip depicts. A 
 
 </details>
 
-#### InternVideo2 (2024) · [Paper](https://arxiv.org/abs/2403.15377) · [Code](https://github.com/OpenGVLab/InternVideo/tree/main/InternVideo2) · [Weights (gated)](https://huggingface.co/OpenGVLab/InternVideo2-Stage2_1B-224p-f4)
+#### InternVideo2 (2024) · [Paper](https://arxiv.org/abs/2403.15377) · [Code](https://github.com/OpenGVLab/InternVideo/tree/main/InternVideo2) · [Weights (gated)](https://huggingface.co/OpenGVLab/InternVideo2-Stage2_1B-224p-f4) · [Official](https://internvideo.github.io/)
 
 Trains in three stages: masked video modeling, multimodal contrastive learning and next-token prediction.
 
@@ -2018,7 +2135,7 @@ A predictor sees the visible spatiotemporal regions and estimates embeddings tha
 
 </details>
 
-#### V-JEPA 2 (2025) · [Paper](https://arxiv.org/abs/2506.09985) · [Code](https://github.com/facebookresearch/vjepa2) · [Weights](https://huggingface.co/facebook/vjepa2-vitl-fpc64-256) · [Official](https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/)
+#### V-JEPA 2 (2025) · [Paper](https://arxiv.org/abs/2506.09985) · [Code](https://github.com/facebookresearch/vjepa2/tree/main/app/vjepa) · [Weights](https://huggingface.co/facebook/vjepa2-vitl-fpc64-256) · [Official](https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/)
 
 Trains V-JEPA on over 1M hours of video and applies it to robot planning.
 
@@ -2031,7 +2148,7 @@ The main model learns predictive video features before receiving action labels. 
 
 </details>
 
-#### PE-AV (2025) · [Paper](https://arxiv.org/abs/2512.19687) · [Code](https://github.com/facebookresearch/perception_models) · [Weights](https://huggingface.co/facebook/pe-av-large) · [Official](https://ai.meta.com/blog/sam-audio/)
+#### PE-AV (2025) · [Paper](https://arxiv.org/abs/2512.19687) · [Code](https://github.com/facebookresearch/perception_models/tree/main/apps/pe#4-pe-av-embedding) · [Weights](https://huggingface.co/facebook/pe-av-large) · [Official](https://ai.meta.com/blog/sam-audio/)
 
 Extends Perception Encoder to audio, with joint embeddings for audio, video and text.
 
@@ -2070,7 +2187,7 @@ Causal attention constrains the encoder to the frames available so far, making i
 
 </details>
 
-#### V-JEPA 2.1 (2026) · [Paper](https://arxiv.org/abs/2603.14482) · [Code](https://github.com/facebookresearch/vjepa2) · [Weights](https://github.com/facebookresearch/vjepa2#v-jepa-21-pretrained-checkpoints)
+#### V-JEPA 2.1 (2026) · [Paper](https://arxiv.org/abs/2603.14482) · [Code](https://github.com/facebookresearch/vjepa2/tree/main/app/vjepa_2_1) · [Weights](https://github.com/facebookresearch/vjepa2#v-jepa-21-pretrained-checkpoints)
 
 Applies the predictive loss to visible tokens as well as masked ones, for better dense features.
 
@@ -2247,7 +2364,7 @@ NAF derives upsampling weights from image neighborhoods at different scales. The
 
 ### Instance and Place Retrieval
 
-Global descriptors for finding the same object or place across changes in viewpoint and lighting.
+Global descriptors for finding similar images or recognizing the same object or place across changes in viewpoint and lighting.
 
 #### NetVLAD (2015) · [Paper](https://arxiv.org/abs/1511.07247) · [Code](https://github.com/Relja/netvlad) · [Weights](https://github.com/Relja/netvlad#our-trained-networks) · [Official](https://www.di.ens.fr/willow/research/netvlad/)
 
@@ -2288,20 +2405,33 @@ DELG uses a single image pass to produce a compact descriptor for fast search an
 
 </details>
 
-#### AnyLoc (2023) · [Paper](https://arxiv.org/abs/2308.00688) · [Code](https://github.com/AnyLoc/AnyLoc) · [Official](https://anyloc.github.io/)
+#### DreamSim (2023) · [Paper](https://arxiv.org/abs/2306.09344) · [Code](https://github.com/ssundaram21/dreamsim) · [Weights](https://github.com/ssundaram21/dreamsim/releases/tag/v0.2.0-checkpoints) · [Official](https://dreamsim-nights.github.io/)
+
+Learns which of two images looks more like a reference, even when all three depict the same kind of object.
+
+<details>
+<summary>Details</summary>
+
+Two photographs of a dog can share a label yet differ in pose, color and framing. DreamSim learns how people weigh such differences using NIGHTS, a collection of synthetic image triplets with human judgments. The original ensemble concatenates features from DINO, CLIP and OpenCLIP and adapts the encoders with LoRA.
+
+On the NIGHTS test set, the ensemble agreed with human choices in 96.16% of comparisons, outperforming the individual encoders before tuning. The benchmark uses triplets on which the annotators agreed. For retrieval, the released `model.embed` method lets you compute each image vector once and rank candidates by cosine distance to the query.
+
+</details>
+
+#### AnyLoc (2023) · [Paper](https://arxiv.org/abs/2308.00688) · [Code](https://github.com/AnyLoc/AnyLoc) · [Weights](https://github.com/AnyLoc/DINO/releases/tag/v1) · [Official](https://anyloc.github.io/)
 
 Place recognition with frozen self-supervised features, without retraining or fine-tuning.
 
 <details>
 <summary>Details</summary>
 
-AnyLoc aggregates patch descriptors from frozen self-supervised models into one embedding per place. It evaluates the same approach across varied domains such as indoor, aerial, underwater, and subterranean scenes.
+Two photographs of the same street can look quite different when the camera moves. AnyLoc describes each image with patch features from a frozen encoder such as DINOv2. It assigns the patches to visual clusters, sums their differences from the corresponding centers and concatenates those sums into a single VLAD descriptor for retrieval.
 
-Patch features from a frozen self-supervised model are collected over the scene and pooled with an unsupervised vocabulary. The authors hold the backbone fixed and compare layers and feature types across cameras and environments. They also examine vocabularies tailored to each domain. This means the practical pipeline includes a descriptor aggregation choice even though the visual model needs no supervised place recognition training. The broad evaluation shows where this approach transfers beyond urban streets.
+The authors compare layers, attention features and pooling methods across environments ranging from cities to underwater scenes. They also test how well a vocabulary learned in one environment transfers to another. The linked release contains the VLAD cluster centers for several domains. The DINOv2 backbone is loaded separately.
 
 </details>
 
-#### SALAD (2023) · [Paper](https://arxiv.org/abs/2311.15937) · [Code](https://github.com/serizba/salad) · [Weights](https://github.com/serizba/salad#evaluation) · [Official](https://serizba.github.io/salad.html)
+#### SALAD (2023) · [Paper](https://arxiv.org/abs/2311.15937) · [Code](https://github.com/serizba/salad) · [Weights](https://github.com/serizba/salad#evaluation) · [Official](https://izquierdo.dev/salad.html)
 
 Pools fine-tuned DINOv2 features with optimal transport and discards uninformative patches.
 
@@ -2329,7 +2459,7 @@ MegaLoc is motivated by the overlap between recognizing a previously visited pla
 
 ### Local Features
 
-Keypoints and descriptors for matching the same points across photos. [LightGlue](https://github.com/cvg/LightGlue) can match features from SuperPoint, DISK and ALIKED.
+Keypoints and dense features for matching locations or corresponding object parts across images. [LightGlue](https://github.com/cvg/LightGlue) can match features from SuperPoint, DISK and ALIKED.
 
 #### SuperPoint (2017) · [Paper](https://arxiv.org/abs/1712.07629) · [Code](https://github.com/magicleap/SuperPointPretrainedNetwork) · [Weights](https://github.com/magicleap/SuperPointPretrainedNetwork/blob/master/superpoint_v1.pth)
 
@@ -2357,6 +2487,19 @@ D2-Net extracts a dense activation map and selects keypoints where the same repr
 
 </details>
 
+#### R2D2 (2019) · [Paper](https://arxiv.org/abs/1906.06195) · [Code](https://github.com/naver/r2d2) · [Weights](https://github.com/naver/r2d2/blob/master/models/r2d2_WAF_N16.pt) · [Official](https://europe.naverlabs.com/blog/r2d2-repeatable-and-reliable-detector-and-descriptor/)
+
+Learns where a keypoint will reappear in another view and how reliably its descriptor can identify the same point.
+
+<details>
+<summary>Details</summary>
+
+A window on a building can be easy to detect from two viewpoints yet hard to distinguish from the windows next to it. R2D2 assigns separate scores to those two properties. At each pixel, a convolutional network predicts a descriptor with 128 components and a score for each property. At inference, the detector looks for local peaks and ranks candidates using both scores.
+
+On HPatches, the authors measured mean matching accuracy within three pixels. Training with both maps gave 68.6%, compared with 51.2% without the repeatability map and 68.0% without the reliability map. Most of the gain in this experiment came from learning where to detect points.
+
+</details>
+
 #### DISK (2020) · [Paper](https://arxiv.org/abs/2006.13566) · [Code](https://github.com/cvlab-epfl/disk) · [Weights](https://github.com/cvlab-epfl/disk/blob/master/depth-save.pth)
 
 Learns detection and description end to end with reinforcement learning.
@@ -2380,6 +2523,32 @@ Computes descriptors only at keypoints, using sampling positions learned for eac
 ALIKED learns deformable sampling offsets around each detected point and describes only those points. This avoids a full dense descriptor map and supports efficient matching, reconstruction, and relocalization.
 
 ALIKED's descriptor head learns where to gather supporting features around each keypoint. Those sampling offsets can adapt to the structure of the local image, while processing only selected points avoids a full dense descriptor computation. The training loss also evaluates sparse reprojection candidates, reducing irrelevant supervision. The paper tests the method with several levels of model capacity and measures both matching accuracy and practical extraction cost.
+
+</details>
+
+#### DIFT (2023) · [Paper](https://arxiv.org/abs/2306.03881) · [Code](https://github.com/Tsingularity/dift) · [Weights](https://github.com/openai/guided-diffusion#download-pre-trained-models) · [Official](https://diffusionfeatures.github.io/)
+
+Extracts dense features from a diffusion model to match corresponding parts of different objects.
+
+<details>
+<summary>Details</summary>
+
+DIFT adds noise to an image and runs one denoising step. Activations from an intermediate block of the U-Net give a descriptor at each location. To find the counterpart of a point in another image, the authors search that image's feature map for the closest descriptor by cosine similarity. Averaging features over several noise samples makes the matches more stable.
+
+The paper compares two diffusion models on SPair-71k. At a threshold of 10% of the bounding box size, the unconditional ADM matched 52.0% of keypoints correctly and Stable Diffusion matched 59.5%. The linked download table provides the ADM checkpoint as `256x256_diffusion_uncond.pt`. The method needs no additional training on matched points.
+
+</details>
+
+#### DeDoDe (2023) · [Paper](https://arxiv.org/abs/2308.08479) · [Code](https://github.com/Parskatt/DeDoDe/tree/dedode_pretrained_models) · [Weights](https://github.com/Parskatt/DeDoDe/releases/tag/dedode_pretrained_models)
+
+Trains a keypoint detector and a descriptor network separately so either component can be reused with another method.
+
+<details>
+<summary>Details</summary>
+
+DeDoDe learns where to look from points that can be tracked across photographs of a scene and reconstructed in 3D. A second network assigns a vector with 256 components to each selected location. The two stages can be evaluated independently by keeping a set of keypoints fixed and changing how they are described.
+
+On MegaDepth-1500, replacing the DISK descriptors with DeDoDe-B while keeping the DISK keypoints raised the relative pose AUC at 5° from 35.0 to 41.5. Using both DeDoDe components yielded 49.4. The links point to the original release because newer versions of the repository load the v2 detector by default.
 
 </details>
 
@@ -2426,7 +2595,7 @@ The text branch is trained with text relationships as well as paired images and 
 
 </details>
 
-#### VLM2Vec-V2 (2025) · [Paper](https://arxiv.org/abs/2507.04590) · [Code](https://github.com/TIGER-AI-Lab/VLM2Vec) · [Adapter](https://huggingface.co/VLM2Vec/VLM2Vec-V2.0) · [Base model](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct) · [Official](https://tiger-ai-lab.github.io/VLM2Vec/)
+#### VLM2Vec-V2 (2025) · [Paper](https://arxiv.org/abs/2507.04590) · [Code](https://github.com/TIGER-AI-Lab/VLM2Vec#vlm2vec-v2-unified-multimodal-embedding-for-videos-images-and-documents) · [Adapter](https://huggingface.co/VLM2Vec/VLM2Vec-V2.0) · [Base model](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct) · [Official](https://tiger-ai-lab.github.io/VLM2Vec/)
 
 A general embedding model for images, videos and document pages, released with the MMEB-V2 benchmark.
 
@@ -2482,7 +2651,20 @@ The model represents arbitrary mixtures of text, images, documents, and audio wi
 
 Vision towers designed or adapted for a specific multimodal model.
 
-#### InternViT (2023) · [Paper](https://arxiv.org/abs/2312.14238) · [Code](https://github.com/OpenGVLab/InternVL) · [Weights](https://huggingface.co/OpenGVLab/InternViT-6B-224px) · [Official](https://internvl.github.io/blog/2023-12-12-InternVL-1.0/)
+#### Florence-2 (2023) · [Paper](https://arxiv.org/abs/2311.06242) · [Code](https://huggingface.co/microsoft/Florence-2-base/blob/main/modeling_florence2.py) · [Weights](https://huggingface.co/microsoft/Florence-2-base)
+
+Trains a DaViT image encoder on captions, regions and masks by expressing each task as a sequence of output tokens.
+
+<details>
+<summary>Details</summary>
+
+Florence-2 processes the image before introducing the task prompt. Its DaViT backbone alternates attention across nearby image regions with attention across channels. In the linked implementation, `forward_features_unpool` on the vision tower returns a sequence of spatial features before pooling or projection. The full model combines projected visual tokens with a prompt to generate text or coordinates.
+
+To test what the backbone learned, the authors transferred it to Mask R-CNN for object detection on COCO. With all four stages frozen, the detector reached 48.3 box AP. Fine-tuning the entire backbone raised that to 53.6. A matching DaViT-B with supervised ImageNet pretraining reached 46.7 after fine-tuning.
+
+</details>
+
+#### InternViT (2023) · [Paper](https://arxiv.org/abs/2312.14238) · [Code](https://huggingface.co/OpenGVLab/InternViT-6B-224px/blob/main/modeling_intern_vit.py) · [Weights](https://huggingface.co/OpenGVLab/InternViT-6B-224px) · [Official](https://internvl.github.io/blog/2023-12-12-InternVL-1.0/)
 
 The ViT with 6 billion parameters from the original InternVL, for 224 × 224 images.
 
@@ -2508,7 +2690,7 @@ A standard square crop can discard small details in an unusually shaped image, a
 
 </details>
 
-#### InternViT 2.5 (2024) · [Paper](https://arxiv.org/abs/2412.05271) · [Code](https://github.com/OpenGVLab/InternVL) · [Weights](https://huggingface.co/OpenGVLab/InternViT-6B-448px-V2_5) · [Official](https://internvl.github.io/blog/2024-12-05-InternVL-2.5/)
+#### InternViT 2.5 (2024) · [Paper](https://arxiv.org/abs/2412.05271) · [Code](https://huggingface.co/OpenGVLab/InternViT-6B-448px-V2_5/blob/main/modeling_intern_vit.py) · [Weights](https://huggingface.co/OpenGVLab/InternViT-6B-448px-V2_5) · [Official](https://internvl.github.io/blog/2024-12-05-InternVL-2.5/)
 
 The InternViT variant for inputs of 448 pixels, trained further with next-token prediction before multimodal fine-tuning.
 
@@ -2534,7 +2716,7 @@ Windowed processing lowers the cost of reading many visual patches while periodi
 
 </details>
 
-#### MoonViT (2025) · [Paper](https://arxiv.org/abs/2504.07491) · [Code](https://huggingface.co/moonshotai/MoonViT-SO-400M/blob/main/modeling_moonvit.py) · [Weights](https://huggingface.co/moonshotai/MoonViT-SO-400M)
+#### MoonViT (2025) · [Paper](https://arxiv.org/abs/2504.07491) · [Code](https://huggingface.co/moonshotai/MoonViT-SO-400M/blob/main/modeling_moonvit.py) · [Weights](https://huggingface.co/moonshotai/MoonViT-SO-400M) · [Official](https://github.com/MoonshotAI/Kimi-VL)
 
 The visual encoder in Kimi-VL preserves the input resolution and starts from SigLIP weights.
 
@@ -2557,6 +2739,19 @@ SAM and CLIP in series with a token compressor between them, from DeepSeek-OCR.
 DeepEncoder first extracts fine spatial features, compresses the visual sequence, then adds semantic processing. The paper uses OCR to measure how much text can be recovered from a small budget of visual tokens.
 
 The early segmentation oriented vision stage processes high resolution pages before a convolutional compression step shrinks the grid. The later vision stage extracts more semantic features from that reduced sequence, and the OCR decoder tries to recover text and structure. The paper studies the ratio of decoded text tokens to vision tokens as a concrete way to measure visual compression. OCR accuracy at several budgets shows where the shortest representation stops retaining enough character detail.
+
+</details>
+
+#### Qwen3-VL ViT (2025) · [Paper](https://arxiv.org/abs/2511.21631) · [Code](https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_vl/modeling_qwen3_vl.py) · [Weights](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) · [Official](https://qwen.ai/blog?id=99f0335c4ad9ff6153e517418d48535ab6d8afef)
+
+Feeds visual features from three intermediate transformer blocks into the first three layers of the language model.
+
+<details>
+<summary>Details</summary>
+
+Qwen3-VL adapts SigLIP 2 to images of varying resolution. A merger combines each group of 2×2 neighboring patches into one visual token. DeepStack taps three earlier blocks and gives each its own merger. In the linked 8B checkpoint, these blocks have indices 8, 16 and 24. The vision tower returns the final patch features alongside the merged tokens and intermediate features.
+
+To isolate the effect of DeepStack, the authors trained two versions of an experimental 15B model on 200 billion tokens each. Adding the intermediate features raised the average score across eleven benchmarks from 74.7 to 76.0, with gains on document and infographic questions. The linked checkpoint contains the complete 8B model, whose scores are reported separately.
 
 </details>
 
@@ -2709,7 +2904,7 @@ A depth image supplies geometric structure directly, but sensors and preprocessi
 
 ### Medicine
 
-#### BiomedCLIP (2023) · [Paper](https://arxiv.org/abs/2303.00915) · [Code](https://github.com/microsoft/BiomedCLIP_data_pipeline) · [Weights](https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224)
+#### BiomedCLIP (2023) · [Paper](https://arxiv.org/abs/2303.00915) · [Code](https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/blob/main/biomed_clip_example.ipynb) · [Weights](https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224)
 
 CLIP trained on 15 million pairs of figures and captions from biomedical articles.
 
@@ -2787,7 +2982,7 @@ The encoder is pretrained to reconstruct masked retinal image content, which let
 
 </details>
 
-#### RAD-DINO (2024) · [Paper](https://arxiv.org/abs/2401.10815) · [Weights](https://huggingface.co/microsoft/rad-dino)
+#### RAD-DINO (2024) · [Paper](https://arxiv.org/abs/2401.10815) · [Code](https://huggingface.co/microsoft/rad-dino/tree/main/src/rad_dino) · [Weights](https://huggingface.co/microsoft/rad-dino) · [Official](https://news.microsoft.com/source/features/ai/2-ai-breakthroughs-unlock-new-potential-for-health-and-science/)
 
 A chest X-ray encoder trained on images alone, without radiology reports.
 
@@ -3027,7 +3222,7 @@ The task is to identify the same animal across photographs despite variation in 
 
 </details>
 
-#### BioCLIP (2023) · [Paper](https://arxiv.org/abs/2311.18803) · [Code](https://github.com/Imageomics/bioclip) · [Weights](https://huggingface.co/imageomics/bioclip) · [Official](https://imageomics.github.io/bioclip/)
+#### BioCLIP (2023) · [Paper](https://arxiv.org/abs/2311.18803) · [Code](https://github.com/Imageomics/bioclip) · [Weights](https://huggingface.co/imageomics/bioclip) · [Official](https://imageomics.org/bioclip/)
 
 A CLIP model for the tree of life, trained with taxonomic labels.
 
@@ -3053,7 +3248,7 @@ Conventional image backbones often expect exactly three channels in a fixed arra
 
 </details>
 
-#### BioCLIP 2 (2025) · [Paper](https://arxiv.org/abs/2505.23883) · [Code](https://github.com/Imageomics/bioclip-2) · [Weights](https://huggingface.co/imageomics/bioclip-2) · [Official](https://imageomics.github.io/bioclip-2/)
+#### BioCLIP 2 (2025) · [Paper](https://arxiv.org/abs/2505.23883) · [Code](https://github.com/Imageomics/bioclip-2) · [Weights](https://huggingface.co/imageomics/bioclip-2) · [Official](https://imageomics.org/bioclip-2/)
 
 Scales BioCLIP to 214M images. Its features also capture traits it was not trained on, such as habitat and beak size.
 
@@ -3176,16 +3371,16 @@ Every item includes two images and two captions constructed so that their vocabu
 
 </details>
 
-#### ARO (2022) · [Paper](https://arxiv.org/abs/2210.01936) · [Code](https://github.com/mertyg/vision-language-models-are-bows) · [Weights](https://github.com/mertyg/vision-language-models-are-bows#models)
+#### ARO (2022) · [Paper](https://arxiv.org/abs/2210.01936) · [Code](https://github.com/mertyg/vision-language-models-are-bows) · [Weights](https://drive.google.com/file/d/1ooVVPxB-tvptgmHlIMMFGV3Cg-IrhbRZ/view)
 
 Tests attributes, relations and word order, and finds that image-text models often treat captions as bags of words.
 
 <details>
 <summary>Details</summary>
 
-ARO isolates mistakes such as assigning an attribute to the wrong object or ignoring word order. The authors show that hard negatives that change caption composition improve these tests without relying on standard retrieval scores to reveal the problem.
+A caption can name every object in a photograph and still get the scene wrong. ARO tests whether a model can tell which object has a particular attribute, which way a relation runs and whether the order of the words changes the meaning. The authors construct alternatives that preserve much of the vocabulary, making simple word matching a poor guide.
 
-ARO includes tasks for matching object attributes and relations and for choosing an ordered caption among corrupted alternatives. It shows how standard retrieval evaluations can often be solved by matching the right words even when their order is wrong. The authors train with negatives that deliberately change relationships or rearrange words and measure how those examples affect compositional performance. The case for the method comes from those controlled comparisons, alongside checks for ordinary retrieval.
+The linked NegCLIP checkpoint comes from fine-tuning CLIP on examples that include misleading captions and visually similar images. The authors show that these examples improve accuracy on compositional tests while preserving retrieval performance. They also find that standard retrieval benchmarks often give models little incentive to attend to word order.
 
 </details>
 
@@ -3319,7 +3514,7 @@ In a representation autoencoder, the pretrained vision backbone remains fixed an
 
 </details>
 
-#### MMEB-V3 (2026) · [Paper](https://arxiv.org/abs/2604.23321) · [Code](https://github.com/TIGER-AI-Lab/VLM2Vec)
+#### MMEB-V3 (2026) · [Paper](https://arxiv.org/abs/2604.23321) · [Code](https://github.com/TIGER-AI-Lab/VLM2Vec#mmeb-v3-evaluation) · [Official](https://huggingface.co/spaces/TIGER-Lab/MMEB-Leaderboard)
 
 Benchmarks embeddings across text, images, video, audio and agent tasks.
 
@@ -3374,6 +3569,7 @@ The paper treats a visual prior, dedicated capacity, and placement as independen
 ## Libraries
 
 - [timm](https://github.com/huggingface/pytorch-image-models) - PyTorch backbones with pretrained weights and a common feature extraction API.
+- [Torchvision](https://docs.pytorch.org/vision/stable/feature_extraction.html) - Returns intermediate feature maps from selected layers with `create_feature_extractor`.
 - [Transformers](https://github.com/huggingface/transformers) - Loads many of the encoders above through one API.
 - [OpenCLIP](https://github.com/mlfoundations/open_clip) - Training and inference for models that use the CLIP objective.
 - [Big Vision](https://github.com/google-research/big_vision) - Google's JAX codebase behind SigLIP, LiT and CapPa.
@@ -3382,6 +3578,7 @@ The paper treats a visual prior, dedicated capacity, and placement as independen
 - [solo-learn](https://github.com/vturrisi/solo-learn) - Self-supervised methods implemented in PyTorch Lightning.
 - [CLIP Benchmark](https://github.com/LAION-AI/CLIP_benchmark) - Evaluates models based on CLIP on standard zero-shot and retrieval tasks.
 - [Sentence Transformers](https://github.com/huggingface/sentence-transformers) - Computes and fine-tunes text and multimodal embeddings for search.
+- [Kornia](https://kornia.readthedocs.io/en/stable/feature.local_features.html) - Extracts keypoints and local descriptors with models such as DISK and DeDoDe.
 - [hloc](https://github.com/cvg/Hierarchical-Localization) - Visual localization that combines image retrieval with local feature matching.
 - [TorchGeo](https://github.com/torchgeo/torchgeo) - Datasets, transforms and pretrained models for satellite and other geospatial data.
 - [TRIDENT](https://github.com/mahmoodlab/TRIDENT) - Runs pathology encoders over whole-slide images, from tissue segmentation to patch and slide features.
@@ -3397,6 +3594,6 @@ The paper treats a visual prior, dedicated capacity, and placement as independen
 
 ## Contributing
 
-Additions and corrections are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the format. Each linked project has its own license.
+Additions and corrections are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for details. Each linked project has its own license.
 
 [Back to contents](#contents)

@@ -26,7 +26,7 @@ PAPER = re.compile(
     r"(?:\n\n<details>\n<summary>Details</summary>\n\n"
     r"[^<\n]+(?:\n\n[^<\n]+)*\n\n</details>)?"
 )
-ARXIV = re.compile(r"https://arxiv\.org/abs/(\d{4})\.\d{5}")
+ARXIV = re.compile(r"https://arxiv\.org/abs/(\d{4})\.\d{4,5}")
 
 
 def parse_paper(entry):
