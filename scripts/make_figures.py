@@ -1,14 +1,16 @@
 import argparse
-import re
 import sys
 from html import escape
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-README = ROOT / "README.md"
+if __package__:
+    from . import catalog
+else:
+    import catalog
+
+ASSETS = catalog.ROOT / "assets"
 TIMELINES = {
-    ROOT / "assets" / "timeline.svg": 1000,
-    ROOT / "assets" / "timeline-mobile.svg": 420,
+    ASSETS / "timeline.svg": 1000,
+    ASSETS / "timeline-mobile.svg": 420,
 }
 
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
@@ -65,21 +67,28 @@ def x_position(date, width):
     return MARGIN + (date - START) / (END - START) * (width - 2 * MARGIN)
 
 
-def paper_date(name, readme):
-    pattern = (
-        rf"^#### {re.escape(name)} \(\d{{4}}\)\n\n.+\n\n"
-        r"\[!\[Paper\]\]\(https://arxiv\.org/abs/(\d\d)(\d\d)\."
-    )
-    match = re.search(pattern, readme, re.MULTILINE)
-    if not match:
-        sys.exit(f"{name} is not in README.md")
-    year, month = map(int, match.groups())
-    return 2000 + year + (month - 0.5) / 12
+def timeline_dates(papers):
+    dates = {}
+    for paper in papers:
+        date = catalog.paper_date(paper)
+        if len(date) == 6:
+            year, month = divmod(int(date), 100)
+            dates[paper["name"]] = year + (month - 0.5) / 12
+    return dates
+
+
+def place_label(row_ends, start, end):
+    for row, right_edge in enumerate(row_ends):
+        if right_edge <= start:
+            row_ends[row] = end
+            return row
+    row_ends.append(end)
+    return len(row_ends) - 1
 
 
 def draw_lane(title, color, papers, top, width):
     shapes = [text(MARGIN, top, title, size=14, weight=600)]
-    rows = []
+    row_ends = []
     for date, name in sorted(papers):
         x = x_position(date, width)
         length = 7.3 * len(name) + 24
@@ -90,21 +99,20 @@ def draw_lane(title, color, papers, top, width):
             start, end = x - 8, x + length
             label_x, anchor = x + 10, "start"
 
-        row = next((i for i, taken in enumerate(rows) if taken <= start), len(rows))
-        if row == len(rows):
-            rows.append(end)
-        rows[row] = end
-
+        row = place_label(row_ends, start, end)
         y = top + 20 + row * ROW_HEIGHT
         shapes += [dot(x, y, color), text(label_x, y + 4.5, name, anchor=anchor)]
-    return shapes, top + 44 + len(rows) * ROW_HEIGHT
+    return shapes, top + 44 + len(row_ends) * ROW_HEIGHT
 
 
-def draw_timeline(readme, width):
+def draw_timeline(dates, width):
     lanes = []
     y = 78
     for title, color, names in LANES:
-        papers = [(paper_date(name, readme), name) for name in names]
+        try:
+            papers = [(dates[name], name) for name in names]
+        except KeyError as error:
+            sys.exit(f"Missing arXiv date for {error.args[0]} in README.md")
         shapes, y = draw_lane(title, color, papers, y, width)
         lanes += shapes
     height = y - 14
@@ -133,9 +141,10 @@ def main():
     parser.add_argument("--check", action="store_true", help="Check the timelines without writing")
     args = parser.parse_args()
 
-    readme = README.read_text(encoding="utf-8")
+    readme = catalog.README.read_text(encoding="utf-8")
+    dates = timeline_dates(catalog.read_papers(readme))
     for path, width in TIMELINES.items():
-        timeline = draw_timeline(readme, width)
+        timeline = draw_timeline(dates, width)
         if args.check:
             current = path.read_text(encoding="utf-8") if path.is_file() else None
             if current != timeline:

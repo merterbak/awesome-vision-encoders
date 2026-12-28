@@ -15,14 +15,14 @@ COLUMNS = [
 ]
 
 PAPER = re.compile(
-    r"#### (?P<name>.+) \((?P<year>\d{4})\)\n\n"
-    r"(?P<description>.+\.)\n\n"
+    r"#### (?P<name>.+?) \((?P<year>\d{4})\) <sub>"
     r"\[!\[Paper(?: on PubMed)?\]\]\((?P<paper>https://[^)]+)\)"
     r"(?: \[!\[(?P<code_label>Code|Archived code|Code on Hugging Face)\]\]"
     r"\((?P<code>https://[^)]+)\))?"
     r"(?: \[!\[(?P<weights_label>Weights|Gated weights|Weights on GitHub|Adapter)\]\]"
     r"\((?P<weights>https://[^)]+)\))?"
     r"(?: \[!\[Base model\]\]\((?P<base_model>https://[^)]+)\))?"
+    r"</sub>\n\n(?P<description>.+\.)"
 )
 ARXIV = re.compile(r"https://arxiv\.org/abs/(\d{4})\.\d{5}")
 
@@ -52,44 +52,47 @@ def paper_date(paper):
     return "20" + arxiv[1] if arxiv else paper["year"]
 
 
-def check_paper(paper, earlier):
-    name, url, date = paper["name"], paper["paper"], paper_date(paper)
-    latest = ""
-    for other in earlier:
-        if other["name"].casefold() == name.casefold():
-            raise ValueError(f"duplicate name {name}")
-        if other["paper"] == url:
-            raise ValueError(f"duplicate paper {url}")
-        if other["topic"] == paper["topic"]:
-            latest = max(latest, paper_date(other))
-
-    if not date.startswith(paper["year"]) or date < latest[:len(date)]:
-        raise ValueError(f"check date and order for {name}")
-
-
 def read_papers(readme):
-    start = readme.find("\n## Language-Supervised Encoders\n") + 1
+    start = readme.find("## Language-Supervised Encoders\n")
     end = readme.find("\n## Libraries\n", start)
-    if not start or end < 0:
+    if start < 0 or end < 0:
         sys.exit("Cannot identify the paper list")
 
     papers = []
+    names = set()
+    urls = set()
+    last_date = {}
     topic = None
     line = readme.count("\n", 0, start) + 1
     for section in re.split(r"\n(?=#)", readme[start:end]):
-        try:
-            if section.startswith("#### "):
-                paper = parse_paper(section.strip())
-                paper["topic"] = topic
-                check_paper(paper, papers)
-                papers.append(paper)
-            elif "[![" in section or "arxiv.org/abs/" in section:
-                raise ValueError("check the paper entry format")
-            else:
-                topic = section.splitlines()[0].lstrip("# ")
-        except ValueError as error:
-            sys.exit(f"README.md:{line}: {error}")
+        location = f"README.md:{line}"
         line += section.count("\n") + 1
+        if not section.startswith("#### "):
+            if "[![" in section or "arxiv.org/abs/" in section:
+                sys.exit(f"{location}: check the paper entry format")
+            topic = section.splitlines()[0].lstrip("# ")
+            continue
+
+        try:
+            paper = parse_paper(section.strip())
+        except ValueError as error:
+            sys.exit(f"{location}: {error}")
+
+        name, url = paper["name"], paper["paper"]
+        if name.casefold() in names:
+            sys.exit(f"{location}: duplicate name {name}")
+        if url in urls:
+            sys.exit(f"{location}: duplicate paper {url}")
+        names.add(name.casefold())
+        urls.add(url)
+
+        date = paper_date(paper)
+        previous = last_date.get(topic, "")
+        if not date.startswith(paper["year"]) or date < previous[:len(date)]:
+            sys.exit(f"{location}: check date and order for {name}")
+        last_date[topic] = max(previous, date)
+        paper["topic"] = topic
+        papers.append(paper)
 
     if not papers:
         sys.exit("No papers found in README.md")

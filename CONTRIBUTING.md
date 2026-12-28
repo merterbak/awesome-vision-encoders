@@ -17,11 +17,9 @@ Check the latest paper version for withdrawals, corrections and evidence behind 
 3. Follow this format. Drop the badges you have no link for.
 
    ```markdown
-   #### Name (2026)
+   #### Name (2026) <sub>[![Paper]](https://arxiv.org/abs/0000.00000) [![Code]](https://github.com/owner/repo) [![Weights]](https://huggingface.co/owner/model)</sub>
 
    One sentence on what is different about it.
-
-   [![Paper]](https://arxiv.org/abs/0000.00000) [![Code]](https://github.com/owner/repo) [![Weights]](https://huggingface.co/owner/model)
    ```
 
 4. Link to official implementations and checkpoints. Check that the repository contains code or links to an implementation. Omit announcements of future releases. Check the model card and files against the paper version.

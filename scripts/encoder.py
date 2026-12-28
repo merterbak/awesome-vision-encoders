@@ -46,6 +46,12 @@ def encode(photo):
     return tokens[0], tokens[1:].reshape(ROWS, COLS, DIM)
 
 
+def patch_similarity(patches, reference):
+    norms = np.linalg.norm(patches, axis=-1, keepdims=True)
+    unit = patches / norms.clip(min=1e-12)
+    return unit @ unit[reference]
+
+
 def canvas(width, height):
     fig = Figure(figsize=(width / 72, height / 72), facecolor=BACKGROUND)
     ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(height, 0))
@@ -72,9 +78,9 @@ def draw_image(ax, pixels, x, y, width, height, **style):
 def draw_photo(ax, photo, x, y, width):
     cell = width / COLS
     row, col = EYE
+    corner = x + col * cell, y + row * cell
     draw_image(ax, photo, x, y, width, ROWS * cell)
     for color, lw in (BACKGROUND, 5), (MINT, 2.5):
-        corner = x + col * cell, y + row * cell
         ax.add_patch(Rectangle(corner, cell, cell, fill=False, edgecolor=color, lw=lw))
 
 
@@ -93,16 +99,15 @@ def draw_layers(ax, x, y, scale=1):
 
 def draw_vector(ax, vector, x, y):
     values = vector[:32]
-    heights = 52 * values / np.abs(values).max()
+    heights = 52 * values / max(np.abs(values).max(), 1e-12)
     colors = np.where(values >= 0, MINT, BLUE)
-    left = x + 5.25 * np.arange(32)
+    left = x + 5.25 * np.arange(values.size)
     ax.bar(left, -heights, width=3.75, bottom=y, align="edge", color=colors, lw=0)
     ax.plot([x - 2, x + 169], [y, y], color=WIRE, lw=1)
 
 
-def draw_heatmap(ax, patches, x, y):
-    unit = patches / np.linalg.norm(patches, axis=-1, keepdims=True)
-    draw_image(ax, unit @ unit[EYE], x, y, 168, 112, cmap="magma", interpolation="nearest")
+def draw_heatmap(ax, similarity, x, y):
+    draw_image(ax, similarity, x, y, 168, 112, cmap="magma", interpolation="nearest")
 
 
 def draw_caption(ax, lines, x, y, spacing, sizes, align="center"):
@@ -112,7 +117,7 @@ def draw_caption(ax, lines, x, y, spacing, sizes, align="center"):
         y += spacing
 
 
-def draw_desktop(photo, vector, patches):
+def draw_desktop(photo, vector, similarity):
     ax = canvas(1120, 336)
     draw_arrow(ax, (329, 131), (363, 131))
     draw_arrow(ax, (556, 131), (587, 131), (587, 85), (621, 85))
@@ -120,7 +125,7 @@ def draw_desktop(photo, vector, patches):
     draw_photo(ax, photo, 32, 37, width=282)
     draw_layers(ax, 460, 131)
     draw_vector(ax, vector, 642, 85)
-    draw_heatmap(ax, patches, 642, 191)
+    draw_heatmap(ax, similarity, 642, 191)
     draw_caption(ax, PHOTO_TEXT, 173, 261, 30, (24, 19))
     draw_caption(ax, ENCODER_TEXT, 460, 261, 30, (24, 19))
     draw_caption(ax, VECTOR_TEXT, 837, 53, 33, (25, 19, 20), align="left")
@@ -128,7 +133,7 @@ def draw_desktop(photo, vector, patches):
     return ax.figure
 
 
-def draw_mobile(photo, vector, patches):
+def draw_mobile(photo, vector, similarity):
     ax = canvas(480, 490)
     draw_arrow(ax, (228, 89), (277, 89))
     draw_arrow(ax, (362, 230), (362, 243), (117, 243), (117, 261))
@@ -136,7 +141,7 @@ def draw_mobile(photo, vector, patches):
     draw_photo(ax, photo, 20, 24, width=195)
     draw_layers(ax, 362, 89, scale=0.74)
     draw_vector(ax, vector, 33, 330)
-    draw_heatmap(ax, patches, 278, 274)
+    draw_heatmap(ax, similarity, 278, 274)
     draw_caption(ax, PHOTO_TEXT, 117.5, 181, 26, (21, 17))
     draw_caption(ax, ENCODER_TEXT, 362, 181, 26, (21, 17))
     draw_caption(ax, VECTOR_TEXT, 117, 408, 26, (20, 16, 17))
@@ -145,10 +150,12 @@ def draw_mobile(photo, vector, patches):
 
 
 def main():
-    photo = Image.open(ASSETS / "cat.png").convert("RGB")
+    with Image.open(ASSETS / "cat.png") as image:
+        photo = image.convert("RGB")
     vector, patches = encode(photo)
-    draw_desktop(photo, vector, patches).savefig(ASSETS / "encoder.png", dpi=144)
-    draw_mobile(photo, vector, patches).savefig(ASSETS / "encoder-mobile.png", dpi=144)
+    similarity = patch_similarity(patches, EYE)
+    draw_desktop(photo, vector, similarity).savefig(ASSETS / "encoder.png", dpi=144)
+    draw_mobile(photo, vector, similarity).savefig(ASSETS / "encoder-mobile.png", dpi=144)
 
 
 if __name__ == "__main__":
