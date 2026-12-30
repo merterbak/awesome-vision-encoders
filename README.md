@@ -2769,56 +2769,7 @@ The model represents arbitrary mixtures of text, images, documents, and audio wi
 
 Each paper introduces a reusable way to build, train or extract features from a vision encoder. Open Details for the experiment that removes or replaces the proposed method and measures its effect. See the [selection criteria](CONTRIBUTING.md#vision-encoders-for-vision-language-models) and [document encoders](#documents).
 
-<details>
-<summary>Compare vision encoders in Hugging Face checkpoints</summary>
-
-This table compares vision transformers used for image understanding across selected model families. Each family has one representative unless a release [changes the encoder architecture](CONTRIBUTING.md#hugging-face-comparison). For example, Qwen2-VL and Qwen2.5-VL share the same dimensions. Qwen2-VL uses global attention throughout, while Qwen2.5-VL uses local windows in 28 of its 32 layers.
-
-Checkpoint names link to the full models and encoder names link to their configurations. The columns give the side length of each patch in pixels, the number of vision transformer blocks and the number of channels per patch inside those blocks.
-
-| Hugging Face checkpoint | Vision encoder | Patch size (px) | Layers | Width |
-|---|---|---:|---:|---:|
-| [Aria Base 64K](https://huggingface.co/rhymes-ai/Aria-Base-64K) | [Aria ViT](https://huggingface.co/rhymes-ai/Aria-Base-64K/blob/main/config.json) | 14 | 27 | 1152 |
-| [BLIP-2 OPT 2.7B COCO](https://huggingface.co/Salesforce/blip2-opt-2.7b-coco) | [EVA-CLIP ViT-g](https://huggingface.co/Salesforce/blip2-opt-2.7b-coco/blob/main/config.json) | 14 | 39 | 1408 |
-| [DeepSeek-VL2 Small](https://huggingface.co/deepseek-ai/deepseek-vl2-small) | [SigLIP So400m](https://huggingface.co/deepseek-ai/deepseek-vl2-small/blob/main/config.json) | 14 | 27 | 1152 |
-| [Eagle2 2B](https://huggingface.co/nvidia/Eagle2-2B) | [SigLIP](https://huggingface.co/nvidia/Eagle2-2B/blob/main/config.json) | 14 | 27 | 1152 |
-| [Emu2 Chat](https://huggingface.co/BAAI/Emu2-Chat) | [EVA-CLIP E/14+](https://huggingface.co/BAAI/Emu2-Chat/blob/main/config.json) | 14 | 64 | 1792 |
-| [ERNIE 4.5 VL 28B A3B](https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-PT) | [ViT with 2 × 2 merging](https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-PT/blob/main/config.json) | 14 | 32 | 1280 |
-| [Gemma 3 4B](https://huggingface.co/google/gemma-3-4b-it) (gated) | [SigLIP](https://huggingface.co/google/gemma-3-4b-it/blob/main/config.json) | 14 | 27 | 1152 |
-| [Gemma 4 31B](https://huggingface.co/google/gemma-4-31B-it) | [Gemma ViT with 2D RoPE](https://huggingface.co/google/gemma-4-31B-it/blob/main/config.json) | 16 | 27 | 1152 |
-| [GLM-4.5V](https://huggingface.co/zai-org/GLM-4.5V) | [ViT with temporal patches](https://huggingface.co/zai-org/GLM-4.5V/blob/main/config.json) | 14 | 24 | 1536 |
-| [Idefics 9B Instruct](https://huggingface.co/HuggingFaceM4/idefics-9b-instruct) | [OpenCLIP ViT-H](https://huggingface.co/HuggingFaceM4/idefics-9b-instruct/blob/main/config.json) | 14 | 32 | 1280 |
-| [Idefics3 8B](https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3) | [SigLIP So400m](https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3/blob/main/config.json) | 14 | 27 | 1152 |
-| [InternVL3.5 8B](https://huggingface.co/OpenGVLab/InternVL3_5-8B) | [InternViT](https://huggingface.co/OpenGVLab/InternVL3_5-8B/blob/main/config.json) | 14 | 24 | 1024 |
-| [Janus-Pro 7B](https://huggingface.co/deepseek-ai/Janus-Pro-7B) | [SigLIP-L](https://huggingface.co/google/siglip-large-patch16-384/blob/main/config.json) | 16 | 24 | 1024 |
-| [Kimi-VL A3B](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct) | [MoonViT with spatial attention](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/blob/main/config.json) | 14 | 27 | 1152 |
-| [Kimi K2.5](https://huggingface.co/moonshotai/Kimi-K2.5) | [MoonViT with spatiotemporal attention](https://huggingface.co/moonshotai/Kimi-K2.5/blob/main/config.json) | 14 | 27 | 1152 |
-| [Kosmos-2](https://huggingface.co/microsoft/kosmos-2-patch14-224) | [ViT-L/14](https://huggingface.co/microsoft/kosmos-2-patch14-224/blob/main/config.json) | 14 | 24 | 1024 |
-| [LFM2.5-VL 1.6B](https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B) | [SigLIP 2 NaFlex](https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B/blob/main/config.json) | 16 | 27 | 1152 |
-| [Llama 3.2 11B Vision](https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct) (gated) | [ViT with local and global blocks](https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct/blob/main/config.json) | 14 | 32 local + 8 global | 1280 |
-| [Llama 4 Scout 17B 16E](https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct) (gated) | [ViT with RoPE and pixel shuffle](https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct/blob/main/config.json) | 14 | 34 | 1408 |
-| [LLaVA 1.5 7B](https://huggingface.co/llava-hf/llava-1.5-7b-hf) | [CLIP ViT-L](https://huggingface.co/llava-hf/llava-1.5-7b-hf/blob/main/config.json) | 14 | 24 | 1024 |
-| [LLaVA-OneVision 7B](https://huggingface.co/llava-hf/llava-onevision-qwen2-7b-ov-hf) | [SigLIP](https://huggingface.co/llava-hf/llava-onevision-qwen2-7b-ov-hf/blob/main/config.json) | 14 | 26 | 1152 |
-| [MiMo-VL 7B SFT](https://huggingface.co/XiaomiMiMo/MiMo-VL-7B-SFT) | [ViT with window and global attention](https://huggingface.co/XiaomiMiMo/MiMo-VL-7B-SFT/blob/main/config.json) | 14 | 32 | 1280 |
-| [MiniCPM-V 4.5](https://huggingface.co/openbmb/MiniCPM-V-4_5) | [SigLIP 2](https://huggingface.co/openbmb/MiniCPM-V-4_5/blob/main/config.json) | 14 | 27 | 1152 |
-| [MiniMax-VL-01](https://huggingface.co/MiniMaxAI/MiniMax-VL-01) | [CLIP ViT-L](https://huggingface.co/MiniMaxAI/MiniMax-VL-01/blob/main/config.json) | 14 | 24 | 1024 |
-| [Molmo2 8B](https://huggingface.co/allenai/Molmo2-8B) | [ViT with features from two layers](https://huggingface.co/allenai/Molmo2-8B/blob/main/config.json) | 14 | 27 | 1152 |
-| [Moondream2](https://huggingface.co/vikhyatk/moondream2) | [ViT with overlapping crops](https://huggingface.co/vikhyatk/moondream2/blob/main/config.py) | 14 | 27 | 1152 |
-| [Ovis2 8B](https://huggingface.co/ATH-MaaS/Ovis2-8B) | [AIMv2 Huge](https://huggingface.co/ATH-MaaS/Ovis2-8B/blob/main/config.json) | 14 | 24 | 1536 |
-| [Ovis2.5 9B](https://huggingface.co/ATH-MaaS/Ovis2.5-9B) | [SigLIP 2 with NaViT](https://huggingface.co/ATH-MaaS/Ovis2.5-9B/blob/main/config.json) | 16 | 27 | 1152 |
-| [PaliGemma 3B PT](https://huggingface.co/google/paligemma-3b-pt-224) (gated) | [SigLIP So400m](https://huggingface.co/google/paligemma-3b-pt-224/blob/main/config.json) | 14 | 27 | 1152 |
-| [Phi-3.5 Vision](https://huggingface.co/microsoft/Phi-3.5-vision-instruct) | [CLIP ViT-L](https://huggingface.co/openai/clip-vit-large-patch14-336/blob/main/config.json) | 14 | 24 | 1024 |
-| [Pixtral 12B](https://huggingface.co/mistralai/Pixtral-12B-2409) | [Pixtral ViT with 2D RoPE](https://huggingface.co/mistralai/Pixtral-12B-2409/blob/main/params.json) | 16 | 24 | 1024 |
-| [Qwen-VL Chat](https://huggingface.co/Qwen/Qwen-VL-Chat) | [OpenCLIP ViT-bigG](https://huggingface.co/Qwen/Qwen-VL-Chat/blob/main/config.json) | 14 | 48 | 1664 |
-| [Qwen2-VL 7B](https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct) | [ViT with global attention](https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/blob/main/config.json) | 14 | 32 | 1280 |
-| [Qwen2.5-VL 7B](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) | [ViT with window and global attention](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/blob/main/config.json) | 14 | 32 | 1280 |
-| [Qwen3-VL 8B](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) | [SigLIP 2 with DeepStack](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/blob/main/config.json) | 16 | 27 | 1152 |
-| [SkyworkVL 2B](https://huggingface.co/Skywork/SkyworkVL-2B) | [ViT with 448 px tiles](https://huggingface.co/Skywork/SkyworkVL-2B/blob/main/config.json) | 14 | 24 | 1024 |
-| [SmolVLM 256M](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct) | [SigLIP Base](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/blob/main/config.json) | 16 | 12 | 768 |
-
 For standalone vision towers, see [InternViT 300M](https://huggingface.co/OpenGVLab/InternViT-300M-448px-V2_5), [InternViT 6B](https://huggingface.co/OpenGVLab/InternViT-6B-448px-V2_5) and [OryxViT](https://huggingface.co/THUdyh/Oryx-ViT).
-
-</details>
 
 #### Flamingo (2022) · [Paper](https://arxiv.org/abs/2204.14198) · [Official](https://deepmind.google/blog/tackling-multiple-tasks-with-a-single-visual-language-model/)
 

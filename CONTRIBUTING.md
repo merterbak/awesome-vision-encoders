@@ -24,14 +24,6 @@ Give a paper its own entry in [this section](README.md#encoders-built-for-vision
 
 Model rankings, swaps between unrelated backbones and sweeps over resolution, parameter count or token budget alone do not qualify. If a later release applies a method already covered, link it under the original paper's Details. Give it a separate entry only for a distinct contribution with its own controlled comparison.
 
-#### Hugging Face comparison
-
-List one representative checkpoint per model family, in alphabetical order by family. Prefer a release from the authors with a public vision configuration. The table compares vision transformers with a single patch size and width. These checkpoints do not count as papers.
-
-Add another checkpoint from the same family only when the vision backbone, patch embedding, positional encoding or attention pattern changes. Name the difference in the vision encoder column. A change in scale, input resolution, training data or language model alone does not qualify. Keep one row if the only difference is which layers feed the projector or how it maps their outputs.
-
-Link the checkpoint and its vision configuration. If the checkpoint names an external backbone, link that backbone's configuration. Verify the spatial patch size, number of vision blocks and hidden width before projection. Mark gated weights.
-
 <details>
 <summary>Updating the figures</summary>
 
