@@ -2,7 +2,7 @@
 
 A curated list of vision encoders, from CLIP and SigLIP to DINOv3 and V-JEPA 2 with papers, code and weights. These models turn images and video into vectors for search, segmentation, robotics and vision language models.
 
-[266 papers in CSV](catalog.csv) · [Contribute](#contributing)
+[292 papers in CSV](catalog.csv) · [Contribute](#contributing)
 
 <picture>
   <source media="(max-width: 680px)" srcset="assets/encoder-mobile.png">
@@ -18,12 +18,13 @@ Example: a cat photo encoded with DINOv2-S/14. [Photo credit](https://scikit-ima
 - [Self-Supervised Encoders](#self-supervised-encoders) · [Contrastive and self-distillation](#contrastive-and-self-distillation) · [Masked and predictive](#masked-and-predictive)
 - [Multi-Teacher Encoders](#multi-teacher-encoders)
 - [Backbone Architectures](#backbone-architectures) · [Efficient and on-device](#efficient-and-on-device)
-- [Spatial and Video Encoders](#spatial-and-video-encoders) · [Video](#video-encoders) · [Feature upsampling](#feature-upsampling)
-- [Retrieval and Matching](#retrieval-and-matching) · [Local features](#local-features) · [Multimodal retrieval](#multimodal-retrieval)
+- [Spatial and Video Encoders](#spatial-and-video-encoders) · [Segmentation, geometry and humans](#segmentation-geometry-and-humans) · [Video](#video-encoders) · [Feature upsampling](#feature-upsampling)
+- [Retrieval and Matching](#retrieval-and-matching) · [Instance and place retrieval](#instance-and-place-retrieval) · [Local features](#local-features) · [Multimodal retrieval](#multimodal-retrieval)
 - [Encoders Built for Vision-Language Models](#encoders-built-for-vision-language-models)
-- [Domain-Specific Encoders](#domain-specific-encoders) · [Robotics](#robotics) · [Medicine](#medicine) · [Earth observation](#earth-observation) · [Biology](#biology) · [Documents](#documents)
+- [Domain-Specific Encoders](#domain-specific-encoders) · [Robotics](#robotics) · [Medicine](#medicine) · [Biology](#biology) · [Earth observation](#earth-observation) · [Documents](#documents)
 - [Benchmarks and Analysis](#benchmarks-and-analysis)
 - [Libraries](#libraries)
+- [Related Lists](#related-lists)
 
 ## Timeline
 
@@ -116,6 +117,19 @@ The paper scales the image–text corpus, the model, and the number of negatives
 
 </details>
 
+#### Florence (2021) · [Paper](https://arxiv.org/abs/2111.11432) · [Official](https://www.microsoft.com/en-us/research/publication/florence-a-new-foundation-model-for-computer-vision/)
+
+Pretrains a hierarchical vision backbone on paired images and text, then adapts it for retrieval, object detection and video recognition.
+
+<details>
+<summary>Details</summary>
+
+Florence trains a CoSwin image tower and a text tower with a contrastive objective that can treat images sharing the same text label as positives. The pooled image vector goes into the shared retrieval space. Spatial features from the backbone feed the object detection heads.
+
+The paper adapts the backbone to video with a temporal extension and compares zero-shot transfer with fine-tuning for each task. It reports 83.74% zero-shot top-1 on ImageNet and 62.4 box mAP after fine-tuning on COCO.
+
+</details>
+
 #### SLIP (2021) · [Paper](https://arxiv.org/abs/2112.12750) · [Code (archived)](https://github.com/facebookresearch/SLIP) · [Weights](https://github.com/facebookresearch/SLIP#results-and-pre-trained-models)
 
 Combines CLIP training with a self-supervised image loss.
@@ -152,6 +166,19 @@ An image-text encoder-decoder trained with contrastive and captioning losses tog
 CoCa's early decoder layers produce an embedding of the text alone for contrastive learning. Later layers attend to image features for autoregressive captioning, letting one architecture handle retrieval and generation.
 
 CoCa splits the decoder so its lower layers can form an independent text vector and its upper layers can condition on the image. The contrastive head can therefore index images and captions separately for retrieval, while the captioning head decodes a description from visual features. Both objectives reuse the same forward computation. The authors also convert class labels from labeled images into text and mix those examples with web alt-text. They test recognition, retrieval, VQA, and captioning under different adaptation settings.
+
+</details>
+
+#### BEiT-3 (2022) · [Paper](https://arxiv.org/abs/2208.10442) · [Code](https://github.com/microsoft/unilm/tree/master/beit3) · [Weights](https://github.com/microsoft/unilm/tree/master/beit3#download-checkpoints) · [Official](https://www.microsoft.com/en-us/research/blog/2022-a-look-back-at-a-year-of-accelerating-progress-in-ai/#advancing-ai-foundations-and-accelerating-progress)
+
+Shares attention across image patches and words while giving each modality its own feedforward layers.
+
+<details>
+<summary>Details</summary>
+
+BEiT-3 learns to predict missing tokens in images, text and paired examples. Shared attention layers connect patches within a photograph and relate them to words in a caption. For classification, the released code passes an image through the encoder without any text, drops the first token and averages the remaining vectors. Keeping them separate preserves the patch grid.
+
+For semantic segmentation, the authors connect the vision branch to a dense prediction adapter and Mask2Former. With inference at multiple scales, this system reached 62.8 mIoU on ADE20K, compared with 61.4 for FD-SwinV2-G. The experiment used a larger backbone than either of the public Base and Large checkpoints.
 
 </details>
 
@@ -204,19 +231,6 @@ Better initialization, optimization and augmentation for training large CLIP mod
 EVA-CLIP combines pretrained EVA vision initialization with changes to optimization and augmentation. EVA-02-CLIP-L/14+, with 430 million parameters, reports 80.4% zero-shot ImageNet top-1 after six billion seen samples.
 
 EVA-CLIP starts with an image tower that has already learned from visual targets aligned with language. Its training recipe also changes the optimizer and the way images are augmented to get more from a given number of examples seen. The report compares model families at several scales using zero-shot classification across multiple datasets. EVA-02-CLIP-L/14+ offers a useful operating point when a model with several billion parameters is too costly, although the comparison depends on the training distribution and benchmark mix.
-
-</details>
-
-#### ImageBind (2023) · [Paper](https://arxiv.org/abs/2305.05665) · [Code](https://github.com/facebookresearch/ImageBind) · [Weights](https://github.com/facebookresearch/ImageBind#imagebind-model) · [Official](https://ai.meta.com/blog/imagebind-six-modalities-binding-ai/)
-
-One embedding space for images, text, audio, depth, thermal and IMU data. Every training pair includes an image or video.
-
-<details>
-<summary>Details</summary>
-
-ImageBind uses images as a shared anchor for audio, depth, thermal, IMU, and language features. Modalities that never appeared together in training can still be compared in the same embedding space.
-
-The encoders for the added modalities learn to match visual representations from paired observations, such as a video and its sound or an RGB image and its depth map. The vision-language space transfers this alignment to text without requiring direct supervision for every combination. The paper measures this property with cross-modal retrieval and classification and demonstrates feature arithmetic with mixed inputs. The strength of the starting visual encoder matters, especially when a downstream query uses modalities that were only indirectly aligned.
 
 </details>
 
@@ -694,6 +708,19 @@ SwAV turns the representation of each crop into an assignment over prototypes an
 
 </details>
 
+#### SimCLRv2 (2020) · [Paper](https://arxiv.org/abs/2006.10029) · [Code (archived)](https://github.com/google-research/simclr)
+
+Scales SimCLR pretraining and uses self-distillation to transfer the resulting models to settings with few labeled examples.
+
+<details>
+<summary>Details</summary>
+
+SimCLRv2 studies deeper and wider ResNets, a deeper projection head and a memory of negatives. The recipe first pretrains on unlabeled images, then fine-tunes with a small labeled subset and distills predictions from that model on unlabeled data.
+
+For frozen image features, use the pooled ResNet representation before the projection and classifier heads. After distillation into a ResNet-50, the authors report 73.9% ImageNet top-1 with only 1% of labels.
+
+</details>
+
 #### SimSiam (2020) · [Paper](https://arxiv.org/abs/2011.10566) · [Code (archived)](https://github.com/facebookresearch/simsiam) · [Weights](https://github.com/facebookresearch/simsiam#models-and-logs)
 
 A Siamese network without negative pairs, large batches or a momentum encoder. A stop-gradient prevents collapse.
@@ -759,6 +786,19 @@ The variance term keeps features spread across a batch, while the invariance ter
 
 </details>
 
+#### VICRegL (2022) · [Paper](https://arxiv.org/abs/2210.01571) · [Code (archived)](https://github.com/facebookresearch/VICRegL) · [Weights](https://github.com/facebookresearch/VICRegL#pre-trained-models) · [Official](https://ai.meta.com/research/publications/vicregl-self-supervised-learning-of-local-visual-features/)
+
+Extends VICReg to learn which regions correspond across two crops of an image.
+
+<details>
+<summary>Details</summary>
+
+Two crops can show the same object at different positions and scales. VICRegL matches local features using both their similarity and the known geometry of the crops. It trains these pairs alongside the pooled image vectors, so the same backbone can provide a spatial map for segmentation or a single vector for classification.
+
+After 300 epochs of pretraining, a linear segmentation head on a frozen ResNet-50 reached 54.0 mIoU on Pascal VOC with VICRegL, up from 47.8 with VICReg. ImageNet accuracy with a linear classifier changed little, from 71.5% to 71.2%.
+
+</details>
+
 #### DINOv2 (2023) · [Paper](https://arxiv.org/abs/2304.07193) · [Code](https://github.com/facebookresearch/dinov2) · [Weights](https://huggingface.co/facebook/dinov2-giant) · [Official](https://ai.meta.com/blog/dino-v2-computer-vision-self-supervised-learning/)
 
 Reusable visual features trained on 142M curated images.
@@ -782,6 +822,19 @@ Adds extra input tokens that remove artifacts from ViT feature maps.
 Registers give ViTs dedicated tokens for internal computation. This removes tokens with unusually large norms that otherwise appear in image regions with little visual information, producing smoother maps for dense tasks and object discovery.
 
 The authors identify patch tokens with large norms in visually uninformative locations and argue that the network is using those positions as working space. Adding a small number of learned tokens gives it a dedicated place for that computation. Those registers participate in attention during forward passes and can be excluded when reading spatial features. The experiments cover supervised and self-supervised backbones, showing why spatial artifacts can affect zero-shot object discovery even when the global representation works well.
+
+</details>
+
+#### Web-SSL (2025) · [Paper](https://arxiv.org/abs/2504.01017) · [Code](https://github.com/facebookresearch/webssl) · [Weights](https://huggingface.co/facebook/webssl-dino7b-full8b-518) · [Official](https://davidfan.io/webssl/)
+
+Trains self-supervised models on the same web data as CLIP and matches it on visual question answering.
+
+<details>
+<summary>Details</summary>
+
+Web-SSL controls for training data by using the same MetaCLIP image pool for visual SSL and CLIP. Pretraining from images alone remains competitive on VQA and keeps improving up to the tested 7B scale.
+
+Web-SSL removes a common confound by comparing pretraining from images alone with language supervision on the same image distribution. The authors vary both how many images the model sees and how large the visual backbone is, then connect learned features to language models for visual QA. This tests whether captions are the decisive source of multimodal usefulness. The main evidence comes from runs using the same training data, and the paper reports stronger scaling for the studied visual SSL variants as compute increases.
 
 </details>
 
@@ -943,19 +996,6 @@ The first stage learns a codebook whose entries preserve semantic features from 
 
 </details>
 
-#### BEiT-3 (2022) · [Paper](https://arxiv.org/abs/2208.10442) · [Code](https://github.com/microsoft/unilm/tree/master/beit3) · [Weights](https://github.com/microsoft/unilm/tree/master/beit3#download-checkpoints) · [Official](https://www.microsoft.com/en-us/research/blog/2022-a-look-back-at-a-year-of-accelerating-progress-in-ai/#advancing-ai-foundations-and-accelerating-progress)
-
-Shares attention across image patches and words while giving each modality its own feedforward layers.
-
-<details>
-<summary>Details</summary>
-
-BEiT-3 learns to predict missing tokens in images, text and paired examples. Shared attention layers connect patches within a photograph and relate them to words in a caption. For classification, the released code passes an image through the encoder without any text, drops the first token and averages the remaining vectors. Keeping them separate preserves the patch grid.
-
-For semantic segmentation, the authors connect the vision branch to a dense prediction adapter and Mask2Former. With inference at multiple scales, this system reached 62.8 mIoU on ADE20K, compared with 61.4 for FD-SwinV2-G. The experiment used a larger backbone than either of the public Base and Large checkpoints.
-
-</details>
-
 #### EVA (2022) · [Paper](https://arxiv.org/abs/2211.07636) · [Code](https://github.com/baaivision/EVA/tree/master/EVA-01) · [Weights](https://huggingface.co/BAAI/EVA)
 
 A ViT with a billion parameters trained to reconstruct the CLIP features of masked patches.
@@ -1018,19 +1058,6 @@ Predicts the cluster assignments of masked patches.
 CAPI clusters dense teacher features online and predicts the prototype assignments of hidden patches. A frozen ViT-L reports 83.8% ImageNet linear accuracy and 32.1% ADE20K linear mIoU.
 
 CAPI learns prototypes over teacher patch features and uses the resulting cluster distributions to supervise a student that sees a masked image. Clustering supplies a compact target for the content of the missing patch while keeping the objective focused on latent semantics. The authors compare representations, losses, and architectures and evaluate the resulting patch grid with a linear segmentation head. The ImageNet and ADE20K comparisons give complementary evidence about global and dense transfer.
-
-</details>
-
-#### Web-SSL (2025) · [Paper](https://arxiv.org/abs/2504.01017) · [Code](https://github.com/facebookresearch/webssl) · [Weights](https://huggingface.co/facebook/webssl-dino7b-full8b-518) · [Official](https://davidfan.io/webssl/)
-
-Trains self-supervised models on the same web data as CLIP and matches it on visual question answering.
-
-<details>
-<summary>Details</summary>
-
-Web-SSL controls for training data by using the same MetaCLIP image pool for visual SSL and CLIP. Pretraining from images alone remains competitive on VQA and keeps improving up to the tested 7B scale.
-
-Web-SSL removes a common confound by comparing pretraining from images alone with language supervision on the same image distribution. The authors vary both how many images the model sees and how large the visual backbone is, then connect learned features to language models for visual QA. This tests whether captions are the decisive source of multimodal usefulness. The main evidence comes from runs using the same training data, and the paper reports stronger scaling for the studied visual SSL variants as compute increases.
 
 </details>
 
@@ -1194,9 +1221,35 @@ The updated targets bring together SigLIP 2 language semantics, DINOv3 dense fea
 
 </details>
 
+#### EUPE (2026) · [Paper](https://arxiv.org/abs/2603.22387) · [Code](https://github.com/facebookresearch/EUPE) · [Weights](https://huggingface.co/facebook/EUPE-ViT-B)
+
+Distills several expert encoders into a large proxy teacher, then into one small encoder.
+
+<details>
+<summary>Details</summary>
+
+EUPE first aggregates diverse experts into a large proxy model, then distills it into a compact student. The authors find that distillation in two stages improves transfer with a small backbone on both image understanding and vision-language tasks.
+
+The proxy is first trained to combine features from larger expert backbones. It then provides a unified target for a small student. This gives the initial aggregation step enough capacity to organize conflicting teacher signals before the transfer must fit a tight inference budget. Across multiple tasks, the authors compare this approach with direct distillation from several teachers and with similarly sized specialists. The gains are relevant when one edge encoder must serve visual recognition, dense features, and multimodal interfaces.
+
+</details>
+
 ## Backbone Architectures
 
 Architectures that vision encoders are built on.
+
+#### AlexNet (2012) · [Paper](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) · [Code](https://github.com/pytorch/vision/blob/main/torchvision/models/alexnet.py) · [Weights](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.alexnet.html)
+
+An early convolutional network that demonstrated the value of learning image features at scale on ImageNet.
+
+<details>
+<summary>Details</summary>
+
+The original network uses five convolutional layers and three fully connected layers, with ReLU activations and dropout. Its competition submission achieved 15.3% top-5 test error on ILSVRC 2012. The [original training code](https://github.com/computerhistory/AlexNet-Source-Code) is preserved by the Computer History Museum.
+
+The linked torchvision implementation and weights provide a reproducible variant. For spatial features, use the output of `model.features`. For a single image vector, apply the model's pooling and take the penultimate classifier activation in evaluation mode.
+
+</details>
 
 #### VGG (2014) · [Paper](https://arxiv.org/abs/1409.1556) · [Code](https://gist.github.com/ksimonyan/211839e770f7b538e2d8#file-vgg_ilsvrc_16_layers_deploy-prototxt) · [Weights](https://gist.github.com/ksimonyan/211839e770f7b538e2d8#file-readme-md) · [Official](https://www.robots.ox.ac.uk/~vgg/research/very_deep/)
 
@@ -1748,19 +1801,6 @@ The search space places depthwise operations at different points around the inve
 
 </details>
 
-#### FastVLM (2024) · [Paper](https://arxiv.org/abs/2412.13303) · [Code](https://github.com/apple-aiml-research/ml-fastvlm) · [Weights](https://huggingface.co/apple/FastVLM-0.5B) · [Official](https://machinelearning.apple.com/research/fast-vision-language-models)
-
-Introduces FastViTHD, a hybrid encoder that outputs fewer tokens at high resolution.
-
-<details>
-<summary>Details</summary>
-
-FastVLM reduces the number of visual tokens produced at high resolution through the encoder's own downsampling. This cuts time to first token in LLaVA experiments while retaining the detail needed for document questions.
-
-FastViTHD is designed to preserve enough information to read an image at high resolution while outputting a relatively short feature sequence. This reduces both encoder work and the attention cost paid by the language model during prefilling. The paper compares systems using the same small language model at high resolution and measures time to first token as well as document and visual reasoning performance. This is an encoder design for VLM latency, where token count matters independently of feature extraction speed.
-
-</details>
-
 #### MobileCLIP2 (2025) · [Paper](https://arxiv.org/abs/2508.20691) · [Code](https://github.com/apple-aiml-research/ml-mobileclip/tree/main/mobileclip2) · [Weights](https://huggingface.co/apple/MobileCLIP2-S0)
 
 Improves MobileCLIP with better teachers and captions.
@@ -1771,19 +1811,6 @@ Improves MobileCLIP with better teachers and captions.
 MobileCLIP2 improves its teacher ensemble with encoders trained on DFN data and captioners fine-tuned on diverse datasets. Ablations show that the temperature for distillation matters and that captions from different generators can complement one another.
 
 The improved data pipeline includes multiple caption generators and better teachers for image and text alignment. Fine-tuning the captioners on a diverse set of examples makes their captions less interchangeable, and tuning the distillation temperature helps the student learn the useful ordering of alternatives. The paper compares checkpoint sizes with both larger CLIP backbones and mobile options with similar latency. These tests make it possible to separate compression benefits from gains due to stronger teacher supervision.
-
-</details>
-
-#### EUPE (2026) · [Paper](https://arxiv.org/abs/2603.22387) · [Code](https://github.com/facebookresearch/EUPE) · [Weights](https://huggingface.co/facebook/EUPE-ViT-B)
-
-Distills several expert encoders into a large proxy teacher, then into one small encoder.
-
-<details>
-<summary>Details</summary>
-
-EUPE first aggregates diverse experts into a large proxy model, then distills it into a compact student. The authors find that distillation in two stages improves transfer with a small backbone on both image understanding and vision-language tasks.
-
-The proxy is first trained to combine features from larger expert backbones. It then provides a unified target for a small student. This gives the initial aggregation step enough capacity to organize conflicting teacher signals before the transfer must fit a tight inference budget. The paper compares with direct multi-teacher distillation and similarly sized specialists on multiple tasks. The gains are relevant when one edge encoder must serve visual recognition, dense features, and multimodal interfaces.
 
 </details>
 
@@ -2057,6 +2084,19 @@ The masking pattern hides a spatial patch across many frames so the decoder cann
 
 </details>
 
+#### OmniMAE (2022) · [Paper](https://arxiv.org/abs/2206.08356) · [Code (archived)](https://github.com/facebookresearch/omnivore/tree/main/omnimae) · [Weights](https://github.com/facebookresearch/omnivore/tree/main/omnimae#model-zoo)
+
+Uses one masked autoencoder to pretrain a shared vision transformer on images and videos.
+
+<details>
+<summary>Details</summary>
+
+OmniMAE runs both images and clips through the same encoder. It embeds them as spatiotemporal tokens, treating an image as a short clip, and trains a decoder to reconstruct heavily masked inputs. For downstream features, use the encoder with visible inputs and take its token activations.
+
+The model zoo lists weights from joint pretraining separately from checkpoints adapted to individual tasks. The paper's ViT-H reports 86.6% top-1 on ImageNet and 75.5% on Something-Something V2 after fine-tuning for each task.
+
+</details>
+
 #### X-CLIP (2022) · [Paper](https://arxiv.org/abs/2208.02816) · [Code (archived)](https://github.com/microsoft/VideoX/tree/master/X-CLIP) · [Weights](https://huggingface.co/microsoft/xclip-base-patch16-zero-shot)
 
 Extends CLIP to action recognition with cross-frame attention and prompts conditioned on the video.
@@ -2070,6 +2110,19 @@ The method inserts cross-frame attention into the visual pathway so frames can c
 
 </details>
 
+#### InternVideo (2022) · [Paper](https://arxiv.org/abs/2212.03191) · [Code](https://github.com/OpenGVLab/InternVideo/tree/main/InternVideo1) · [Weights](https://huggingface.co/OpenGVLab/InternVideo1.0) · [Official](https://internvideo.github.io/)
+
+Combines masked video pretraining with contrastive learning on paired videos and text to learn transferable video features.
+
+<details>
+<summary>Details</summary>
+
+The masked branch learns temporal and spatial structure by reconstructing video, while the contrastive branch aligns clips with language. The paper combines features from both branches and evaluates them across action recognition, retrieval and temporal localization.
+
+Use the masked video encoder for spatiotemporal features or the contrastive video tower for retrieval vectors in a space shared by video and text. The model zoo lists the pretrained InternVideo-MM-L-14 contrastive checkpoint and links the masked video checkpoints separately.
+
+</details>
+
 #### VideoMAE V2 (2023) · [Paper](https://arxiv.org/abs/2303.16727) · [Code](https://github.com/OpenGVLab/VideoMAEv2) · [Weights](https://huggingface.co/OpenGVLab/VideoMAEv2-giant)
 
 Scales VideoMAE to a billion parameters by masking the decoder input as well.
@@ -2080,19 +2133,6 @@ Scales VideoMAE to a billion parameters by masking the decoder input as well.
 VideoMAE V2 gives both the encoder and decoder only subsets of spatiotemporal tokens during pretraining. The lower reconstruction cost makes a video ViT with a billion parameters practical and transfers to several recognition benchmarks.
 
 The encoder mask reduces how many tokens go into the heavy ViT, and a second selection restricts the decoder workload during reconstruction. This is important because video sequences retain a very large masked portion even when only a few tokens are visible. The study also explores data scaling and progressive training. The reported recognition results demonstrate the transferred features after adaptation and are provided for several action datasets with different temporal requirements.
-
-</details>
-
-#### LanguageBind (2023) · [Paper](https://arxiv.org/abs/2310.01852) · [Code](https://github.com/PKU-YuanGroup/LanguageBind) · [Weights](https://huggingface.co/LanguageBind/LanguageBind_Video)
-
-Aligns video, infrared, depth and audio with a frozen language encoder.
-
-<details>
-<summary>Details</summary>
-
-LanguageBind freezes a video-language text tower and aligns several sensor encoders to it with contrastive training. Text acts as the common reference for comparing modalities without direct pairings between all of them.
-
-The text tower starts from video–language pretraining and remains fixed as branches for other modalities learn to enter its embedding space. Shared captions supply semantic alignment even for sensor pairs that were never explicitly matched to one another. The paper tests audio, infrared, depth, and video models across 15 benchmarks. A practical consequence is that a new encoder can be added by aligning it to the existing text interface, provided the new modality has suitable caption supervision.
 
 </details>
 
@@ -2148,6 +2188,19 @@ The main model learns predictive video features before receiving action labels. 
 
 </details>
 
+#### InternVideo-Next (2025) · [Paper](https://arxiv.org/abs/2512.01342) · [Code](https://github.com/OpenGVLab/InternVideo/tree/main/InternVideo-Next) · [Weights](https://huggingface.co/collections/OpenGVLab/internvideo-next)
+
+Learns spatiotemporal features from unlabeled video by separating feature learning from latent prediction.
+
+<details>
+<summary>Details</summary>
+
+The first stage builds a representation with masked video modeling, a conditional diffusion decoder and semantic guidance for the whole image. The second stage freezes the model from the first stage and learns to predict its features.
+
+The released models expose `extract_features` for spatiotemporal embeddings. The collection also includes a separately labeled checkpoint from the first stage. The paper probes frozen features for tasks including action recognition and monocular video depth.
+
+</details>
+
 #### PE-AV (2025) · [Paper](https://arxiv.org/abs/2512.19687) · [Code](https://github.com/facebookresearch/perception_models/tree/main/apps/pe#4-pe-av-embedding) · [Weights](https://huggingface.co/facebook/pe-av-large) · [Official](https://ai.meta.com/blog/sam-audio/)
 
 Extends Perception Encoder to audio, with joint embeddings for audio, video and text.
@@ -2171,6 +2224,19 @@ Selects patches the way a video codec does and encodes only the 3.1 to 25% that 
 OneVision-Encoder treats video as sparse visual evidence and uses a shared 3D positional encoding for the retained tokens. Cluster discrimination pretraining supports both object identity and motion with fewer tokens sent to the language model.
 
 The encoder borrows the distinction between visual content that changes and content that remains predictable across frames. It processes only selected spatial and temporal patches and uses their original 3D coordinates to preserve relative position in the resulting sequence. The training task clusters visual examples to build semantic features before connecting them to a language model. The evaluation pairs downstream accuracy with visual token count, which helps establish whether patch selection saves compute without discarding critical evidence.
+
+</details>
+
+#### TrajTok (2026) · [Paper](https://arxiv.org/abs/2602.22779) · [Code](https://github.com/hellomuffin/trajtok) · [Weights](https://huggingface.co/michaelzch001/trajtok-trajvitv2) · [Official](https://machinelearning.apple.com/research/trajtok)
+
+Follows regions across video frames and pools their features into a few tokens per trajectory.
+
+<details>
+<summary>Details</summary>
+
+TrajTok uses a [segmenter](https://huggingface.co/michaelzch001/trajtok-segmenter) to track which patches belong to the same region as it moves. A soft mask weights the patches when pooling their features. A second attention step refines each token using only the patches assigned to its trajectory. In the linked TrajViT-v2 model, `vision_proj` maps the class token to a single vector for the clip.
+
+The authors also tested whether trajectories help a frozen video encoder recognize actions. With V-JEPA 2 ViT-H, TrajAdapter reached 87.2% top-1 accuracy on Kinetics-400 using one token per trajectory. A Perceiver of the same size with the same number of queries but no trajectory information reached 84.7%.
 
 </details>
 
@@ -2444,6 +2510,19 @@ Sinkhorn normalization distributes patch assignments across learned clusters whi
 
 </details>
 
+#### BoQ (2024) · [Paper](https://arxiv.org/abs/2405.07364) · [Code](https://github.com/amaralibey/Bag-of-Queries) · [Weights](https://github.com/amaralibey/Bag-of-Queries#trained-model-weights)
+
+Uses learned queries to pool local image features into a single descriptor for visual place recognition.
+
+<details>
+<summary>Details</summary>
+
+The model uses cross-attention to pool each image's local features with the same learned queries. The model concatenates and projects the query outputs, then normalizes the resulting vector for similarity search. The authors release both ResNet-50 and DINOv2 variants through the `get_trained_boq` PyTorch Hub entry point.
+
+The paper measures retrieval recall on benchmarks for place recognition. The proposed method retrieves matches in one stage. The authors compare it with NetVLAD, MixVPR and methods that rerank the initial candidates.
+
+</details>
+
 #### MegaLoc (2025) · [Paper](https://arxiv.org/abs/2502.17237) · [Code](https://github.com/gmberton/MegaLoc) · [Weights](https://huggingface.co/gberton/MegaLoc)
 
 One global descriptor trained on several datasets for place recognition, landmark retrieval and visual localization.
@@ -2460,6 +2539,19 @@ MegaLoc is motivated by the overlap between recognizing a previously visited pla
 ### Local Features
 
 Keypoints and dense features for matching locations or corresponding object parts across images. [LightGlue](https://github.com/cvg/LightGlue) can match features from SuperPoint, DISK and ALIKED.
+
+#### DELF (2016) · [Paper](https://arxiv.org/abs/1612.06321) · [Code](https://github.com/tensorflow/models/tree/master/research/delf) · [Weights](https://github.com/tensorflow/models/tree/master/research/delf#pre-trained-models)
+
+Learns which local features help identify the same landmark in different photographs.
+
+<details>
+<summary>Details</summary>
+
+DELF learns from landmark labels for entire photographs. An attention network scores regions on convolutional feature maps at several scales. Each selected region comes with a descriptor and image coordinates, so a search system can check whether the matches agree geometrically.
+
+The evaluation included photographs with no landmark to retrieve. Geometric verification rejected many spurious matches because the points in the two images did not fit a common transformation. The original TensorFlow checkpoint is labeled `Landmarks-Clean/Landmarks-Full`.
+
+</details>
 
 #### SuperPoint (2017) · [Paper](https://arxiv.org/abs/1712.07629) · [Code](https://github.com/magicleap/SuperPointPretrainedNetwork) · [Weights](https://github.com/magicleap/SuperPointPretrainedNetwork/blob/master/superpoint_v1.pth)
 
@@ -2569,6 +2661,32 @@ XFeat keeps the network narrow and delays some downsampling choices to retain en
 
 Embedding models that put images, text and other inputs in one space for search.
 
+#### ImageBind (2023) · [Paper](https://arxiv.org/abs/2305.05665) · [Code](https://github.com/facebookresearch/ImageBind) · [Weights](https://github.com/facebookresearch/ImageBind#imagebind-model) · [Official](https://ai.meta.com/blog/imagebind-six-modalities-binding-ai/)
+
+One embedding space for images, text, audio, depth, thermal and IMU data. Every training pair includes an image or video.
+
+<details>
+<summary>Details</summary>
+
+ImageBind uses images as a shared anchor for audio, depth, thermal, IMU, and language features. Modalities that never appeared together in training can still be compared in the same embedding space.
+
+The encoders for the added modalities learn to match visual representations from paired observations, such as a video and its sound or an RGB image and its depth map. The vision-language space transfers this alignment to text without requiring direct supervision for every combination. The paper measures this property with cross-modal retrieval and classification and demonstrates feature arithmetic with mixed inputs. The strength of the starting visual encoder matters, especially when a downstream query uses modalities that were only indirectly aligned.
+
+</details>
+
+#### LanguageBind (2023) · [Paper](https://arxiv.org/abs/2310.01852) · [Code](https://github.com/PKU-YuanGroup/LanguageBind) · [Weights](https://huggingface.co/LanguageBind/LanguageBind_Video)
+
+Aligns video, infrared, depth and audio with a frozen language encoder.
+
+<details>
+<summary>Details</summary>
+
+LanguageBind uses contrastive training to align several sensor encoders with a frozen text tower pretrained on videos and captions. Text acts as the common reference for comparing modalities without direct pairings between all of them.
+
+The text tower remains fixed as branches for other modalities learn to map their inputs into its embedding space. Shared captions supply semantic alignment even for sensor pairs that were never explicitly matched to one another. The paper tests audio, infrared, depth, and video models across 15 benchmarks. A practical consequence is that a new encoder can be added by aligning it to the existing text interface, provided the new modality has suitable caption supervision.
+
+</details>
+
 #### Nomic Embed Vision (2024) · [Paper](https://arxiv.org/abs/2406.18587) · [Code](https://github.com/nomic-ai/contrastors) · [Weights](https://huggingface.co/nomic-ai/nomic-embed-vision-v1.5) · [Official](https://www.nomic.ai/news/nomic-embed-vision)
 
 An image encoder aligned to the embedding space of Nomic Embed Text v1.5.
@@ -2649,161 +2767,368 @@ The model represents arbitrary mixtures of text, images, documents, and audio wi
 
 ## Encoders Built for Vision-Language Models
 
-Vision towers designed or adapted for a specific multimodal model.
+Each paper introduces a reusable way to build, train or extract features from a vision encoder. Open Details for the experiment that removes or replaces the proposed method and measures its effect. See the [selection criteria](CONTRIBUTING.md#vision-encoders-for-vision-language-models) and [document encoders](#documents).
+
+<details>
+<summary>Compare vision encoders in Hugging Face checkpoints</summary>
+
+This table compares vision transformers used for image understanding across selected model families. Each family has one representative unless a release [changes the encoder architecture](CONTRIBUTING.md#hugging-face-comparison). For example, Qwen2-VL and Qwen2.5-VL share the same dimensions. Qwen2-VL uses global attention throughout, while Qwen2.5-VL uses local windows in 28 of its 32 layers.
+
+Checkpoint names link to the full models and encoder names link to their configurations. The columns give the side length of each patch in pixels, the number of vision transformer blocks and the number of channels per patch inside those blocks.
+
+| Hugging Face checkpoint | Vision encoder | Patch size (px) | Layers | Width |
+|---|---|---:|---:|---:|
+| [Aria Base 64K](https://huggingface.co/rhymes-ai/Aria-Base-64K) | [Aria ViT](https://huggingface.co/rhymes-ai/Aria-Base-64K/blob/main/config.json) | 14 | 27 | 1152 |
+| [BLIP-2 OPT 2.7B COCO](https://huggingface.co/Salesforce/blip2-opt-2.7b-coco) | [EVA-CLIP ViT-g](https://huggingface.co/Salesforce/blip2-opt-2.7b-coco/blob/main/config.json) | 14 | 39 | 1408 |
+| [DeepSeek-VL2 Small](https://huggingface.co/deepseek-ai/deepseek-vl2-small) | [SigLIP So400m](https://huggingface.co/deepseek-ai/deepseek-vl2-small/blob/main/config.json) | 14 | 27 | 1152 |
+| [Eagle2 2B](https://huggingface.co/nvidia/Eagle2-2B) | [SigLIP](https://huggingface.co/nvidia/Eagle2-2B/blob/main/config.json) | 14 | 27 | 1152 |
+| [Emu2 Chat](https://huggingface.co/BAAI/Emu2-Chat) | [EVA-CLIP E/14+](https://huggingface.co/BAAI/Emu2-Chat/blob/main/config.json) | 14 | 64 | 1792 |
+| [ERNIE 4.5 VL 28B A3B](https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-PT) | [ViT with 2 × 2 merging](https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-PT/blob/main/config.json) | 14 | 32 | 1280 |
+| [Gemma 3 4B](https://huggingface.co/google/gemma-3-4b-it) (gated) | [SigLIP](https://huggingface.co/google/gemma-3-4b-it/blob/main/config.json) | 14 | 27 | 1152 |
+| [Gemma 4 31B](https://huggingface.co/google/gemma-4-31B-it) | [Gemma ViT with 2D RoPE](https://huggingface.co/google/gemma-4-31B-it/blob/main/config.json) | 16 | 27 | 1152 |
+| [GLM-4.5V](https://huggingface.co/zai-org/GLM-4.5V) | [ViT with temporal patches](https://huggingface.co/zai-org/GLM-4.5V/blob/main/config.json) | 14 | 24 | 1536 |
+| [Idefics 9B Instruct](https://huggingface.co/HuggingFaceM4/idefics-9b-instruct) | [OpenCLIP ViT-H](https://huggingface.co/HuggingFaceM4/idefics-9b-instruct/blob/main/config.json) | 14 | 32 | 1280 |
+| [Idefics3 8B](https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3) | [SigLIP So400m](https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3/blob/main/config.json) | 14 | 27 | 1152 |
+| [InternVL3.5 8B](https://huggingface.co/OpenGVLab/InternVL3_5-8B) | [InternViT](https://huggingface.co/OpenGVLab/InternVL3_5-8B/blob/main/config.json) | 14 | 24 | 1024 |
+| [Janus-Pro 7B](https://huggingface.co/deepseek-ai/Janus-Pro-7B) | [SigLIP-L](https://huggingface.co/google/siglip-large-patch16-384/blob/main/config.json) | 16 | 24 | 1024 |
+| [Kimi-VL A3B](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct) | [MoonViT with spatial attention](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/blob/main/config.json) | 14 | 27 | 1152 |
+| [Kimi K2.5](https://huggingface.co/moonshotai/Kimi-K2.5) | [MoonViT with spatiotemporal attention](https://huggingface.co/moonshotai/Kimi-K2.5/blob/main/config.json) | 14 | 27 | 1152 |
+| [Kosmos-2](https://huggingface.co/microsoft/kosmos-2-patch14-224) | [ViT-L/14](https://huggingface.co/microsoft/kosmos-2-patch14-224/blob/main/config.json) | 14 | 24 | 1024 |
+| [LFM2.5-VL 1.6B](https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B) | [SigLIP 2 NaFlex](https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B/blob/main/config.json) | 16 | 27 | 1152 |
+| [Llama 3.2 11B Vision](https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct) (gated) | [ViT with local and global blocks](https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct/blob/main/config.json) | 14 | 32 local + 8 global | 1280 |
+| [Llama 4 Scout 17B 16E](https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct) (gated) | [ViT with RoPE and pixel shuffle](https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct/blob/main/config.json) | 14 | 34 | 1408 |
+| [LLaVA 1.5 7B](https://huggingface.co/llava-hf/llava-1.5-7b-hf) | [CLIP ViT-L](https://huggingface.co/llava-hf/llava-1.5-7b-hf/blob/main/config.json) | 14 | 24 | 1024 |
+| [LLaVA-OneVision 7B](https://huggingface.co/llava-hf/llava-onevision-qwen2-7b-ov-hf) | [SigLIP](https://huggingface.co/llava-hf/llava-onevision-qwen2-7b-ov-hf/blob/main/config.json) | 14 | 26 | 1152 |
+| [MiMo-VL 7B SFT](https://huggingface.co/XiaomiMiMo/MiMo-VL-7B-SFT) | [ViT with window and global attention](https://huggingface.co/XiaomiMiMo/MiMo-VL-7B-SFT/blob/main/config.json) | 14 | 32 | 1280 |
+| [MiniCPM-V 4.5](https://huggingface.co/openbmb/MiniCPM-V-4_5) | [SigLIP 2](https://huggingface.co/openbmb/MiniCPM-V-4_5/blob/main/config.json) | 14 | 27 | 1152 |
+| [MiniMax-VL-01](https://huggingface.co/MiniMaxAI/MiniMax-VL-01) | [CLIP ViT-L](https://huggingface.co/MiniMaxAI/MiniMax-VL-01/blob/main/config.json) | 14 | 24 | 1024 |
+| [Molmo2 8B](https://huggingface.co/allenai/Molmo2-8B) | [ViT with features from two layers](https://huggingface.co/allenai/Molmo2-8B/blob/main/config.json) | 14 | 27 | 1152 |
+| [Moondream2](https://huggingface.co/vikhyatk/moondream2) | [ViT with overlapping crops](https://huggingface.co/vikhyatk/moondream2/blob/main/config.py) | 14 | 27 | 1152 |
+| [Ovis2 8B](https://huggingface.co/ATH-MaaS/Ovis2-8B) | [AIMv2 Huge](https://huggingface.co/ATH-MaaS/Ovis2-8B/blob/main/config.json) | 14 | 24 | 1536 |
+| [Ovis2.5 9B](https://huggingface.co/ATH-MaaS/Ovis2.5-9B) | [SigLIP 2 with NaViT](https://huggingface.co/ATH-MaaS/Ovis2.5-9B/blob/main/config.json) | 16 | 27 | 1152 |
+| [PaliGemma 3B PT](https://huggingface.co/google/paligemma-3b-pt-224) (gated) | [SigLIP So400m](https://huggingface.co/google/paligemma-3b-pt-224/blob/main/config.json) | 14 | 27 | 1152 |
+| [Phi-3.5 Vision](https://huggingface.co/microsoft/Phi-3.5-vision-instruct) | [CLIP ViT-L](https://huggingface.co/openai/clip-vit-large-patch14-336/blob/main/config.json) | 14 | 24 | 1024 |
+| [Pixtral 12B](https://huggingface.co/mistralai/Pixtral-12B-2409) | [Pixtral ViT with 2D RoPE](https://huggingface.co/mistralai/Pixtral-12B-2409/blob/main/params.json) | 16 | 24 | 1024 |
+| [Qwen-VL Chat](https://huggingface.co/Qwen/Qwen-VL-Chat) | [OpenCLIP ViT-bigG](https://huggingface.co/Qwen/Qwen-VL-Chat/blob/main/config.json) | 14 | 48 | 1664 |
+| [Qwen2-VL 7B](https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct) | [ViT with global attention](https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/blob/main/config.json) | 14 | 32 | 1280 |
+| [Qwen2.5-VL 7B](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) | [ViT with window and global attention](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/blob/main/config.json) | 14 | 32 | 1280 |
+| [Qwen3-VL 8B](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) | [SigLIP 2 with DeepStack](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/blob/main/config.json) | 16 | 27 | 1152 |
+| [SkyworkVL 2B](https://huggingface.co/Skywork/SkyworkVL-2B) | [ViT with 448 px tiles](https://huggingface.co/Skywork/SkyworkVL-2B/blob/main/config.json) | 14 | 24 | 1024 |
+| [SmolVLM 256M](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct) | [SigLIP Base](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/blob/main/config.json) | 16 | 12 | 768 |
+
+For standalone vision towers, see [InternViT 300M](https://huggingface.co/OpenGVLab/InternViT-300M-448px-V2_5), [InternViT 6B](https://huggingface.co/OpenGVLab/InternViT-6B-448px-V2_5) and [OryxViT](https://huggingface.co/THUdyh/Oryx-ViT).
+
+</details>
+
+#### Flamingo (2022) · [Paper](https://arxiv.org/abs/2204.14198) · [Official](https://deepmind.google/blog/tackling-multiple-tasks-with-a-single-visual-language-model/)
+
+Compresses an image or an entire video clip into 64 visual tokens with a Perceiver Resampler.
+
+<details>
+<summary>Details</summary>
+
+A frozen NFNet extracts a grid of features from each image or video frame. For video, Flamingo adds a learned time embedding to each grid to preserve the order of the frames. The resampler's queries attend to all the grids together and supply the language model with a fixed number of features.
+
+The choice of resampler affected how well Flamingo used those 64 tokens. Across five tasks, the normalized score for Flamingo-3B fell from 70.7 to 66.7 when a standard transformer replaced the Perceiver. [MiniCPM-V 4.5](https://arxiv.org/abs/2509.18154) later grouped adjacent frames for resampling. This cut the average number of tokens per frame from 64 to 21.3 and improved VideoMME scores with and without subtitles.
+
+</details>
+
+#### BLIP-2 (2023) · [Paper](https://arxiv.org/abs/2301.12597) · [Code (archived)](https://github.com/salesforce/LAVIS/blob/main/lavis/models/blip2_models/blip2_t5.py) · [Weights](https://huggingface.co/Salesforce/blip2-flan-t5-xl) · [Official](https://www.salesforce.com/blog/blip-2/)
+
+Uses 32 learned queries to connect a frozen image encoder to a frozen language model.
+
+<details>
+<summary>Details</summary>
+
+The Querying Transformer (Q-Former) learns to match images to captions and generate descriptions. Its queries attend to the image patches and produce a 32 × 768 feature matrix. A second stage trains the Q-Former and a linear projection to turn those features into a visual prompt for the language model.
+
+Learning to align images with text before connecting the language model proved important. Skipping this step reduced zero-shot VQAv2 accuracy with both Flan-T5-XL and OPT-6.7B. With OPT, accuracy kept falling as training continued. The full model with ViT-g and Flan-T5-XL reached 63.1% on VQAv2 validation.
+
+</details>
+
+#### InstructBLIP (2023) · [Paper](https://arxiv.org/abs/2305.06500) · [Code (archived)](https://github.com/salesforce/LAVIS/blob/main/lavis/models/blip2_models/blip2_t5_instruct.py) · [Weights](https://huggingface.co/Salesforce/instructblip-flan-t5-xl)
+
+Uses the task instruction to guide which visual features the Q-Former extracts from an image.
+
+<details>
+<summary>Details</summary>
+
+The frozen ViT produces the same patch features for every question about an image. Inside the Q-Former, the learned queries attend to the instruction and use it to select information from those patches. The language model receives the projected query states alongside the original instruction.
+
+In the Flan-T5-XL experiments, the language model always saw the instruction. Giving it to the Q-Former as well raised accuracy from 63.4 to 70.4 on ScienceQA questions with images and from 25.1 to 32.7 on VizWiz. Both datasets were held out during instruction tuning.
+
+</details>
 
 #### Florence-2 (2023) · [Paper](https://arxiv.org/abs/2311.06242) · [Code](https://huggingface.co/microsoft/Florence-2-base/blob/main/modeling_florence2.py) · [Weights](https://huggingface.co/microsoft/Florence-2-base)
 
-Trains a DaViT image encoder on captions, regions and masks by expressing each task as a sequence of output tokens.
+Trains one DaViT encoder to support captioning, object detection and segmentation through a shared vocabulary of words and coordinates.
 
 <details>
 <summary>Details</summary>
 
-Florence-2 processes the image before introducing the task prompt. Its DaViT backbone alternates attention across nearby image regions with attention across channels. In the linked implementation, `forward_features_unpool` on the vision tower returns a sequence of spatial features before pooling or projection. The full model combines projected visual tokens with a prompt to generate text or coordinates.
+DaViT encodes the image before the model sees the task prompt. The vision tower's `forward_features_unpool` method returns the spatial features at this point. The decoder can describe an object in words, locate it with two box corners or trace its outline with a sequence of polygon vertices.
 
-To test what the backbone learned, the authors transferred it to Mask R-CNN for object detection on COCO. With all four stages frozen, the detector reached 48.3 box AP. Fine-tuning the entire backbone raised that to 53.6. A matching DaViT-B with supervised ImageNet pretraining reached 46.7 after fine-tuning.
+The authors varied the annotations while keeping the pretraining budget at 72 million examples. Adding region labels to supervision on whole images raised Flickr30k grounding recall at one from 62.0 to 79.1. Adding pixel labels gave the best segmentation result on RefCOCO at 31.6 mIoU, while grounding recall slipped to 78.1.
 
 </details>
 
-#### InternViT (2023) · [Paper](https://arxiv.org/abs/2312.14238) · [Code](https://huggingface.co/OpenGVLab/InternViT-6B-224px/blob/main/modeling_intern_vit.py) · [Weights](https://huggingface.co/OpenGVLab/InternViT-6B-224px) · [Official](https://internvl.github.io/blog/2023-12-12-InternVL-1.0/)
+#### Vary (2023) · [Paper](https://arxiv.org/abs/2312.06109) · [Code](https://github.com/Ucas-HaoranWei/Vary-toy) · [Weights](https://huggingface.co/HaoranWei/Vary-toy)
 
-The ViT with 6 billion parameters from the original InternVL, for 224 × 224 images.
+Pairs CLIP with a specialist encoder for documents and charts while keeping the image sequence at 256 tokens.
 
 <details>
 <summary>Details</summary>
 
-InternVL scales its visual tower to 6B parameters and progressively aligns it with a language model. The paper tests the encoder for dense vision, zero-shot image and video retrieval, and multimodal conversation.
+The specialist starts from SAM's image encoder and processes a 1024 × 1024 view. Two convolutions reduce its feature grid from 64 × 64 to 16 × 16, matching CLIP's grid. Vary-toy projects each grid separately and concatenates the two vectors at each position before passing them to Qwen-1.8B.
 
-The original InternVL aligns a large pretrained vision stack with language progressively. Image and text features can be used for similarity tasks, while the visual output can also provide context to a generative language model. The authors evaluate image classification, dense prediction, video retrieval, and conversation in different configurations. The vision checkpoint that can be reused on its own is distinct from the reported performance of an end-to-end dialogue system.
+The specialist accounted for the gain on documents. In the [published study](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/00610.pdf), it scored 65.5 on DocVQA validation by itself, compared with 65.3 for the pair and 10.9 for CLIP alone. On the broader MM-Vet benchmark, adding the specialist to CLIP raised the score from 29.0 to 30.4.
 
 </details>
 
-#### OryxViT (2024) · [Paper](https://arxiv.org/abs/2409.12961) · [Code](https://github.com/Oryx-mllm/Oryx) · [Weights](https://huggingface.co/THUdyh/Oryx-ViT) · [Official](https://oryx-mllm.github.io/)
+#### QA-ViT (2024) · [Paper](https://arxiv.org/abs/2402.05472) · [Code](https://github.com/amazon-science/QA-ViT) · [Weights](https://github.com/amazon-science/QA-ViT#trained-checkpoints)
 
-Encodes images and video at their native resolution.
+Lets image patches attend to the question in the upper layers of a frozen ViT.
 
 <details>
 <summary>Details</summary>
 
-OryxViT retains native input sizes, while a separate compressor adjusts the number of tokens passed downstream by up to 16 times. Oryx uses this interface for images, videos, and multi-view scenes.
+QA-ViT projects the question tokens to the same width as the image tokens and combines them in the ViT's existing attention layers. Only the outputs at image positions continue to the next block. This lets the question change what each patch represents without changing the size of the patch grid.
 
-A standard square crop can discard small details in an unusually shaped image, and fixed compression can be inappropriate for both short and long video. OryxViT processes a native patch layout before the separate compressor chooses how aggressively to reduce the visual token sequence. The report trains on spatial and temporal tasks and evaluates multiple views of 3D scenes as well as videos. The encoder and compressor together allow downstream systems to adjust context cost to the input.
+Where the question entered the ViT mattered. With CLIP and Flan-T5, VQAv2 accuracy rose from 70.0% to 72.0% when the upper layers saw the question and fell to 67.9% when the lower layers saw it. A fixed prompt in the same upper layers gave 70.1%, close to the original score.
 
 </details>
 
-#### InternViT 2.5 (2024) · [Paper](https://arxiv.org/abs/2412.05271) · [Code](https://huggingface.co/OpenGVLab/InternViT-6B-448px-V2_5/blob/main/modeling_intern_vit.py) · [Weights](https://huggingface.co/OpenGVLab/InternViT-6B-448px-V2_5) · [Official](https://internvl.github.io/blog/2024-12-05-InternVL-2.5/)
+#### LLaVA-HR (2024) · [Paper](https://arxiv.org/abs/2403.03003) · [Code](https://github.com/luogen1996/LLaVA-HR) · [Weights](https://huggingface.co/favor123/llava-hr-7b-sft-1024)
 
-The InternViT variant for inputs of 448 pixels, trained further with next-token prediction before multimodal fine-tuning.
+Adds fine detail from ConvNeXt to the patch features of a ViT that sees a smaller view of the image.
 
 <details>
 <summary>Details</summary>
 
-InternVL 2.5 continues training InternViT features at high resolution with a language modeling objective. The report studies the scale of the encoder and language model together and includes tests on documents, multiple images, and grounding.
+At several depths, an adapter aligns the ConvNeXt features with the ViT grid. A gate uses pooled features from both branches to decide how much detail to add. The language model receives one sequence of ViT patches, even when ConvNeXt processes a 1024 × 1024 image.
 
-The paper evaluates InternVL 2.5 as a family, with changes to training data, image resolution and tiling, language model scale, and inference strategy. Continued vision training with language supervision improves how the visual front end communicates with the decoder. Since the reported suite includes many joint changes, its aggregate scores should be attributed to the multimodal system. The vision checkpoint can be reused without adopting all the test time techniques used in the full report.
+At 768 × 768 pixels, passing features from ConvNeXt to the ViT scored 64.4 on TextVQA, compared with 62.8 in the reverse direction and 59.4 for the ViT alone.
 
 </details>
 
-#### Qwen2.5-VL ViT (2025) · [Paper](https://arxiv.org/abs/2502.13923) · [Code](https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py) · [Weights](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) · [Official](https://qwen.ai/blog?id=qwen2.5-vl)
+#### S² (2024) · [Paper](https://arxiv.org/abs/2403.13043) · [Code](https://github.com/bfshi/scaling_on_scales) · [Adapter](https://huggingface.co/bfshi/llava-v1.5-7b-s2-lora) · [Base model](https://huggingface.co/lmsys/vicuna-7b-v1.5)
 
-A ViT trained from scratch that preserves the input resolution and uses window attention to reduce compute.
+Combines features from several image scales into a single patch grid using the same frozen encoder.
 
 <details>
 <summary>Details</summary>
 
-Qwen2.5-VL uses mostly windowed attention to make processing at the input resolution affordable and retains some global attention. The full model uses these features for document parsing, video understanding, and point or box grounding.
+S² divides larger views into tiles that match the encoder's usual input size. It reassembles the tile features, resizes each feature map to a common grid and concatenates the vectors at corresponding positions. Each extra scale adds channels to the visual tokens while the sequence length stays fixed.
 
-Windowed processing lowers the cost of reading many visual patches while periodic full attention still gives the encoder global context. The full model uses visual positions that track image coordinates and time, allowing it to answer questions about both spatial layout and video events. The report evaluates documents, localization, and long video in addition to general QA. Those tasks show why native resolution and control over visual token counts matter for more than standard image recognition.
+On ADE20K, DINOv2-B reached 56.9 mIoU by concatenating features from three scales and 55.7 by adding them. Each extra view still requires another pass through the encoder. With OpenCLIP-L, adding a 448 × 448 view to a 224 × 224 image raised the TextVQA score from 53.8 to 55.9 and the cost of encoding from 79.4 to 389.1 GFLOPs.
 
 </details>
 
-#### MoonViT (2025) · [Paper](https://arxiv.org/abs/2504.07491) · [Code](https://huggingface.co/moonshotai/MoonViT-SO-400M/blob/main/modeling_moonvit.py) · [Weights](https://huggingface.co/moonshotai/MoonViT-SO-400M) · [Official](https://github.com/MoonshotAI/Kimi-VL)
+#### BRAVE (2024) · [Paper](https://arxiv.org/abs/2404.07204) · [Official](https://broadening-vlms.epfl.ch/)
 
-The visual encoder in Kimi-VL preserves the input resolution and starts from SigLIP weights.
+Combines features from five frozen vision encoders into 160 visual tokens guided by the task prompt.
 
 <details>
 <summary>Details</summary>
 
-MoonViT adapts SigLIP weights for inputs of different sizes and reduces the visual tokens sent to Kimi-VL's language decoder. The model report evaluates document pages at high resolution and long video within the same system.
+BRAVE projects the patch features from CLIP, EVA-CLIP, SILC, ViT-e and DINOv2 to a common width and concatenates them into one sequence. In the MEQ-Former, learned queries interact with the question or caption prompt and attend to patches from all five encoders. The resulting query states form the visual input to Flan-T5.
 
-MoonViT turns images of varying size into an output sequence for the Kimi-VL mixture of experts decoder. It starts from language aligned image features and adapts the visual interface so large pages or video frames can be processed without forcing every input to a single square. The paper's document and long video results describe the complete Kimi-VL system. They combine the encoder's input flexibility with the decoder's long context and training.
+With the same five encoders and Flan-T5-XL at 224 × 224 pixels, replacing five separate Q-Formers with one MEQ-Former cut the number of trainable parameters from 605M to 116M. COCO captioning improved from 140.9 to 145.2 CIDEr and VQAv2 accuracy rose from 78.5% to 79.6%.
 
 </details>
 
-#### DeepEncoder (2025) · [Paper](https://arxiv.org/abs/2510.18234) · [Code](https://github.com/deepseek-ai/DeepSeek-OCR) · [Weights](https://huggingface.co/deepseek-ai/DeepSeek-OCR)
+#### MoVA (2024) · [Paper](https://arxiv.org/abs/2404.13046) · [Code](https://github.com/TempleX98/MoVA) · [Weights](https://huggingface.co/zongzhuofan/llama3-mova-8b)
 
-SAM and CLIP in series with a token compressor between them, from DeepSeek-OCR.
+Uses the image and question to choose which of seven specialist encoders should contribute to the CLIP patch features.
 
 <details>
 <summary>Details</summary>
 
-DeepEncoder first extracts fine spatial features, compresses the visual sequence, then adds semantic processing. The paper uses OCR to measure how much text can be recovered from a small budget of visual tokens.
+The language model reads a coarse view of the image, the question and a description of each expert. It can select SAM for segmentation or DePlot for charts. In the MoV-Adapter, CLIP patches attend to the selected feature maps and a learned gate weights each expert's contribution.
 
-The early segmentation oriented vision stage processes high resolution pages before a convolutional compression step shrinks the grid. The later vision stage extracts more semantic features from that reduced sequence, and the OCR decoder tries to recover text and structure. The paper studies the ratio of decoded text tokens to vision tokens as a concrete way to measure visual compression. OCR accuracy at several budgets shows where the shortest representation stops retaining enough character detail.
+Choosing experts for each question helped especially on documents. MoVA scored 81.3 on DocVQA, compared with 73.7 when it ran all seven experts and 71.6 when it picked them at random. On GQA, the gain over using every expert was smaller, from 63.4 to 64.8.
 
 </details>
 
-#### Qwen3-VL ViT (2025) · [Paper](https://arxiv.org/abs/2511.21631) · [Code](https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_vl/modeling_qwen3_vl.py) · [Weights](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) · [Official](https://qwen.ai/blog?id=99f0335c4ad9ff6153e517418d48535ab6d8afef)
+#### DeepStack (2024) · [Paper](https://arxiv.org/abs/2406.04334) · [Code](https://github.com/MengLcool/DeepStack-VL) · [Weights](https://huggingface.co/menglc/deepstack-l-vicuna-7b) · [Official](https://deepstack-vl.github.io/)
 
-Feeds visual features from three intermediate transformer blocks into the first three layers of the language model.
+Adds detail from image crops to successive transformer layers without lengthening the visual input sequence.
 
 <details>
 <summary>Details</summary>
 
-Qwen3-VL adapts SigLIP 2 to images of varying resolution. A merger combines each group of 2×2 neighboring patches into one visual token. DeepStack taps three earlier blocks and gives each its own merger. In the linked 8B checkpoint, these blocks have indices 8, 16 and 24. The vision tower returns the final patch features alongside the merged tokens and intermediate features.
+DeepStack-V runs the full image and four crops through the same early ViT blocks. It arranges the crop features into four grids aligned with the full image and adds one grid to the image tokens at each of the next four blocks. The linked DeepStack-L checkpoint makes these additions inside the language model.
 
-To isolate the effect of DeepStack, the authors trained two versions of an experimental 15B model on 200 billion tokens each. Adding the intermediate features raised the average score across eleven benchmarks from 74.7 to 76.0, with gains on document and infographic questions. The linked checkpoint contains the complete 8B model, whose scores are reported separately.
+Across seven tasks, a fine-tuned ViT-L averaged 48.5 without stacking, 41.2 when stacking began immediately after patch embedding and 51.3 when it began after block 20 of 24. [Qwen3-VL](https://arxiv.org/abs/2511.21631) later fed features from three depths of one ViT into the first three language layers. With 200B pretraining tokens, this raised the 15B-A2B model's average across 11 benchmarks from 74.7 to 76.0.
 
 </details>
 
-#### DeepEncoder V2 (2026) · [Paper](https://arxiv.org/abs/2601.20552) · [Code](https://github.com/deepseek-ai/DeepSeek-OCR-2) · [Weights](https://huggingface.co/deepseek-ai/DeepSeek-OCR-2)
+#### FastVLM (2024) · [Paper](https://arxiv.org/abs/2412.13303) · [Code](https://github.com/apple-aiml-research/ml-fastvlm) · [Weights](https://huggingface.co/apple/FastVLM-0.5B) · [Official](https://machinelearning.apple.com/research/fast-vision-language-models)
 
-Swaps DeepEncoder's CLIP stage for a small language model that reorders visual tokens by content. From DeepSeek-OCR 2.
+Delays self-attention in FastViT until the feature grid reaches 1/32 of the input width and height.
 
 <details>
 <summary>Details</summary>
 
-DeepEncoder V2 contextualizes compressed visual tokens with an encoder that learns to read them in an order learned from the page content. The report connects this change to improved document OCR at a similarly compact token budget.
+FastViTHD adds a fifth stage to FastViT. The first three stages use convolutional RepMixer blocks and the last two use self-attention. A 1024 × 1024 image produces a final grid of 16 × 16 features, or 256 visual tokens before projection.
 
-DeepSeek-OCR 2 replaces a largely fixed visual ordering with a second stage that reasons over the compressed sequence. The report describes visual features that can gather context and then be read in an order shaped by the page content. This is valuable for documents in which visual neighbors are not necessarily reading neighbors. Benchmark comparisons test recognition and layout recovery while retaining the earlier emphasis on a compact visual sequence.
+On an M1 MacBook Pro, FastViTHD encoded images faster at every tested resolution than a FastViT with four stages and the same parameter count. With Vicuna 7B and 256 visual tokens, FastViTHD at 1024 × 1024 and ConvNeXt-XXL at 512 × 512 both averaged 63.9 across five tasks. Encoding took 235.6 ms and 397.1 ms respectively.
+
+</details>
+
+#### PS3 (2025) · [Paper](https://arxiv.org/abs/2503.19903) · [Code](https://github.com/NVlabs/PS3) · [Weights](https://huggingface.co/nvidia/PS3-4K-SigLIP2) · [Official](https://nvlabs.github.io/PS3/)
+
+Learns where to look in images up to 4K by matching regional captions to patches inside annotated boxes.
+
+<details>
+<summary>Details</summary>
+
+PS3 encodes the whole image at 378 × 378 pixels, then uses the same ViT to examine selected patches at higher resolutions. The patches can attend to the cached features of the whole image. In `PS3VisionModel`, `num_look_close` controls how many times to select and encode patches. The output `last_hidden_state` combines tokens from all scales.
+
+When the model could examine only 44% of the patches at higher resolution, the question helped it decide where to look. Across seven benchmarks, selection guided by the question averaged 61.0% accuracy, compared with 59.7% for visual saliency and 52.3% for random selection. Each method used the same patch budget in training and evaluation.
+
+</details>
+
+#### Zero-Shot Vision Encoder Grafting (2025) · [Paper](https://arxiv.org/abs/2505.22664) · [Code](https://github.com/facebookresearch/zero) · [Weights](https://huggingface.co/tomg-group-umd/zero-model-checkpoints)
+
+Trains a vision encoder and adapter with a smaller copy of the target language model, then transfers both to the full model without further training.
+
+<details>
+<summary>Details</summary>
+
+The surrogate keeps Llama's early layers and replaces a group of later layers with one trainable transformer block. Once that block is trained, the authors freeze the surrogate and tune the ViT and adapter together. The same adapter maps the ViT's patch features into the original decoder's input space.
+
+After transfer to Llama-3B, SEED-Bench accuracy was 53.1% when the surrogate replaced 11 late layers and 25.3% when it replaced 11 early layers. With Llama-70B, switching from direct training with the frozen decoder to a 37B surrogate raised SEED-Bench accuracy from 59.8% to 65.4%. GQA accuracy fell from 54.4% to 51.9%.
+
+</details>
+
+#### GranViT (2025) · [Paper](https://arxiv.org/abs/2510.21501)
+
+Teaches an encoder to recover the features of individual object crops from a single view of the whole image.
+
+<details>
+<summary>Details</summary>
+
+A frozen language model supervises captions for whole images and individual bounding boxes. A teacher tracks a moving average of the student's weights and encodes each object crop separately. RoIAlign extracts the corresponding region from the student's patch grid so training can match the two sets of features. The student stays frozen when paired with a new language model.
+
+Starting from SigLIP 2, training on 8 million image and region caption pairs raised the fine-grained recognition score from 73.20 to 75.06. Adding crop distillation brought it to 75.55. Reasoning scores fell from 51.09 to 49.89 with caption training and recovered to 50.32 with distillation.
+
+</details>
+
+#### LLaVA-UHD v3 (2025) · [Paper](https://arxiv.org/abs/2511.21150) · [Code](https://github.com/thunlp/LLaVA-UHD) · [Weights](https://huggingface.co/Sishxo/LLaVA-UHD-v3)
+
+Introduces ViT-UHD, which progressively merges neighboring tokens while encoding the whole image at its native resolution.
+
+<details>
+<summary>Details</summary>
+
+ViT-UHD starts with small patches on a single grid. Within each 2 × 2 window, a small network combines each token with the window average to predict a weight per feature channel. The weighted sum replaces four tokens with one. The final grid supplies the visual features before projection.
+
+For a 1024 × 1024 image with patches of 16 × 16 pixels, pooling at layers 4 and 18 reduced 4,096 tokens to 256. Replacing average pooling with learned weights raised the overall score from 59.2 to 60.7 and the score on OCR and chart tasks from 53.4 to 55.6. Time to first token rose from 82 to 83 ms.
 
 </details>
 
 #### Penguin-Encoder (2026) · [Paper](https://arxiv.org/abs/2603.06569) · [Code](https://github.com/tencent-ailab/Penguin-VL) · [Weights](https://huggingface.co/tencent/Penguin-Encoder) · [Official](https://penguin-vl.github.io/)
 
-A vision encoder initialized from a language model pretrained on text instead of CLIP.
+Turns a language model pretrained on text into a vision transformer.
 
 <details>
 <summary>Details</summary>
 
-Penguin-VL uses initialization from a language model for its visual transformer and studies it against encoders pretrained with contrastive learning. The gains in its comparisons are most apparent on document and video tasks that require close attention to detail.
+Penguin-Encoder gives Qwen3-0.6B bidirectional attention so each patch can attend to the whole image. It uses 2D rotary embeddings to track patch positions across different image shapes. The encoder learns to match both a teacher's patch vectors and the similarities between pairs of patches.
 
-Penguin-Encoder adapts a Transformer pretrained on text to visual input, giving the project a different starting point from common CLIP initialization. The paper compares visual pretraining choices inside compact VLMs and examines how well they retain detail relevant to images and video. The experiments measure the encoder's effect on the whole multimodal system. The intended use is a strong visual interface for a small multimodal model.
+In experiments with 24M examples for encoder pretraining, random initialization gave a mean score of 31.3 across five tasks. Starting from Qwen3 weights raised the mean to 34.6. Omitting the loss on patch relationships reduced it to 33.3.
+
+</details>
+
+#### HIVE (2026) · [Paper](https://arxiv.org/abs/2604.00086) · [Code](https://github.com/eugenelet/HIVE)
+
+Uses a small language model to supervise several layers of a vision encoder during pretraining.
+
+<details>
+<summary>Details</summary>
+
+HIVE connects a quarter of the vision blocks to cross-attention layers in MobileLLM-350M. In CLIP, the connections span the encoder at regular intervals. In SigLIP, they concentrate in the later layers. After pretraining, the authors remove the connections and pair the frozen SigLIP encoder with Llama-3.2-1B-Instruct through a standard LLaVA projector.
+
+With the same training and transfer procedure, SigLIP reached 51.01% on OK-VQA with hierarchical cross-attention and 46.19% with ordinary self-attention. The original SigLIP scored 48.78% without extra pretraining. On ScienceQA, HIVE improved only slightly over the original encoder, from 62.34% to 63.12%.
 
 </details>
 
 #### LLaVA-UHD v4 (2026) · [Paper](https://arxiv.org/abs/2605.08985) · [Code](https://github.com/THUMAI-Lab/LLaVA-UHD-v4) · [Weights](https://huggingface.co/PhoenixGS/LLaVA-UHD-v4-8M)
 
-Finds that encoding image slices beats global encoding, and compresses tokens inside the ViT.
+Reuses the weights of a pretrained ViT block to merge each 2 × 2 window of patches into one token.
 
 <details>
 <summary>Details</summary>
 
-LLaVA-UHD v4 processes slices at high resolution and compresses tokens in early transformer layers. The paper reports 55.8% fewer FLOPs for visual encoding while maintaining or improving its baseline on OCR, VQA, and document benchmarks.
+SigLIP 2 encodes a thumbnail of the whole image and processes individual slices at high resolution. After the sixth block, the four patches in each window attend to one another before a small MLP combines them. The remaining vision blocks process a quarter as many tokens. The connector reduces the sequence by another factor of four before it reaches Qwen3-8B.
 
-The paper separates the cost of seeing a large image from the cost of carrying all its tokens through a deep vision model. Slicing preserves detail near text and small objects, while early compression saves computation in the remaining layers. The authors compare global and sliced inputs under controlled settings, then test a combined recipe. Its value is most visible on benchmarks that need dense page or text evidence, where aggressive resizing can otherwise hurt accuracy.
+Reusing the preceding block's weights helped most when the patches could first exchange information. At the same depth and overall compression factor of 16, reusing weights raised the mean score across eight benchmarks from 70.1 to 70.7 with window attention and from 69.8 to 69.9 without it.
+
+</details>
+
+#### LiteFrame (2026) · [Paper](https://arxiv.org/abs/2605.17260) · [Official](https://jjihwan.github.io/projects/LiteFrame/)
+
+Trains a compact video encoder to predict the tokens a larger teacher produces after pooling across space and time.
+
+<details>
+<summary>Details</summary>
+
+LiteFrame interleaves spatial attention with depthwise temporal convolutions. The student progressively shrinks the patch grid and reduces the number of time steps. It learns to match the teacher's pooled features and supplies the language model with an average of 16 tokens per input frame.
+
+On clips of 128 frames, the choice of training target mattered most before adapting the language model. The same student averaged 43.8% accuracy when trained to reconstruct the teacher's dense features and 62.8% when trained to predict pooled tokens. After adaptation, the gap narrowed to 61.5% versus 63.4%.
 
 </details>
 
 #### Stateful Visual Encoder (2026) · [Paper](https://arxiv.org/abs/2606.04433) · [Code](https://github.com/StatefulVisualEncoders/StatefulVisualEncoders) · [Official](https://statefulvisualencoders.github.io/)
 
-Conditions each image's features on earlier images to catch small changes between them.
+Carries patch features from one image to the next so the encoder can detect changes as it processes a sequence.
 
 <details>
 <summary>Details</summary>
 
-The stateful encoder lets visual features directly use evidence from earlier inputs before reaching the language model. Experiments cover controlled differencing, spatial aggregation, and longitudinal image comparisons.
+In the Cross+FFN variant, each patch in the current image can attend to any patch in the previous image. A feed-forward layer integrates the retrieved features before each ViT block applies self-attention. The resulting features serve both as input to the language projector and as memory for the next image.
 
-The stateful design allows the visual encoder to compare inputs directly before a language model has to interpret them. Earlier image features condition the next encoding, so subtle changes or spatial relationships can be represented at the visual stage. The paper tests this with controlled synthetic differences plus real comparison tasks. Single image encoder quality remains a separate question from the benefit of sharing information across observations.
+On CLEVR-Multi-Change scenes with 30 to 40 objects, the model identified the type of change with 91.1% accuracy when it encoded each image independently. Adding cross-attention alone lowered accuracy to 89.3%. Following it with a feed-forward layer raised accuracy to 92.7%, compared with 91.6% for a self-attention variant with the same capacity.
+
+</details>
+
+#### ViQ (2026) · [Paper](https://arxiv.org/abs/2606.27313) · [Code](https://github.com/yuxumin/ViQ) · [Weights](https://huggingface.co/XuminYu/ViQ_weights)
+
+Encodes images as discrete patch codes that can be cached and reused across language model training runs.
+
+<details>
+<summary>Details</summary>
+
+ViQ adapts SigLIP 2 to images of different sizes and learns a compact representation of each patch. It expands each patch into a 2 × 2 grid and applies finite scalar quantization (FSQ) to produce four codes. A projection turns the four codes back into one visual token, preserving the original sequence length.
+
+With the same Qwen2.5-3B training setup, applying SimVQ directly to the original features averaged 60.9 across eight benchmarks. Training a bottleneck with L2 normalization before applying SimVQ raised the mean to 66.6. Switching to FSQ with the same bottleneck raised it to 67.9.
+
+</details>
+
+#### SigLIP-HD (2026) · [Paper](https://arxiv.org/abs/2607.09488) · [Code](https://github.com/LiheYoung/SigLIP-HD) · [Weights](https://huggingface.co/LiheYoung/SigLIP-HD)
+
+Teaches SigLIP 2 to capture detail from two image resolutions using a single 512 × 512 view at inference.
+
+<details>
+<summary>Details</summary>
+
+A frozen SigLIP 2 teacher encodes the full image at 512 × 512 and four tiles from a 1024 × 1024 view. It resizes the combined tile features to the original 32 × 32 grid and averages the two grids. The student learns to match that average at each patch and retains the original output of 1,024 vectors per image.
+
+The student averaged 50.7 across eight tasks when the teacher used only the 1024 × 1024 view. Adding the smaller view raised the mean to 54.6. In LLaVA-1.5 with a frozen encoder and 512 × 512 inputs, replacing SigLIP 2 with SigLIP-HD raised DocVQA from 32.2 to 34.7 and HRBench from 41.3 to 46.2.
+
+</details>
+
+#### UltraViT (2026) · [Paper](https://arxiv.org/abs/2607.23373)
+
+Trains a compact vision encoder by alternating between two frozen language decoders of different sizes.
+
+<details>
+<summary>Details</summary>
+
+UltraViT uses latency measurements on mobile hardware to choose how each stage mixes spatial features. It first learns to match a teacher's patch vectors and pooled image representation. During generative pretraining, the encoder learns from the text predictions of two frozen Qwen2 decoders. The authors then use it as the vision tower in LLaVA-OneVision.
+
+The authors varied the decoder while keeping the same starting weights for the vision encoder. Alternating between the two decoders gave the best InfoVQA score at 47.9, ahead of 46.8 for the larger decoder and 44.7 for the smaller one. The larger decoder alone did slightly better on DocVQA, scoring 72.0 against 71.8.
 
 </details>
 
@@ -3047,6 +3372,32 @@ The report compares the effects of training on a larger and more diverse slide c
 
 </details>
 
+#### TITAN (2024) · [Paper](https://arxiv.org/abs/2411.19666) · [Code](https://github.com/mahmoodlab/TITAN) · [Weights (gated)](https://huggingface.co/MahmoodLab/TITAN)
+
+Encodes whole-slide pathology images into slide vectors using visual self-supervision and alignment with pathology text.
+
+<details>
+<summary>Details</summary>
+
+CONCH v1.5 extracts patch features. TITAN's slide encoder aggregates them using their spatial coordinates and learns from whole slides, region captions and corresponding reports. The released `encode_slide_from_patch_features` method takes patch features, coordinates and the patch spacing at the slide's original resolution.
+
+The authors evaluate frozen slide features with linear and few-shot classification, rare cancer retrieval and cross-modal retrieval. The released checkpoint contains the vision and text encoders used for those tasks.
+
+</details>
+
+#### CT-FM (2025) · [Paper](https://arxiv.org/abs/2501.09001) · [Code](https://github.com/project-lighter/CT-FM) · [Weights](https://huggingface.co/project-lighter/ct_fm_feature_extractor) · [Official](https://project-lighter.github.io/CT-FM/)
+
+Pretrains a 3D CT encoder on 148,000 scans using self-supervised contrastive learning.
+
+<details>
+<summary>Details</summary>
+
+CT-FM uses the encoder of a 3D SegResNet. The released `SegResEncoder` returns feature maps at multiple resolutions. Keep the final feature map for spatial analysis or average it across the three spatial axes to get a vector with 512 values.
+
+The paper evaluates the representations for segmentation, triage and retrieval. The project also provides separate weights fine-tuned for segmentation.
+
+</details>
+
 #### MedSigLIP (2025) · [Paper](https://arxiv.org/abs/2507.05201) · [Code](https://github.com/Google-Health/medgemma) · [Weights (gated)](https://huggingface.co/google/medsiglip-448) · [Official](https://research.google/blog/medgemma-our-most-capable-open-models-for-health-ai-development/)
 
 A medical image-text encoder, released with MedGemma.
@@ -3057,6 +3408,60 @@ A medical image-text encoder, released with MedGemma.
 MedSigLIP adapts SigLIP to medical images and acts as the visual front end for MedGemma. The report separately evaluates the encoder against specialist backbones across multiple medical imaging domains.
 
 The encoder builds on SigLIP and adapts the visual representation to medical imagery. It can be evaluated independently with similarity and classification tasks, or used to feed a decoder in MedGemma. Those evaluations answer different questions because language generation also depends on decoder training and prompting. The report's comparisons across imaging domains establish where the same visual tower can serve several modalities and where a specialized benchmark still needs a separate evaluation.
+
+</details>
+
+### Biology
+
+#### MegaDescriptor (2023) · [Paper](https://arxiv.org/abs/2311.09118) · [Code](https://github.com/WildlifeDatasets/wildlife-datasets) · [Weights](https://huggingface.co/BVRA/MegaDescriptor-L-384) · [Official](https://wildlifedatasets.github.io/wildlife-tools/megadescriptor/)
+
+Matches individual animals across photographs for a wide range of species. Released with the WildlifeDatasets toolkit.
+
+<details>
+<summary>Details</summary>
+
+MegaDescriptor learns an embedding for matching individual animals across photographs and species. The accompanying toolkit standardizes datasets and evaluation, and the paper compares the learned descriptor with features from CLIP and DINOv2.
+
+The task is to identify the same animal across photographs despite variation in pose, time, camera, or background. MegaDescriptor is trained for this identity level objective and is evaluated across several species and datasets. WildlifeDatasets provides consistent tools for preparing and splitting these benchmarks, which matters when a dataset contains repeated observations. For a retrieval or monitoring pipeline, the study shows why representing individual markings is a different requirement from classifying the species.
+
+</details>
+
+#### BioCLIP (2023) · [Paper](https://arxiv.org/abs/2311.18803) · [Code](https://github.com/Imageomics/bioclip) · [Weights](https://huggingface.co/imageomics/bioclip) · [Official](https://imageomics.org/bioclip/)
+
+A CLIP model for the tree of life, trained with taxonomic labels.
+
+<details>
+<summary>Details</summary>
+
+BioCLIP aligns organism photographs with taxonomic labels from TreeOfLife-10M. Taxonomic supervision helps distinguish visually similar species in zero-shot and few-shot evaluations.
+
+BioCLIP uses names and hierarchical taxonomic descriptions as linguistic supervision for organism images. Related species can share part of the description while keeping distinctions at finer levels. The authors curate a large species focused corpus and compare transfer on several benchmarks using prompts and scarce labels. The resulting representation is particularly useful where a general image encoder may recognize the organism category but miss features that distinguish visually close taxa.
+
+</details>
+
+#### CA-MAE (2024) · [Paper](https://arxiv.org/abs/2404.10242) · [Code](https://github.com/recursionpharma/maes_microscopy) · [Weights](https://huggingface.co/recursionpharma/OpenPhenom) · [Official](https://www.rxrx.ai/phenom)
+
+Masked autoencoding for cell microscopy that accepts any number and order of channels. The linked weights are OpenPhenom, the public ViT-S/16.
+
+<details>
+<summary>Details</summary>
+
+CA-MAE adapts masked reconstruction to microscopy inputs with different channel configurations. The paper evaluates transfer from RPI-93M to JUMP-CP, where both the experimental conditions and channel structure differ.
+
+Conventional image backbones often expect exactly three channels in a fixed arrangement. CA-MAE handles microscopy channels flexibly so the same pretrained model can encode assays with different combinations of measurements. Masked pretraining makes it possible to learn from large collections without labels for every biological relationship. Transfer to JUMP-CP evaluates how those features generalize when the acquisition process changes. The paper also compares frozen representations with weakly supervised classifiers.
+
+</details>
+
+#### BioCLIP 2 (2025) · [Paper](https://arxiv.org/abs/2505.23883) · [Code](https://github.com/Imageomics/bioclip-2) · [Weights](https://huggingface.co/imageomics/bioclip-2) · [Official](https://imageomics.org/bioclip-2/)
+
+Scales BioCLIP to 214M images. Its features also capture traits it was not trained on, such as habitat and beak size.
+
+<details>
+<summary>Details</summary>
+
+BioCLIP 2 trains with hierarchical taxonomy at much larger scale. The paper probes frozen embeddings for properties outside that objective, including habitat and morphological traits.
+
+The larger corpus increases both the number of observed organisms and the variety of images for related taxa. Training still uses taxonomy, so the downstream probes test information that was absent from the direct prediction targets. The paper studies how trait and habitat information becomes easier to read out as the training data grow. These are properties of embeddings under benchmark evaluation, distinct from any claim that a model can infer ecological context reliably from arbitrary photographs.
 
 </details>
 
@@ -3192,6 +3597,8 @@ AlphaEarth Foundations summarizes multiple observation streams as an annual geos
 
 The embedding field combines observations of the same location over time from several sources into compact annual vectors that can be used for mapping. Most users interact with the representation through a small labeled dataset and a downstream classifier or regressor. The paper evaluates several applications without retraining the underlying model and discusses variability in very small label settings. That distinction is important because average improvements can coexist with large uncertainty on individual tasks with few labeled samples.
 
+The [Satellite Embedding V1 dataset](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL) provides annual embeddings with 64 dimensions through Google Earth Engine.
+
 </details>
 
 #### OlmoEarth (2025) · [Paper](https://arxiv.org/abs/2511.13655) · [Code](https://github.com/allenai/olmoearth_pretrain) · [Weights](https://huggingface.co/allenai/OlmoEarth-v1-Base) · [Official](https://allenai.org/blog/olmoearth-models)
@@ -3204,60 +3611,6 @@ An open multimodal model for Earth observation data over space and time, trained
 OlmoEarth predicts masked representations across space, time, and sensor types. The paper compares frozen embeddings and full fine-tuning separately and releases a platform that uses the encoder for Earth observation workflows.
 
 OlmoEarth models different satellite and map inputs jointly with temporal and spatial masking tailored to the measurement types. The model predicts in latent space so it can learn across signals that differ in resolution or units. The paper compares fixed embeddings and full adaptation on many tasks, including partner applications that differ from research benchmarks. The open platform lets users carry those experiments from labeling and training through inference.
-
-</details>
-
-### Biology
-
-#### MegaDescriptor (2023) · [Paper](https://arxiv.org/abs/2311.09118) · [Code](https://github.com/WildlifeDatasets/wildlife-datasets) · [Weights](https://huggingface.co/BVRA/MegaDescriptor-L-384) · [Official](https://wildlifedatasets.github.io/wildlife-tools/megadescriptor/)
-
-Re-identifies individual animals across many species. Released with the WildlifeDatasets toolkit.
-
-<details>
-<summary>Details</summary>
-
-MegaDescriptor learns an embedding for matching individual animals across photographs and species. The accompanying toolkit standardizes datasets and evaluation, and the paper compares the learned descriptor with features from CLIP and DINOv2.
-
-The task is to identify the same animal across photographs despite variation in pose, time, camera, or background. MegaDescriptor is trained for this identity level objective and is evaluated across several species and datasets. WildlifeDatasets provides consistent tools for preparing and splitting these benchmarks, which matters when a dataset contains repeated observations. For a retrieval or monitoring pipeline, the study shows why representing individual markings is a different requirement from classifying the species.
-
-</details>
-
-#### BioCLIP (2023) · [Paper](https://arxiv.org/abs/2311.18803) · [Code](https://github.com/Imageomics/bioclip) · [Weights](https://huggingface.co/imageomics/bioclip) · [Official](https://imageomics.org/bioclip/)
-
-A CLIP model for the tree of life, trained with taxonomic labels.
-
-<details>
-<summary>Details</summary>
-
-BioCLIP aligns organism photographs with taxonomic labels from TreeOfLife-10M. Taxonomic supervision helps distinguish visually similar species in zero-shot and few-shot evaluations.
-
-BioCLIP uses names and hierarchical taxonomic descriptions as linguistic supervision for organism images. Related species can share part of the description while keeping distinctions at finer levels. The authors curate a large species focused corpus and compare transfer on several benchmarks using prompts and scarce labels. The resulting representation is particularly useful where a general image encoder may recognize the organism category but miss features that distinguish visually close taxa.
-
-</details>
-
-#### CA-MAE (2024) · [Paper](https://arxiv.org/abs/2404.10242) · [Code](https://github.com/recursionpharma/maes_microscopy) · [Weights](https://huggingface.co/recursionpharma/OpenPhenom) · [Official](https://www.rxrx.ai/phenom)
-
-Masked autoencoding for cell microscopy that accepts any number and order of channels. The linked weights are OpenPhenom, the public ViT-S/16.
-
-<details>
-<summary>Details</summary>
-
-CA-MAE adapts masked reconstruction to microscopy inputs with different channel configurations. The paper evaluates transfer from RPI-93M to JUMP-CP, where both the experimental conditions and channel structure differ.
-
-Conventional image backbones often expect exactly three channels in a fixed arrangement. CA-MAE handles microscopy channels flexibly so the same pretrained model can encode assays with different combinations of measurements. Masked pretraining makes it possible to learn from large collections without labels for every biological relationship. Transfer to JUMP-CP evaluates how those features generalize when the acquisition process changes. The paper also compares frozen representations with weakly supervised classifiers.
-
-</details>
-
-#### BioCLIP 2 (2025) · [Paper](https://arxiv.org/abs/2505.23883) · [Code](https://github.com/Imageomics/bioclip-2) · [Weights](https://huggingface.co/imageomics/bioclip-2) · [Official](https://imageomics.org/bioclip-2/)
-
-Scales BioCLIP to 214M images. Its features also capture traits it was not trained on, such as habitat and beak size.
-
-<details>
-<summary>Details</summary>
-
-BioCLIP 2 trains with hierarchical taxonomy at much larger scale. The paper probes frozen embeddings for properties outside that objective, including habitat and morphological traits.
-
-The larger corpus increases both the number of observed organisms and the variety of images for related taxa. Training still uses taxonomy, so the downstream probes test information that was absent from the direct prediction targets. The paper studies how trait and habitat information becomes easier to read out as the training data grow. These are properties of embeddings under benchmark evaluation, distinct from any claim that a model can infer ecological context reliably from arbitrary photographs.
 
 </details>
 
@@ -3296,9 +3649,22 @@ Masks both words and image patches and learns to align them.
 <details>
 <summary>Details</summary>
 
-LayoutLMv3 uses masked language and image modeling plus a word–patch alignment objective. This shared pretraining recipe supports form and receipt understanding that relies on text as well as page classification and layout analysis.
+LayoutLMv3 combines masked language and image modeling with an objective that aligns words with image patches. This shared pretraining recipe supports form and receipt understanding that relies on text as well as page classification and layout analysis.
 
 A single multimodal Transformer receives text with layout coordinates and patches from the page image. Pretraining recovers missing words and image tokens and checks whether a word's corresponding image patch is masked. This encourages agreement between textual content and the visual evidence on the page. The paper compares transfer to text centered and image centered tasks, making the available evaluation broader than reading or visual layout detection alone.
+
+</details>
+
+#### Pix2Struct (2022) · [Paper](https://arxiv.org/abs/2210.03347) · [Code](https://github.com/google-research/pix2struct) · [Weights](https://huggingface.co/google/pix2struct-base)
+
+Learns to read web pages by reconstructing simplified HTML from screenshots with parts of the text hidden.
+
+<details>
+<summary>Details</summary>
+
+Pix2Struct scales each screenshot to fit as many patches as possible within the encoder's sequence limit while preserving the aspect ratio. A tall phone screen gets more rows and a wide browser window gets more columns. Row and column embeddings locate each patch on the page, so the final encoder states retain the layout.
+
+During transcription training, the authors compared three ways to fit the same number of patches into a sequence. Padding left less room for text, while stretching distorted the characters. Adapting the grid to each image gave the highest exact match accuracy.
 
 </details>
 
@@ -3312,6 +3678,36 @@ Retrieves document pages as images by matching query tokens to patch embeddings.
 ColPali indexes document pages using multiple vectors per page and matches them to query tokens at search time. ViDoRe tests this design on pages where charts, tables, or layout carry useful information.
 
 ColPali uses a pretrained visual language model to turn a page image into a set of searchable patch level features. Each query token retrieves its strongest matching page feature, and the combined scores rank pages. This preserves information in diagrams, formatting, and text placement without requiring a text extraction pipeline before indexing. ViDoRe tests realistic retrieval across domains and languages. The index therefore stores multiple vectors per page instead of one pooled descriptor.
+
+</details>
+
+#### DeepEncoder (2025) · [Paper](https://arxiv.org/abs/2510.18234) · [Code](https://github.com/deepseek-ai/DeepSeek-OCR) · [Weights](https://huggingface.co/deepseek-ai/DeepSeek-OCR)
+
+Reduces the number of visual tokens in a document by a factor of 16 before DeepSeek-OCR applies global attention.
+
+<details>
+<summary>Details</summary>
+
+DeepEncoder first extracts local features with SAM. For a page at 1024 × 1024 pixels, two convolutions reduce the grid from 4,096 patches to 256 tokens. CLIP then relates distant parts of the page, and its output supplies the visual sequence for the OCR decoder.
+
+Dense pages illustrate the cost of compression. On 28 English pages from Fox with 800 to 900 text tokens each, DeepSeek-OCR achieved 83.8% decoding precision at 512 × 512 pixels with 64 visual tokens. At 640 × 640 pixels with 100 tokens, precision reached 96.8%.
+
+[DeepEncoder V2](https://arxiv.org/abs/2601.20552) keeps the compressor and replaces CLIP with a transformer whose learned queries read the page in sequence. The decoder receives one query output per visual token. Changes to data sampling and layout labels also affect the comparison with the original model. The [code](https://github.com/deepseek-ai/DeepSeek-OCR-2) and [weights](https://huggingface.co/deepseek-ai/DeepSeek-OCR-2) cover the full OCR model.
+
+</details>
+
+#### DAVE (2025) · [Paper](https://arxiv.org/abs/2512.17221)
+
+Combines document encoders trained with different language models so the same visual features can serve several decoders.
+
+<details>
+<summary>Details</summary>
+
+DAVE starts by reconstructing masked patches on document pages and screenshots. The authors then train separate copies of the encoder with Granite, Qwen and Phi. They freeze the copies and learn how to merge their weights by matching the resulting patch features to those of the three originals.
+
+For each patch, DAVE concatenates the merged encoder's output with the corresponding vector from a frozen SigLIP 2. Learning the merge coefficients gave a modest gain over averaging the weights equally. Mean scores rose from 62.8 to 63.4 on document tasks and from 67.7 to 68.2 on web tasks.
+
+The authors track the release of model weights in the [DAVE repository](https://github.com/Brandon3964/DAVE#model-weights).
 
 </details>
 
